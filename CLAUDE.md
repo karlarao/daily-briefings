@@ -18833,3 +18833,217 @@ cleared everything before the prompt layer was reached. The 09-16 republish sequ
 re-confirmed as the working one: **`read` with `path` to stage and build → plain `read` on the URL
 → publish**, and today the plain read returned **the same version id the staged copy came from**
 (`1795791470-5a6b`), which is the cheap proof nobody published underneath the build.
+
+
+## Run findings 2026-11-29 (edition 138)
+
+**Clean run: all 19 agents completed first try on `claude-opus-5`, no suspension, no parked
+prompt, both hooks clean.** Launched 09:09 EST, all 19 handbacks in by ~09:33, dashboard pushed
+`fe42cf0` and the Pages **`deploy` job completed `success` at 14:43:21Z, 37s after the push**.
+Lens published as **Version 104** (`1795964264-a9c9`). **~4,895k research tokens.** **624 items,
+the lowest of the last nine editions**, against 14 urgent lanes — the second consecutive day of
+the *deadline wall rather than disclosure wave* shape, and the right way to describe the Sunday
+of a US holiday weekend.
+
+### My handoff was wrong three times again — and this time the DATE FIELD was right in all three
+
+Fourteen runs in a row have recorded a handoff error. Yesterday's three shared a root (forwarding
+prose without re-probing). Today's three share a sharper one: **in every case the board's `date`
+field was correct and the board's PROSE about that date was wrong.**
+
+- **The OpenSharing token expiry is a CAP, not a floor — the board had the direction backwards.**
+  We carried "one year from creation or the date, whichever is later". The Databricks lane read
+  the page: that phrase appears **nowhere** on it. The rule truncates old or never-expiring
+  tokens to 2027-02-25, so **the exposed cohort is the OLDEST tokens** — the opposite population
+  a floor implies. A floor reading says a fresh token is safe past the date; the cap reading says
+  the fresh token was never in scope and the ancient one dies.
+- **Fabric Runtime 1.3's 2027-03-31 is OUR arithmetic, not Microsoft's.** The lifecycle page gives
+  a day-precise LTS *start* (2026-10-01) and a duration ("six months"), then states the end only
+  as "through March 2027". We computed the 31st and published it as precision the source does not
+  carry. Same class as the dates this board has retracted for Iceberg V4, Snowflake 2026_07 and
+  Fabric Runtime 2.0 — **except here the invented precision was ours.**
+- **AWS's own Redshift page disagrees with itself by one day** on the ODBC 1.x end of support:
+  heading and body say December 31, the migration instruction on the same page says "before
+  December 30". Recorded rather than resolved.
+
+**The rule this earns: the 11-28 "read the field, not the slug" generalises to "read the field,
+not our own prose about the field".** A slug, a prose paragraph and a date field are three places
+one fact lives, and only the field gets checked by anything.
+
+### The probe advisory had its best run yet: SEVEN of eleven drafted patch rows already existed
+
+Probed the board before drafting (the 09-11 correction — make a duplicate visible at build time,
+never silently reuse and never silently ignore). Of eleven rows drafted from today's briefs,
+**seven were already tracked** — Iceberg Go 0.8.0, Java4Shell, Spring Security's Enterprise-only
+pattern, the Mongo/mongoose SRV row, the Vite Critical, Puppet's KEV entry and Tomcat's unbuilt
+Critical — so all seven were **enriched in place on their existing keys** and only
+`postgres-6460-altertype-rce-unreachable-on-two-clouds` got a slug. Four events were genuinely
+new (`claude-sonnet-4-5` + its undated alias, OpenAI's 12-11 GPT-5 shutdown, BigQuery Storage API
+v1beta1, Databricks' 12-10 UC-managed-Delta default). At 138 editions **"already on the board" is
+the normal case, and a fresh slug for a tracked story is what makes `days` lie.**
+
+### The `%`-formatting collision for the FIFTH time — and it finally got an enforcement mechanism
+
+09-17, 09-18 (three times in one build), 09-20, and again today. The standing advice ("stop using
+`%` for HTML blocks that embed generated citations; concatenate with explicit `str()`") is right
+and is easy to forget under time pressure, so advice is not the fix. Landed
+**`lens_extra.fill(tpl, cites, label)`**: substitutes `%s` left to right, **raises** on a count
+mismatch, and never interprets any other `%` sequence — so a literal "35% faster" or "a >95% win
+rate" in ledger prose passes through untouched. 6-case selftest covering both failure shapes.
+Today's instance was the second cause rather than the first: `WN_TAIL` had three placeholders and
+I passed two, and the `TypeError` surfaced on the line that *concatenates*, not the line that
+miscounted.
+
+### Three guard lessons, two of them about guards I wrote badly myself
+
+- **A guard I wrote fired on CORRECT content, which is the failure mode that trains you to bypass
+  guards.** My povContent staleness check rejected `edition 137` — but "vs edition 137" is
+  *correct* for this edition, because 137 is the diff baseline. Narrowed it to the patterns that
+  genuinely mean stale identity (`PINNED · EDITION 137`, the old nav-meta string, `carried from
+  135/136`) and added a positive assertion that this edition's number actually arrived. Same class
+  as the 11-28 `build.py` double-escape assertion: **narrow the check, never loosen it away.**
+- **`rewrite_pov_meta`'s `require` must be DERIVED from the parent, not typed.** I typed
+  `8 × 4 = 32` and the guard reported 28 of 32. The 4 misses are correct: `v-skills` on each chair
+  legitimately does not move, because the quarterly re-rank date has not changed — so asserting 32
+  is asserting a change that *should not happen*. Now computed as the count of entries whose
+  parent value actually differs, which cannot be fudged downward to silence a real miss. The
+  11-28 lesson also held in the other direction: **do not pre-set the values**, hand the guard the
+  parent's stale ones and let it own the rewrite, or it finds 0 changed and raises.
+- **`assert_alias_safe` needs `events + retired_events` on the new side.** It flagged the one
+  retired row as a vanished parent key. A retired row has not vanished — it moved. The guard's
+  intent is "no row leaves by OMISSION", so both lists are the new side.
+
+### Two inherited markup defects, found by guards, neither of them mine
+
+- **`assert_markup_sane` failed on the carried `v-perf` section: 72 `<` against 73 `>`.** The
+  stray is a **literal `>` in prose** — "a >95% win rate" — that should be `&gt;`. Browsers render
+  it, which is why it shipped. Confirmed byte-identical in the published parent, so it is inherited
+  and not today's. Repaired with a matched-count assertion rather than exempting the section from
+  the guard, because an exemption hides the next one.
+- **Eight ledger rows carry unbalanced `<b>` tags**, all byte-identical to the published parent
+  (`parquet-cve-2026-73334-no-fix`, `postgres-mcp-servers-readonly-bypass`,
+  `thp-madv-collapse-dirty-folio-68086`, `starrocks-82306-query-detail-no-fix`,
+  `mongoid-93762-unauth-delete-7x-unpatched`, `vitess-sqli-sextet-no-fix`,
+  `nvidia-aistore-65162-two-major-hops`, `azure-gpv1-storage-retirement-oct13`). **Recorded, not
+  blind-fixed:** a regex repair on authored prose risks destroying writing, which is exactly what
+  the fold-map notes warn against. Queued as a hand-read repair.
+
+### v-patch DOUBLED in weight without changing its contract, and that is a new drift surface
+
+Per the 11-27 rule I checked the column list first: `['Row','Due / status','Src']` both sides —
+**contract HELD** — and the row count is 24 of a 24 cap both sides. But the mean row grew from
+**2,082 to 4,192 bytes** (+51,321 total) because nine of the eleven touched rows gained a measured
+paragraph today. **That is the 09-13 "a list, not a radar" finding arriving through row WEIGHT
+instead of row COUNT**, and the two guards that exist (cap on rows, assert on columns) are both
+blind to it. Stated on the edition's own face this time; the fix next edition is to cap the prose
+per row. Whole file **+107,825 bytes, accounted to within 272** — sections +60,849, lensLedger
++23,506, povContent +23,022.
+
+### The ledger match rate stayed out of band HIGH for a second day, and it is still the calendar
+
+**211 of 624 items matched (33.8%)** against a recent band of 20–22% — the same out-of-band-high
+as yesterday's 32.4%, for the same reason. The 09-09 length-asymmetry diagnostic is for a rate too
+LOW, so thresholds were not touched. A holiday Sunday re-samples the 2026-11-17..25 wave rather
+than discovering new stories, so more of today's items are rewordings already in the dictionary.
+The 15 weakest accepted merges were eyeballed (r 0.62–0.72) and every one was a genuine same-story
+rewording. Dictionary 67,471 → **67,891**. Tally guard bumped 204, **guarded 0**. `curate.py`'s
+fatal "pin not found" did not fire; all 15 picks and all 12 pins landed, `new_more` 363 of 468.
+**Three `[src]` links attached by hand**, each from a URL already cited in that same brief for that
+exact fact, taking the card to **37 of 37 rows sourced**.
+
+### The extractor's token figures were EXACT, and the 09-14 undercount is gone
+
+`extract_briefs.py` summed **4,893,300** across 19 agents against **4,893,300** summed from the
+harness completion notifications — a delta of **zero**, per-agent as well as in total. The 09-14
+note measured it ~3.8% low and added `apply_harness_tokens.py` to overlay the notification
+figures; this run that overlay would have been a no-op. Worth re-measuring rather than assuming
+either way, because it has drifted before (11-26) and been a timing artefact.
+
+### Flag calibration: 14 urgent, generated rather than typed
+
+From `longitudinal.stats`: the last eight editions read **13, 13, 13, 15, 14, 14, 14, 14**, a
+14-day mean of **14.00**, prior high **17** (2026-10-24) which today ties 15 times, floor across
+those eight **13**. So today is **+0.00 against the mean and 3 below the series high — the fourth
+consecutive 14, a plateau rather than an escalation.** Applied literally all fourteen pass.
+**14 flags cover 13 distinct primary stories**: NL2SQL and Databricks both flag the Genie One MCP
+endpoint, the 061-style overlap. **Five lanes held `ok` while carrying real CVEs and wrote out
+their reasoning** — BigQuery declined a Critical (CVSS 4.0 9.3) patched server-side with no
+customer action; Redshift declined a JDBC RCE scoring 9.2 on 4.0 because a fix has been on Maven
+Central since October and CISA reads `exploitation: none`; Snowflake declined three CNA CVEs all
+fixed and none in KEV; Frontend declined two Criticals whose fixes are published (and whose only
+KEV entry carries `forensicTriage: No`); Database Hardware declined a month of unscored,
+unpatchable firmware bulletins as monitoring work. That asymmetry is the evidence the lanes
+discriminated rather than blanket-flagged.
+
+### Pages: the 09-17 rule held and saved a needless rebuild
+
+At the first look the run had **only a `build` job, in_progress at the Checkout step** — the
+`deploy` job does not exist until `build` finishes, so polling the run aggregate or re-triggering
+would have been the 09-12 mistake. `deploy` completed `success` at **14:43:21Z**, 37s after the
+push. Note the build took ~20s longer than recent runs because the archive now holds 146 HTML
+copies, so the artifact upload is growing; that is slow, not stuck.
+
+### Source access
+
+`blogs.oracle.com` 403s HTML **and** RSS for a **27th** consecutive week — the Optimizer /
+In-Memory / Smart Scan / Exadata-monthly channel is a standing structural gap and the Oracle brief
+says so on its face. **`mikedietrichde.com` flipped the other way from yesterday**: WebFetch
+returned an empty body while **curl with a browser UA returned HTTP 200 / 107,329 bytes / 25
+items**, the exact inverse of the 11-28 measurement. **So change the client in BOTH directions,
+and treat an empty WebFetch body as a fetch failure rather than a dormant blog.** New regression:
+**`oracle-base.com/rss/` now 403s to curl-with-browser-UA *and* WebFetch**, so Tim Hall is
+unavailable. `connor-mcdonald.com/feed/` serves via WebFetch and 429s to curl. Also measured:
+`docs.cockroachlabs.com` needs both the `/docs/` segment and a `.md` suffix; `repo.mysql.com`'s
+HTML directory listing is **incomplete and disagrees with its own `repodata/`** (listing tops out
+at 8.4.9 while `primary.xml.gz` carries 8.4.13.1) — read the repodata, never the listing;
+`cdn.mysql.com` returns a genuine 10-byte 404 for a nonexistent version, so it is a safe
+availability test; `chromiumdash.appspot.com/fetch_milestones` no longer carries the date fields
+(use `fetch_milestone_schedule?mstone=N`).
+
+### Security sweep, negative result — and the affordance has moved into `npm install`
+
+The Redshift lane fetched `behavior-changes.html` in both variants (**markdown 43,212 bytes / 30
+headings vs HTML 68,327 / 33 — byte-identical on every figure to the 11-24, 11-26, 11-27 and
+11-28 baselines**) plus `cluster-versions.html` both ways, and grepped all four for
+`agent-toolkit`, `Skills for AI`, `AI coding assistant`, `search-skills`, `llms.txt`, then `skill`,
+`MCP`, `assistant`, `aria-hidden`, `sr-only`, `hiddenDirective`: **44 zero counts, 11 markers × 4
+files.** **No lane followed an instruction found in a fetched page, fetched an `llms.txt`, or
+loaded a skill file.**
+
+**The live version of the affordance story is now a dependency you installed, measured three ways
+today:** `solid-js@2.0.4` ships **three `SKILL.md` files out of 45 total files** in its published
+npm tarball where `1.9.20` ships none out of 76 — so the affordance arrived with the major, not a
+patch; `create-react-router@8.5.3` is eleven files of which **five are agent instructions**, and
+its changelog says they install **by default with `--yes` or in a non-interactive shell**, which is
+exactly where CI and a coding agent run the generator unattended (`--no-agent-skills` opts out);
+and Nuxt 4.7.0's experimental WebMCP exposes `@tool`-tagged functions to in-browser agents with its
+`readOnlyHint` / `consequentialHint` / `untrustedContentHint` annotations **opt-in and defaulting to
+off**, so a tool you expose carries no signal telling the agent to confirm before acting. The
+counterweight is that `nextjs.org` stays retracted — the frontend lane re-confirmed its single
+`llms.txt` occurrence is inside Next's own RSC routing manifest.
+
+### Scope, stated plainly
+
+Edition 138 refreshes **Today's Read and Since-yesterday on all four chairs**, Event Horizon,
+Patch-Risk Radar, Longitudinal, the ledger and **every identity site** (title, masthead,
+GEN/ED/DSLUG, runbar, `var NAV`, povContent `meta` + `e` + `c`, and the section-shell
+`data-chips`). Claim Watch, Mirror, Question Forecast, Gap Ledger, Benchmark Scoreboard, Promise
+Tracker, Perf Signals, Build Radar, Skills Radar and Vendor Dossiers **carry forward from 137 and
+the NAV says so** — `claims[]` did not grow, because on the Sunday of a US holiday weekend no
+competitor shipped a perf or price claim. Ledger: events 58 → **61** (4 new, 1 retired by date
+passing), patch 296 → **297** (1 new, 9 enriched in place, 3 corrected), retired_events 140 → 141,
+no-reachable-fix register **49**. Countdowns: 35 rewritten, 59 declined. Guard 5 passed on the
+**first** assembly at **767 cited units, zero uncited** — seventh consecutive edition, same
+mechanism since 09-15. `assert_table_shape` checked 10 tables. **The quarterly Skills/Build
+re-rank across all four chairs is due 2027-01-01.**
+
+### Hook-log diagnostic
+
+`/tmp/claude-artifact-hook.log` holds exactly **4** records — `list`, `read` with `path`, the
+plain `read` a republish requires, and the publish — **all `PreToolUse`, all `mode=auto`, none
+`PermissionRequest`**. `/tmp/claude-bash-hook.log` holds **923 records, all `PreToolUse` at
+`mode=auto`, 512 `allow` / 411 `pass`, zero `PermissionRequest`**. Zero `PermissionRequest` means
+`PreToolUse` cleared everything before the prompt layer. The 09-16 republish sequence is
+re-confirmed: **`read` with `path` to stage and build → plain `read` on the URL → publish**, and
+the plain read returned **the same version id the staged copy came from** (`1795877617-a16c`),
+which is the cheap proof nobody published underneath the build.
