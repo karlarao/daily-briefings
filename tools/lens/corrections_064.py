@@ -5,6 +5,9 @@ Order matters (2026-09-14 rule): corrections are applied to the LEDGER before
 any section is generated, never to the assembled HTML afterwards -- otherwise
 the rendered tables are built from the pre-fix ledger and silently disagree.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import lens_extra as X
 import sys, json, copy
 sys.path.insert(0, "tools/lens")
 import lens_guard as G
@@ -232,7 +235,15 @@ for row in NEW_EVENTS:
 # Spec: drop event rows once the date passes; Since-yesterday notes them passing.
 retired = [r for r in led["events"] if (r.get("date") or "") and r["date"] < TODAY]
 led["events"] = [r for r in led["events"] if not ((r.get("date") or "") and r["date"] < TODAY)]
-led["retired_events"] = [{"k": r["k"], "date": r["date"], "t": r["t"][:200]} for r in retired]
+# 2026-11-30: was `r["t"][:200]`, a BYTE slice of markup. Measured on the
+# edition-138 board, that left 9 rows at exactly 200 chars, two of them cut
+# mid-tag -- one inside `<code>istio-release...<`, one with a dangling `<i>`
+# that italicises everything after it wherever the row renders. It survived
+# because retired_events renders nowhere, so it was outside both the visual
+# check and assert_markup_sane (which only reads section bodies).
+# clip_html never cuts inside a tag or entity and closes what is left open.
+led["retired_events"] = [{"k": r["k"], "date": r["date"],
+                          "t": X.clip_html(r["t"], 200)} for r in retired]
 report.append("RETIRED %d event rows whose date has passed" % len(retired))
 
 json.dump(led, open("lens/ledger_064.json", "w"), ensure_ascii=False, indent=1)

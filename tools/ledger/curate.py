@@ -27,42 +27,46 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    # 2026-09-17 hand curation. Order: KEV entries whose due date has ALREADY
-    # PASSED, then imminent KEV, then "no fix exists for somebody", then dated
-    # cutovers, then the one structural non-security item. One row per distinct
-    # story -- the two Chrome V8 zero-days are carried in `ongoing` instead,
-    # where they have day counts, so their short "Heads up" restatements here
-    # are deliberately NOT picked.
-    "CVE-2026-21962 is still in CISA KEV and PAST DUE",
-    "LiteLLM CVE-2026-59822 — CISA KEV, added 2 Sep, due 16 Sep (PASSED), actively exploited",
-    "CVE-2026-48710 (Starlette) added to CISA KEV 2 Sep, due date 16 Sep — already passed",
-    "2026-09-14 — GitLab CVE-2026-85706 KEV due date has PASSED",
-    "CVE-2026-82067 — authorization can silently fail to start",
-    "MongoDB 8.2 is EOL (31 July 2026) and has already missed two CVE batches",
-    "Apache Doris 2.0.x, 2.1.x, 3.0.x and 3.1.x have no patched release",
-    "StarRocks — three CVEs against \"through 4.0.13\", and the project has published zero security advisories",
-    "Angular 19 is EOL and the advisories say so explicitly",
-    # JFrog is carried in `ongoing` instead: the DevOps row is longer, carries a
-    # source link, and has a day count, so pinning it there and dropping the
-    # short App Dev restatement keeps one story on one row (09-15 rule).
-    "Trust Center went secure-by-default (Sep 8)",
-    "LiteLLM CVE-2026-37004 — CVSS 9.8, SSTI → RCE",
-    "Google Play: register every app package name by 2026-09-30 or face global removal",
-    "Azure Databricks Standard tier EOL — 1 October 2026, auto-upgrade to Premium",
-    "CVE-2026-73334 — Apache parquet-java, KMS token can be sent to an attacker-chosen host",
-    "64GB DDR5 server DRAM hit $1,500 contract / $3,100 spot on 15 Sep",
+    "Apache Iceberg Go 0.8.0 ships with four known data-correctness bugs",
+    "Fabric Runtime 2.0 ships Java 21.0.13.0.2, below the Java4Shell fix",
+    "DuckDB 2.0.1 is the only DuckDB release carrying the Brotli",
+    "The LiteLLM fix requires Python",
+    "Spring Security CVE-2026-59331 (HIGH) is fixed in OSS only on 7.1.3 and 7.0.9",
+    "The affected population is \"whoever applied the November security release\"",
+    "Percona Server for MySQL has no reachable fix for CVE-2026-114952 today",
+    "Patching only to satisfy KEV leaves two unnamed Criticals running",
+    "VERSION() on a patched MySQL 8.4.13.1 returns 8.4.13",
+    "The Java driver's 9.1 is fixed in 5.15.0, not the 5.13.0 the bulletin names",
+    "gemini-2.5-pro and gemini-2.5-flash route to different models on 2026-12-01",
+    "GitHub hosted ARM32 job execution retires 2026-12-08",
+    "Vite's Critical dev-server RCE is patched on all five supported lines",
+    "On the mongoose 9.x line only 9.13.0+ reaches the fixed driver",
+    "TimescaleDB 2.32.1 ships the forward fix for background jobs",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
 # already carried in PICKS above, and the fuzzy dup check does not catch it
 # because the two phrasings share little vocabulary. A hand-read list beats a
 # loosened threshold here -- same reasoning as the lens fold_map.
+# Rows whose only "movement" is the title-only `sev` heuristic re-deriving a
+# different band on a REWORDED headline, while the underlying fact did not move.
+# The 19 research agents restate carried items in fresh words every run, so a
+# "urgent -> normal" note on an unchanged fact is a classifier artifact, not
+# news -- and the spec's "do not invent movement" rule says to drop it. Added
+# 2026-10-23, when 3 of 7 `changed` rows were of this shape. Substring match,
+# same convention as EXCLUDE_ONGOING; resolve fragments with derive_lists.py.
+EXCLUDE_CHANGED = [
+    "Nuxt route rules are not applied to a page's _payload.json",
+    "None of those NVIDIA CVEs is reachable by a scanner",
+    "2026-12-02 (3 days) — Amazon EKS 1.34 end of standard support.",
+]
+
 EXCLUDE_ONGOING = [
-    # 2026-09-17: each restates a row picked or pinned elsewhere. Per the 09-15
-    # lesson the SHORT duplicate is excluded and the LONG survivor kept --
-    # never both on one card.
-    "30 Sep 2026 — Supervisor API (Beta) end of life, no replacement in place",
-    "GitLab CVE-2026-85706 — CVSS 10.0 unauthenticated arbitrary file read",
+    "The Databricks Genie One MCP Beta endpoint /api/2.0/mcp/genie reaches end of life tomorrow",
+    "2026-12-01 (2 days) — CISA KEV remediation due for Puppet CVE-2026-115731",
+    "CISA KEV, 31 days PAST due (was 2026-10-29)",
+    "CISA KEV CVE-2026-111497 (Brotli, NVD primary CVSS 3.1 9.8) was due 2026-11-10",
+    "2026-11-30 (tomorrow) — GitHub stops honouring X-GitHub-Stateless-S2S-Token.",
 ]
 
 
@@ -74,18 +78,18 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    # 2026-09-17: carried deadlines and unpatched-for-someone rows that outrank
-    # most of today's new rows and would otherwise sort below them. Snowflake is
-    # 3 days out and its dashboards are unrecoverable; the two Chrome V8 KEV
-    # dates are 1 and 6 days out. Pins bypass the COMMENTARY heading filter
-    # because dated cutovers are almost always written under "## Heads up".
-    "2026-09-20 (3 days) — reader accounts are upgraded to Workspaces",
-    "CVE-2026-85046 — V8 type confusion, exploited in the wild, CISA KEV due 2026-09-18",
-    "CVE-2026-87491 — V8 out-of-bounds write, exploited in the wild, CISA KEV due 2026-09-23",
-    "2026-09-30 — TLS 1.2 minimum enforced. TLS 1.0/1.1 connections are REJECTED",
-    "Percona Server for MongoDB users have no fix available for the September CVEs",
-    "Supervisor API (Beta) end of life — 30 September 2026",
-    "JFrog Artifactory: two flaws chained in the wild to mint admin tokens",
+    "Play's Japan payment authorization is due",
+    "2026-11-30 (tomorrow) — Genie One MCP Beta endpoint",
+    "GitHub stops honouring X-GitHub-Stateless-S2S-Token tomorrow",
+    "Puppet's report-deserialization RCE is in CISA KEV with a 2026-12-01 due date",
+    "LiteLLM CVE-2026-40217's KEV remediation is due 2026-12-02 and SSVC reads",
+    "Oracle's CVE-2026-109618 alert is final at Rev 3",
+    "Tomcat CVE-2026-133325 still has no fix build on 11.x",
+    "mongoose@8.24.11 (2026-11-23, newest on the 8.x line) still pins",
+    "2026-12-02 (3 days) — GitHub Actions pull_request_target permanently blocked",
+    "2026-12-02 — CREATE OR REPLACE VIEW becomes an in-place update on DBR 19+",
+    "ClickHouse 26.11 shipped 2026-11-24 with 48 backward-incompatible changes",
+    "pymongo 4.20.2 (2026-11-25) is the only build carrying",
 ]
 
 
@@ -145,7 +149,9 @@ def main():
     new_more = len(folded)
 
     # ---- changed: keep all real movement ----
-    changed = sorted(raw["changed"], key=lambda r: rank.get(r.get("_sev"), 2))
+    changed = [r for r in raw["changed"]
+               if not any(x in r["title"] for x in EXCLUDE_CHANGED)]
+    changed = sorted(changed, key=lambda r: rank.get(r.get("_sev"), 2))
 
     # ---- ongoing: the ones that still matter ----
     # A story must not appear in two lists -- the Heads-up restatement of an
@@ -178,7 +184,63 @@ def main():
            if is_news(r) and not dup_of_picked(r) and not excluded(r)]
     ong.sort(key=lambda r: (rank.get(r.get("_sev"), 2), -int(r.get("days") or 0)))
     rest = [r for r in ong if r not in pinned]
-    ongoing = (pinned + rest)[:12]
+
+    # Dedupe ONGOING against ITSELF, not only against PICKS. Why (2026-11-01):
+    # dup_of_picked() guards the new/ongoing boundary but nothing guarded
+    # ongoing-vs-ongoing, so a pinned GitLab KEV row and that same brief's
+    # "## Heads up" restatement of it both reached the card -- the 09-18
+    # one-story-twice shape arriving through a different door, worked around
+    # that day with a hand-written EXCLUDE_ONGOING entry. Same criterion as
+    # dup_of_picked (same topic, content-word Jaccard >= 0.45) and applied in
+    # priority order, so a pin always wins over the restatement that follows it
+    # and an explicit EXCLUDE_ONGOING is no longer needed for this case.
+    # Two measures, because one is not enough (measured 2026-11-02). Symmetric
+    # Jaccard misses the commonest real duplicate on this card: the SAME story
+    # written once as a terse "## Heads up" line and once as a full paragraph.
+    # The paragraph's extra content words sit in the union and drag the score
+    # under any sane threshold -- two Fabric Foundry rows for the 2026-11-06
+    # cutover scored below 0.45 and both shipped. That is the 2026-09-09
+    # length-asymmetry finding in a new place: a symmetric measure is the wrong
+    # tool when the two sides differ in length. So also test the OVERLAP
+    # COEFFICIENT (intersection over the SMALLER side), which asks the right
+    # question -- "is the short row essentially contained in the long one?".
+    # Guards against over-merging: same topic only, the shorter row must carry
+    # at least 5 content words, and priority order is preserved so a pin always
+    # survives and the restatement is what gets dropped.
+    def dup_of_kept(r, w, keep_words):
+        for t, kw in keep_words:
+            if t != r["topic"] or not w or not kw:
+                continue
+            inter = len(w & kw)
+            if inter / len(w | kw) >= 0.45:
+                return True
+            if min(len(w), len(kw)) >= 5 and inter / min(len(w), len(kw)) >= 0.60:
+                return True
+        return False
+
+    ongoing, keep_words = [], []
+    for r in pinned + rest:
+        w = set(L.content_words(r["title"]))
+        if dup_of_kept(r, w, keep_words):
+            continue
+        ongoing.append(r)
+        keep_words.append((r["topic"], w))
+    # Cap the card, but NEVER let the cap eat a PIN. Why (2026-11-14): this run
+    # wrote 16 pins against a flat `ongoing[:15]`, and the one that fell off was
+    # the Apple age-rating cutover -- a vendor deadline 2 days out on a lane
+    # flagged urgent. It sorted last among the pins because `sev` is derived from
+    # the TITLE ALONE and scored it `normal`, which is the 2026-09-14 defect
+    # exactly, arriving through the cap instead of through the ranking. The
+    # pin-not-found check above only proves a pin reached `pinned`; it says
+    # nothing about surviving truncation, so the loss was silent.
+    # A pin is a hand-verified assertion that the row matters, so pins are kept
+    # whole and the cap applies to the unpinned remainder.
+    kept_pins = [r for r in ongoing if any(x in r["title"] for x in PIN_ONGOING)]
+    kept_rest = [r for r in ongoing if r not in kept_pins]
+    ongoing = kept_pins + kept_rest[:max(0, 15 - len(kept_pins))]
+    for x in PIN_ONGOING:
+        if not any(x in r["title"] for r in ongoing):
+            raise SystemExit("ERROR: pin dropped after dedupe/cap: %s" % x)
 
     out = {
         "prev_date": raw["prev_date"],
