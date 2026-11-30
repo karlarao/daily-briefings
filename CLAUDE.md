@@ -19047,3 +19047,259 @@ plain `read` a republish requires, and the publish — **all `PreToolUse`, all `
 re-confirmed: **`read` with `path` to stage and build → plain `read` on the URL → publish**, and
 the plain read returned **the same version id the staged copy came from** (`1795877617-a16c`),
 which is the cheap proof nobody published underneath the build.
+
+## Run findings 2026-11-30 (edition 139)
+
+**Clean run: all 19 agents completed first try, no suspension, no parked prompt, both hooks
+clean.** Launched 09:10 EST, all 19 handbacks in by ~09:35, dashboard pushed `ff8f288` and the
+Pages **`deploy` job completed `success` at 14:42:14Z, 42s after the push**. Lens published as
+**Version 105** (`1796050231-0f4d`). **~4,585k research tokens**, 672 items, **12 urgent lanes**.
+
+### `main` is stale for the LENS tooling — stage from the newest `claude/*` branch, not main
+
+The 09-17 note "RESOLVED: `tools/ledger/` IS on main" is still true, but it is now only half the
+story and the half it misses is bigger. `origin/main` carries `tools/ledger/` plus five
+`tools/lens/` files, and is **missing nine modules the recent editions depend on**:
+`lens_extra.py`, `lens_identity.py`, `countdowns.py`, `events_table.py`, `longitudinal.py`,
+`patch_radar.py`, `patch_rows.py`, `probe_board.py`, `derive_lists.py`, plus `shared_rules.py`,
+`SHARED_RULES.md`, `TOPIC_SPECS.md` and the `obligations-*.json` series. Yesterday's note says
+`lens_extra.fill()` was "landed"; it is not on main. **Working incantation: stage the whole tree
+from the newest branch —** `git archive origin/claude/great-clarke-d077h9 tools/ | tar -x -C <scratchpad>`.
+The habit that caught it is the 11-19 one: after staging, grep for the thing yesterday's note
+claims is in it.
+
+### Yesterday's "eight unbalanced `<b>` rows" was SEVEN false positives, and the matcher was why
+
+The 11-29 note recorded eight ledger rows carrying unbalanced `<b>` tags and queued a hand-read
+repair. Re-measured with an **attribute-aware** regex, seven of the eight are fine: they open with
+`<b class="corr">`, which a literal `v.count('<b>')` cannot see, so a correctly-closed row reads as
+having one more close than open. **Exactly one was real** (`thp-madv-collapse-dirty-folio-68086`,
+a nested `<b>` whose outer tag never closes). That matters because the queued remedy was editing
+authored prose, which the fold-map notes call the most destructive thing this build does: **seven
+needless edits to writing is a worse outcome than the one defect.** A guard written with the wrong
+matcher does not merely miss defects, it **manufactures a repair backlog**. Landed
+`lens_extra.ledger_markup_defects()` / `assert_ledger_markup()` — attribute-aware, also flags
+balanced-but-nested, 8-case selftest.
+
+### The real defect was a BYTE SLICE of HTML, and it hid where no guard looks
+
+`corrections_064.py` retires an event with `r["t"][:200]`. Measured on the 138 board: **9 of 141
+`retired_events` rows are exactly 200 chars and two are damaged** — one cut inside
+`<code>istio-release.storage.googleapis.com<`, one left with a dangling `<i>` that italicises
+everything after it. It survived because **`retired_events` renders nowhere**, so it sits outside
+the visual check *and* outside `assert_markup_sane`, which only reads section bodies. Fixed at
+source with `lens_extra.clip_html()` (never cuts inside a tag or entity, closes what is left open,
+14-case selftest). **Generalisable: the ledger's authored prose was outside every guard until
+today.** A `[:N]` on markup is a defect generator; the same expression copied into a rendering path
+would ship a visibly broken row.
+
+### Two lanes were extracted MID-FLUSH and both cost only a token count
+
+`mongodb` and `oltp` were extracted before their completion notifications arrived; the extractor
+said so for mongodb (`NARRATION STRIPPED … re-run --force after the completion notification`) and
+for oltp the tell was a **14,800-token delta** against the notification. Re-extracted both: brief
+text **byte-identical**, status **identical**, only the token figure moved (264,387 → 278,776 and
+283,612 → 298,412, both then exact). **So the 11-24 failure mode — status moving silently while
+text does not, which turned an `urgent` into an `ok` — did NOT occur here.** The rule stands
+anyway: extract after all 19 notifications are in, or re-extract; the cost of checking is one
+diff, the cost of not checking was two missing flags on 11-21.
+
+### `extract_briefs.py` was EXACT on all 19 against the harness, third consecutive day
+
+Zero delta per-agent and in total (4,585,744). The 09-14 overlay (`apply_harness_tokens.py`) would
+have been a no-op again. Still worth re-measuring rather than assuming either way — it has drifted
+before (11-26) and the two mid-flush catches above are exactly how a delta appears.
+
+### `aged_out` equalling the item count was a COINCIDENCE, and checking took two minutes
+
+Both read **672**, which looks like a bug. Verified independently: `aged_out` counts dictionary
+entries whose `last_seen` is exactly the aged-out reference date (today−7 = 2026-11-23), and that
+cohort happens to hold 672 entries while today happens to extract 672 items. The surrounding days
+are 592/594/603/**672**/564/590/611/651/589/624, so 11-23 is simply a local high. **A suspicious
+equality is worth one query; it is not worth assuming either way.**
+
+### The seventh identity site had drifted TWENTY editions, and the parent's own chips proved it
+
+The `<section>` shell's `data-chips` attribute — what FIRST PAINT reads before `setPov()` runs — is
+the seventh site (09-14). On the 138 parent, **three shells still read "carried from 119"**:
+`v-claims`, `v-mirror`, `v-gaps`, plus `v-build` and `v-questions`. Splice leaves the attribute
+alone, so nothing had corrected them since edition 119. All 15 shells are now driven from **the
+same dict as `refresh_nav`**, with an assertion that at least one changed (a rewrite that matches
+nothing is not a rewrite) and a positive assertion that this edition's number arrived.
+
+### My own staleness guard rejected CORRECT content on its first run — two lines below the comment warning about it
+
+I wrote a shell-staleness check refusing any `data-chips` containing `edition 138`, and it fired on
+`vs edition 138 · 1 new row` — which is **right**, because 138 is the diff baseline. That is the
+11-29 lesson verbatim, and I had quoted it in a code comment immediately above. Narrowed to the
+patterns that genuinely mean stale identity (`from 119`, `from 137`, `PINNED · EDITION 138`,
+`edition 139 · 2026-11-29`). **Narrow the check, never loosen it away — but write the narrow
+version first, because the broad one trains you to bypass guards.**
+
+### The `%`-formatting collision for the SIXTH time, and yesterday's `fill()` is the answer
+
+09-17, 09-18 (×3), 09-20, 11-29, and today. The bullet carried `62.7%`, `21.1%` and `0%` from the
+TPC-H BOM finding and `%`-formatting consumed them. `lens_extra.fill(tpl, cites, label)` — landed
+yesterday for exactly this — substitutes `%s` left to right, raises on a count mismatch and never
+interprets any other `%`. **It worked first try.** The lesson is not "remember the rule"; it is that
+the rule needed a mechanism, and the mechanism is one edition old and already paying.
+
+### Three API-contract misreads, each one cycle, each documented in the module I misread
+
+- **`events_table.render(lane_of=, act_of=)` takes MAPPINGS, not callables**, and returns a
+  **tuple** `(html, count)`. Its docstring says both, and says they are the two exceptions in a
+  toolkit that is otherwise value-in/value-out.
+- **`countdowns.refresh_rows` returns a LIST whose entries key on `fixed`/`left`.** I read
+  `rewritten`/`declined`, got `0 rewrote / 0 declined`, and nearly believed the module had gone
+  inert — the precise misread its docstring warns about twice, pinned on 11-10 and again on 11-13.
+- **`patch_rows.find()` returns `(section, row)`.** The right call is `patch_rows.patch()`, which
+  asserts the anchor matches exactly once; using it instead of a hand `replace()` is strictly
+  better and I should have reached for it first.
+
+**Reading the docstring of the function you are about to call costs less than any of these.**
+
+### The longitudinal prose contradicted its own table, again, and is now GENERATED
+
+First draft asserted today was "the first reading above 11 in four days". The series says
+**12 against a four-edition plateau at 14** — the opposite direction, written immediately below the
+table that prints it. That is the 11-20 defect exactly. Both the characterisation and the figure
+now come from the data: `_rank_word()` ("the lowest" / "equal-highest" / "mid-range") and
+`_plateau_phrase()` ("breaks a 4-edition plateau at 14"), 7-case selftest. The item-count bullet is
+generated too, and it surfaced something worth stating: **items and urgent lanes moved in OPPOSITE
+directions** (+48 items, −2 urgent lanes), which is what a deadline wall looks like as against a
+disclosure wave.
+
+### Flag calibration: 12 urgent, derived rather than argued
+
+From `longitudinal.stats`: the last eight editions read **13, 13, 15, 14, 14, 14, 14, 12**, a
+14-day mean of **13.93**, prior high **17** (2026-10-24). Today is **−1.93 against the mean, the
+lowest of those eight, and breaks a four-edition plateau at 14.** Applied literally all twelve
+pass: four cutovers in force today, two hard deadlines tomorrow (Play Japan with a *global*
+earnings hold; Puppet CVSS 9.9 KEV with **no fix on the open-source channel**), three more on
+12-02, and five "no reachable fix" rows. **Seven lanes held `ok` while carrying real CVEs and wrote
+out their reasoning** — BigQuery declined a Critical patched server-side with `exploitation: none`;
+Redshift declined a 9.2 JDBC RCE fixed on Maven Central since October; Snowflake declined four
+fixed, non-KEV CVEs; Fabric declined on `Customer Action Required: No`; Open Formats declined its
+own new CVE because every downstream caret range already resolves to a fixed build; Challengers and
+Database Hardware both declined unscored, unpatchable firmware/microarchitectural work as
+monitoring. That asymmetry is the evidence the lanes discriminated.
+
+### Three of today's findings CONFIRMED rows rather than correcting them
+
+The 09-17 rule ("check the board before drafting a correction") paid three times. The Snowflake
+Legacy Notebook row **already carried a full retraction dated 11-14** with the 2027-04-30 /
+2027-05-31 dates — so today's lane re-derived a 16-day-old correction, which is confirmation, not
+news. Fabric Runtime 1.3 was already undated after yesterday's fix. The GPUStack row already read
+"floor is 2.3.1, NOT 2.2.2". **Worth as much as a correction, and much cheaper to record than to
+re-litigate.** Note also the slug trap holding: the Snowflake row's key still ends `-nov` while its
+date field reads 2027-05-31 — **read the field, not the slug** (11-28), and not our prose about the
+field either (11-29).
+
+### Corrections that WERE needed (2), applied to the ledger before any section generated
+
+- **tzdata: "Cuba closed on NONE" is retired.** tzdb **2026f** is current and its Cuba change took
+  effect **2026-11-01**, so every engine still on 2026e returns wrong `America/Havana` times *now*
+  — a live wrong answer, not a future one. First engine measured carrying 2026f is **Aurora
+  PostgreSQL 18.6.2**. ClickHouse 26.11 is still on cctz 2026e, DuckDB 2.0.1 carries no tzdata item,
+  Fabric Runtime 2.0 ships **three tzdbs at three vintages in one image**, Redshift publishes no
+  tzdb version anywhere, and Doris/StarRocks read the host zoneinfo so **no engine release can ever
+  fix them** — the image is the unit of repair.
+- **Tomcat CVE-2026-133325 sharpened from "no fix released" to "no `[VOTE]` called at all"** on day
+  11. The prior row said a tag was planned for 12-01; `dev@tomcat.apache.org` holds 1,876 November
+  threads and none proposes 11.0.30 / 10.1.63 / 9.0.125. The affected population on Tomcat 11 is
+  almost exactly "whoever applied the 2026-11-13 security release", because 11.0.28's vote was
+  cancelled and the published jump is 11.0.27 → 11.0.29.
+
+### One genuinely new patch row, and it is a new shape worth naming
+
+**Apache Arrow Rust wrote Parquet bloom filters in PLAINTEXT inside encrypted files**
+(CVE-2026-125651). A bloom filter is a membership oracle, so the holder of a file can test whether
+a value exists in an encrypted column without the key. Three things make it this board's business:
+the fix **refuses the combination rather than encrypting the filter**, so it does nothing for files
+already written; it is an **implementation** gap, not a format gap (the spec defines encrypted
+bloom-filter modules and parquet-java implements them, while arrow-rs declared the same two
+variants as dead code and never wired them up); and its **severity spans roughly eight points
+across three authorities** — ASF "low", CISA-ADP 9.1 Critical with zero CPEs at NVD, RUSTSEC no
+score at all under `informational: unsound`, a class many `cargo audit` configs filter out. The
+exposure is a **stale `Cargo.lock`**, because every downstream crate's caret range already resolves
+to a fixed build.
+
+### The new cross-cutting measurement: advisory-database ingestion lag, 130 to 311 days
+
+This board has tracked "the fix shipped before anything could name it" for two months. The App Dev
+lane measured the **mirror image**: GitHub's Advisory Database — what Dependabot reads — ingested
+Gradle CVE-2026-22865 **311 days**, `aws-advanced-jdbc-wrapper` CVE-2026-14265 **139 days** and
+Keycloak CVE-2026-11800 **130 days** after upstream publication. Both failures leave you green and
+they want **opposite** controls: one is fixed by version currency, the other by not treating a quiet
+scanner as evidence. Practical consequence: **an alert's age tells you nothing about a bug's age,
+and a burst of Dependabot alerts can be a backfill rather than a bad week.**
+
+### Guard results, and the size drop fully accounted
+
+Guard 5 passed on the **first** assembly at **776 cited units, zero uncited** — eighth consecutive
+edition, same mechanism since 09-15 (every row generator calls `cite()` inline). `assert_table_shape`
+checked 12 tables, `assert_structure` 15 sections, `assert_markup_sane` clean, alias-aware
+regression confirms no parent key left by omission, exactly one `</body></html>` pair.
+Output is **22,994 bytes smaller** than the parent and accounted to within **471**: v-patch −19,678,
+v-wn −4,950, v-longitudinal −680, v-events −602, against lensLedger +2,852 and povContent +535.
+**v-patch's column contract held** (`Row / Due / status / Src` both sides, 24 rows both sides) and
+its **mean row weight fell 4,192 → 3,475 bytes** — but note honestly that the per-row prose cap
+yesterday's note recommended is **still not implemented**; the drop came from which rows ranked in,
+so the drift surface yesterday identified is still open.
+
+### Pages and hooks
+
+The 09-17 rule held: the first look showed **only a `build` job, in progress**, which reads like a
+stall and is not one — `deploy` does not exist until `build` finishes. `deploy` completed `success`
+at **14:42:14Z**, 42s after the push; no re-trigger, no wasted build. Both hooks clean: the Artifact
+hook for `list`, a `read` with `path` (2.7 MB), the plain `read` a republish requires, and the
+publish; the Bash hook across heavy `python3 - <<'PY'` use with no compound starting `VAR=`. The
+09-16 republish sequence re-confirmed, and **the plain read returned the same version id the staged
+copy came from** (`1795964264-a9c9`), which is the cheap proof nobody published underneath.
+
+### Source access
+
+`blogs.oracle.com` 403s HTML **and** RSS for a **27th** consecutive week — the Optimizer /
+In-Memory / Smart Scan / Exadata-monthly channel is a standing structural gap and the Oracle brief
+says so on its face. **New regression: `oracle-base.com/rss/` now 403s to curl-with-browser-UA *and*
+WebFetch**, so Tim Hall is unavailable; Lewis and Poder remain dormant rather than unreachable.
+**`mikedietrichde.com` now fails in OPPOSITE directions on its two surfaces** — the feed serves to
+curl (200 / 107,329 bytes / 25 items) and returns an empty body to WebFetch, while article pages
+serve to WebFetch and return 200 with 2,972 bytes of related-posts JSON and no article text to curl.
+Try both clients, in both directions, and treat a 200 with no article text as a fetch failure.
+Also measured: PGDG's PG19 extension count re-verified at **89 against 112** for PG18 with
+`-pgdg-testing` identical (so nothing is queued), `postgresql-19-repmgr` 5.5.1-2 **does** exist;
+`repo.mysql.com`'s HTML listing disagrees with its own `repodata/` (read the repodata);
+`cdn.mysql.com` returns a genuine 10-byte 404, so it is a safe availability test; MariaDB's docs now
+advertise **an MCP server at `mariadb.com/docs/~gitbook/mcp`** in the HTML a human loads — the first
+docs-site-shipped MCP endpoint seen on this board.
+
+### Security sweep, negative result — and the affordance is now measurable from tarballs
+
+The Redshift lane fetched `behavior-changes.html` in both variants (**markdown 43,212 bytes / 30
+headings vs HTML 68,327 / 33 — byte-identical on every figure to the 11-24 → 11-29 baselines**) plus
+`cluster-versions.html` both ways, and grepped all four for eleven markers: **44 zero counts**. No
+lane followed an instruction found in a fetched page, fetched an `llms.txt`, or loaded a skill file.
+What has changed is that the affordance is now **countable in published packages**: `solid-js@2.0.4`
+ships **three `SKILL.md` of 45 files** where `1.9.20` ships none of 76 (so it arrived with the major,
+not a patch); `create-react-router@8.5.3` is **eleven files of which five are agent instructions**,
+installed by default with `--yes` or in a non-interactive shell — exactly where CI and a coding agent
+run a generator unattended; Nuxt 4.7.0 added four WebMCP files absent from 4.6.3, and in the shipped
+`registry.js` the `readOnlyHint` / `consequentialHint` / `untrustedContentHint` annotations apply only
+where a definition sets them `=== true`. The counterweights shipped in the same window: Claude Code's
+`PreSkillShellCommand` hook, ORDS 26.3.1's kill switch for its MCP `sql_run` tool, and Databricks'
+`aitools` exiting non-zero when an install does nothing.
+
+### Scope, stated plainly
+
+Edition 139 refreshes **Today's Read on all four chairs**, Since-yesterday, Event Horizon,
+Patch-Risk Radar, Longitudinal, the ledger and **all seven identity sites** (title, masthead,
+GEN/ED/DSLUG, runbar rebuilt wholesale, `var NAV`, povContent `meta` + `e` + `c`, and the
+section-shell `data-chips` — the last of which had drifted since edition 119). Claim Watch, Mirror,
+Question Forecast, Gap Ledger, Benchmark Scoreboard, Promise Tracker, Perf Signals, Build Radar,
+Skills Radar and Vendor Dossiers **carry forward from 138 and every chip now says so** — `claims[]`
+did not grow, because on a day whose news was nine dated cutovers no competitor shipped a perf or
+price claim. Ledger: patch 297 → **298**, events 61 (unchanged: **nine dated rows land TODAY and
+their dates have not passed**, so the retirement pass belongs to edition 140), retired_events 141.
+Countdowns: 37 rewritten, 94 declined. **The quarterly Skills/Build re-rank across all four chairs
+is due 2027-01-01.**
