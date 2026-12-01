@@ -19814,3 +19814,48 @@ section-shell `data-chips`, which were one edition stale on the parent). Claim W
 Question Forecast, Gap Ledger, Benchmark Scoreboard, Promise Tracker, Perf Signals, Build Radar,
 Skills Radar and Vendor Dossiers **carry forward from 139 and every chip says so**. **The quarterly
 Skills/Build re-rank across all four chairs is due 2027-01-01 — 31 days out.**
+
+### Post-run 2026-12-01 — a FIFTH deletion of the same breach file, and a NEW one beside it
+
+Landing the tooling on main-track, the pre-commit privacy grep (the 11-10 rule, run over the files
+actually being committed) returned two hits, and only one was the known case:
+
+- **`tools/lens/build_lens_030.py` is STILL on `origin/main`** — 107 KB, 18 positioning-marker
+  lines. The 10-11, 11-07, 11-10, 11-12 and 11-15 notes each record deleting it, and **every one of
+  those deletions landed on a `claude/*` branch that was never merged**, so the file has been
+  publicly readable on `main` throughout. Deleted again; this is the fifth attempt and it only
+  takes effect when the branch merges.
+- **`tools/lens/editions/` is NEW and is the same class.** Yesterday's run committed three
+  per-edition build scripts, and **`read_139.py` carries the authored chair Read prose verbatim** —
+  the lede, the "Where to spend today's attention" bullets, the `SIMULATED CHAIR` banner and the
+  mirror paragraph. That is precisely what the stored prompt forbids: *"NEVER write … any lens
+  content into the git repo or any file that gets committed/pushed — the repo and gh-pages are
+  PUBLIC."* It is absent from `main`, so deleting it on the branch keeps it from ever arriving.
+
+**Deleted the whole `editions/` directory rather than triaging the three files**, because the 10-11
+rule already decides it: *"a point-in-time lens build script is not committable, however good the
+provenance argument is. Commit the machinery and keep the edition's prose in the scratchpad — the
+published artifact is already the provenance."* Triaging them file by file would have meant
+arguing about which of `build_139_sections.py`'s ledes counts as positioning, which is exactly the
+judgement the rule exists to remove.
+
+**The lesson is about where a deletion lands, not about remembering to delete.** A privacy fix that
+lives only on an unmerged branch is not a fix — and the commit message creates a false record that
+it was handled, which is why five runs in a row each believed the previous one had done it. Two
+cheap checks that would catch it next time: grep **`origin/main`** rather than the working tree
+(`git grep -lE '<marker>' origin/main -- tools/`), and treat "a prior note says this was deleted"
+as a claim about a merge, never about the repo.
+
+Verified after the deletions: zero positioning markers and zero artifact-id/URL hits anywhere in
+`tools/`, and all five module selftests still green (`lens_guard` 5 failure modes,
+`lens_extra` 8/8 + probe 8/8, `patch_radar` 14/14, `countdowns` 18/18, `events_table` PASS) — the
+machinery is content-free, which is the whole point of the split. `corrections_064.py` stays, per
+the 11-26 measurement that it carries dated ledger facts rather than positioning (0 markers), and
+`corrections_139.py` was checked the same way (0 markers).
+
+**Branch state:** `claude/great-clarke-o68xxo` recreated from `origin/claude/great-clarke-k5p7lf`
+(verified a descendant of `origin/main`, so the merge is a fast-forward, and a strict superset of
+main's `tools/` — 41 files against 17, with nothing on main absent from it). It carries the full
+19,816-line CLAUDE.md, the nine lens modules main lacks, and the two deletions. **`main`'s
+CLAUDE.md is 2,312 lines against gh-pages' 19,816 — ~70 editions behind — and `main`'s `tools/` is
+~2 months stale; one merge of this branch closes both.**
