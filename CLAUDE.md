@@ -20145,3 +20145,279 @@ markup de-nest) and the `section::key` scoping helper for ambiguous ledger keys.
 **`main` is still ~2 months stale in `tools/` and ~70 editions behind in `CLAUDE.md`.** Findings
 were **appended** to the gh-pages copy, never copied over it (the 11-15 rule, the only lossless
 direction).
+
+## Run findings 2026-12-03 (edition 142)
+
+**Clean run mechanically, with one self-inflicted quality regression that is the lead.** All 19
+agents completed, no suspension, no parked prompt, both hooks clean. Dashboard pushed `03ba9b6`;
+the Pages **`deploy` job completed `success` at 14:28:45Z**, ~100s after the push. Lens published
+as **Version 108** (`1796308371-43e7`). Hook logs audited on the event FIELD per the 11-05
+lesson: `/tmp/claude-artifact-hook.log` **4 records** (list, `read` with `path`, the plain `read`
+a republish requires, publish) and `/tmp/claude-bash-hook.log` **235** — **all `PreToolUse` at
+`mode=auto`, zero `PermissionRequest` in either**.
+
+### THE LEAD: I launched all 19 research lanes on Sonnet, and every brief came back 2-4x shorter
+
+The `model: "sonnet"` override went onto all nineteen `Agent` calls. Consequences, measured
+rather than estimated: sum of brief text **220,124 chars against 628,339** yesterday, per-lane
+**~11,600 vs ~33,000**, items **379 vs 654**, run tokens **3,021k vs 4,640k**, and wall time
+1-3.5 min per lane against 6-12. **Every one of the nineteen dropped by 2-4x** — and that
+uniformity is what identifies it: nineteen independent editorial choices do not land inside one
+narrow band. The same signature reasoning as the 08-31/09-12 suspension rule, applied to output
+size instead of transcript mtime.
+
+**The expensive part was not the length, it was that I first explained it away.** My initial
+synthesis said the item count was down "because the lanes spent the day verifying rather than
+discovering — a trade this run asked for." That is a plausible, flattering story and it was
+wrong; I had asked for verification, so the evidence appeared to fit. What settled it was
+measuring the per-topic deltas and finding **all nineteen** down by a similar factor. **Rule:
+when a run's own numbers move and a narrative is available that credits the run, measure the
+distribution before believing it.** Corrected on the edition's face, in the Longitudinal note and
+in the notification.
+
+**What did NOT degrade, and this is worth knowing before concluding the briefs were bad:** the
+lanes were well-sourced and produced this edition's three best findings. Shorter is not wrong.
+The judgement call was to publish rather than spend another ~4.6M tokens re-running correct work
+for more prose; the cost of re-running is the user's to pay and the substance was already there.
+**Next run: omit the model override and let the lanes inherit the session model.**
+
+### Three of the board's OWN standing claims fell, and all three came from lane prompts I wrote
+
+The verification day worked, and what it mostly caught was us. This is the 12-01 rule ("a
+standing fact with no date on it is the least-checked thing in the run") firing three times:
+
+- **ClickHouse DID backport the Brotli fix to all four supported lines.** Yesterday's enrichment
+  said "26.11 only — 26.10, 26.9 and both LTS lines carry <=1.2.0", and I repeated it into the
+  challengers lane's prompt. PR #127419 was backported as **#127775-#127778** and shipped in
+  26.10.3.6, 26.9.26.18, 26.8.35.17 and 26.3.61.13 in late October, before the KEV date. **The
+  "26.11 only" reading was a CHANGELOG ARTEFACT**: that file records only the release a change
+  *first* appeared in, so a backport to a release branch is invisible in it. The 11-24 note on the
+  same row had it right from the submodule SHA, and the 12-02 enrichment regressed it. **For a
+  patch-train project, read the PR's backport list, never the aggregated changelog.** The real
+  no-reachable-fix population is DuckDB, which the board already had correct under
+  `duckdb-14-15-stranded-brotli-kev` — and my prompt's "1.x retired" framing was wrong there too,
+  since **1.5 is supported to 2027-03-01 and unpatched**.
+- **React Native 0.89's "SwiftPM becomes the iOS default" was never on a React Native surface.**
+  The mobile lane read the 0.89 RC changelog, the support table and the 0.87/0.88 posts: no such
+  entry exists, and both prior releases still call SwiftPM experimental. What the changelog does
+  carry is SwiftPM fixes plus a hard error (`pod install` now fails on a SwiftPM-converted app).
+  Date holds; the consequence was ours.
+- **CocoaPods trunk was still accepting writes after "permanently read-only".** Four `[Add]`
+  commits landed 12-02 up to 15:59:53Z and a `[Delete]` at 07:53Z on 12-03, while
+  `cocoapods.org` says "now read-only", the blog banners "2 months to go", and the plan post still
+  reads "I *will* switch". Nobody pushed a podspec, so rejection is **untested, not confirmed**.
+
+**The habit that produced all three: I put the board's claim into the lane's prompt as context
+and asked it to re-verify rather than to confirm.** Two lanes came back contradicting the premise
+I had handed them. That is the behaviour to keep designing for — a lane that cannot contradict its
+own brief is only a search engine.
+
+### Sending a thin lane back was worth it: `ok` -> `urgent` and the day's sharpest finding
+
+The appdev lane returned in **50 seconds** with 9 tool calls, zero WebSearch, and an honest
+"Filtered out" listing Python, JVM, Rust, .NET, ORMs, Kafka/Redis, OTel and the package managers
+as **not checked at all**. Rather than accept it, I messaged the agent with a specific gap list
+and two unresolved probes. It came back at 26 tool calls, 16,371 chars, and flipped **`ok` ->
+`urgent`** on a finding invisible in the first pass: **Puppet CVE-2026-115731's named fixes
+(8.22.2 / 9.1.3) exist on no public RubyGems artifact** — the `puppet` gem stops at **8.10.0,
+2024-10-22** — and `api.osv.dev` returns "Vulnerability not found" for the id outright. It also
+found the **`agent-framework` `.pth` payload** (below). **A lane that discloses its own gaps is
+giving you a worklist, not an excuse; read the "Filtered out" section before accepting a status.**
+
+### Patch reachability, five distinct mechanisms in one day
+
+- **No public artifact**: Puppet, above. New shape; joined the no-fix register (50 -> 51,
+  verified by **set difference**, not arithmetic — exactly one row joined, none left).
+- **No build published**: Tomcat CVE-2026-133325 (Critical) still lists 11.0.30 / 10.1.63 as "not
+  yet released" 14 days after disclosure; `downloads.apache.org` tops out at 11.0.29 / 10.1.62.
+  Narrow population (clustering with TLS-PSK on TLS 1.3) and the vendor's own interim remediation
+  — **TLS 1.2** — is available today, which is worth saying so nobody over-reacts.
+- **Advisory names the wrong version**: LiteLLM's GHSA sets "Patched versions" to **1.83.10**,
+  says in prose **"Fixed in 1.83.11"**, and tags `v1.83.10-stable`, while the privilege-escalation
+  chain only closes at **1.83.14** (CVE-2026-47101). A reader who did exactly what the advisory
+  said is still exposed.
+- **Interpreter floor**, five lanes: litellm 1.83-1.92 caps at `<3.14` (so a 3.14 host cannot
+  install the patch at all), `pymongo` 4.19+/`pyarrow` 26.x/`deltalake` 1.7.0 need >=3.11,
+  `python-oracledb` 26.x needs >=3.10, MONAI Label 0.8.6+ needs >=3.11 so a 3.9/3.10 host resolves
+  the **exploited** 0.8.5. `pip install -U` exits 0 in every case.
+- **Transitive pin**: `mongoose@8.24.12` (published 2026-12-01) still pins `mongodb@~6.20.0`, so
+  the ODM ceiling on a CVSS 9.1 held through another release, and the tilde cannot even reach the
+  6.22.0 on the driver's own `6x` dist-tag.
+
+**New supply-chain shape worth its own category: install-time execution.** Microsoft's own
+`agent-framework` 1.26.1/1.26.2 ran their payload from a **`.pth` file at interpreter start** —
+no import required, so reviewing your own imports cannot see it — reportedly signed through a
+compromised Microsoft release pipeline, which is why provenance checking would not have helped.
+Remediation is **not an upgrade**: rebuild clean, rotate, and review OIDC/federated grants,
+because issued tokens survive a secret rotation.
+
+### Flag calibration: 9 urgent, derived, and the lowest of the last eight runs
+
+From `longitudinal.stats`, not typed. The last eight read **14, 14, 14, 14, 12, 14, 11, 9**
+(oldest first), 14-day mean **13.21**, series high **17** (2026-10-24). Today is **-4.21 against
+the mean, 8 below the high, and the lowest of the last eight** — and `urgent_floor8` *includes*
+today, so the correct phrasing is "lowest of the last eight", never "first below the floor" (the
+12-02 trap, avoided by computing `rank8` and distinguishing lowest from tied-for-lowest).
+
+Applied literally all nine pass. **9 flags cover ~8 distinct stories** — the GPT-5 retirement is
+shared by `aidaily` and `databricks`. **Ten lanes held `ok` while carrying real CVEs and wrote out
+their reasoning**: `frontend` (a 229-fix Chrome milestone with 15 Criticals, all shipping through
+auto-update, plus a 9-day-overdue Chromium KEV that is an embedder obligation not a web-app one),
+`bigquery` (a Critical patched server-side, no customer action), `snowflake` (two driver CVEs with
+fixes, neither in KEV), `fabric` (**zero** Fabric/Synapse/Power BI products in MSRC's 677-product
+November tree, measured), `mongodb` (a CVSS 9.1 needing attacker control of DNS), `formats`,
+`aihw`, `dbhw`, `nl2sql`, `redshift`. That asymmetry is the evidence the lanes discriminated.
+
+### Toolkit gotchas, all three self-documented and all three cost a cycle
+
+- **`patch_rows.find` returns `(section, row)`, not a row.** Three call sites; the error surfaces
+  as `TypeError: tuple indices must be integers`.
+- **`patch_radar.assert_must_show(shown, must)` takes row DICTS for `shown` and key STRINGS for
+  `must`** — the asymmetry is in its docstring, which I had read and still got backwards.
+- **`rewrite_pov_meta` refused a no-op, correctly.** I had already written the meta values by hand
+  into the `pov` dict before re-serialising, so it changed 0 of 32 and raised "a check that matches
+  nothing is not a check". **Fix is to delete the hand-edit and let the guard own the field** — it
+  knows the flat `{chair: {viewid: str}}` shape and asserts the rewrite took. Pre-writing a value a
+  guard is supposed to write is how you disable the guard while appearing to use it.
+
+### Lens guard results, and the size delta fully accounted
+
+**Guard 5 passed on the FIRST assembly at 739 cited units, zero uncited** — eleventh consecutive
+edition, mechanism unchanged since 09-15 (every row generator calls `cite()` inline as it emits).
+`assert_structure` 15 sections, `assert_table_shape` 10 tables, `assert_markup_sane` clean,
+`assert_ledger_markup` **0**, alias-safe **0 parent keys left by omission across 10 sections**
+(section-scoped for the 8 non-retiring sections, UNION forward-only for events per the 11-12
+direction pin), exactly one `</body></html>`, `<title>` exactly `Oracle Competitive Lens — 2026-12-03`.
+
+Size **-109,398 bytes** against the staged parent, accounted to within **+15** (the closing-tag
+collapse): `v-patch` **-48,155** (rows clipped at 1,500 chars, tighter than the parent's),
+`__ledger__` **-35,598** (six retirements, whose long `t` clips to 200 in `retired_events`),
+`__pov__` **-15,380** (v-read and v-wn bodies replaced across four chairs), `v-events` **-5,949**
+(six rows removed), `v-wn` -3,044, `v-read` -847, `v-longitudinal` -81, `__runbar__` +12, `__nav__` -8.
+**10 of 15 sections read exactly +0 bytes**, which is the mechanical proof that a carry-forward is
+a true carry and not a silent rewrite.
+
+Ledger: events 49 -> **44**, retired_events 156 -> **162**, patch 302 -> **303**, no-fix register
+50 -> **51**; claims 172, ownclaims 44, promises 98, gaps 22, benchmarks 25 unchanged. Four
+corrections, five enrichments, two genuinely new rows.
+
+### `reuse_key`'s advisory and the probe both paid, and most stories were already tracked
+
+Probing 18 candidate stories before drafting: **16 were already on the board** and became
+enrichments on existing keys rather than fresh slugs (Puppet, Tomcat, AntiCsrf, LiteLLM, Mongoose,
+Istio, CocoaPods, RN-SPM, ARM32, OS Guard, Yugabyte, EKS, GHA `pull_request_target`, Django,
+Roller, EKS 1.34). **Genuinely new: two** — the `agent-framework` row and the Snowflake DMF grant.
+`reuse_key` then printed the two existing 2026-12-08 rows against the drafted Snowflake row so the
+non-duplicate could be confirmed in seconds. At 142 editions **"already on the board" remains the
+normal case.**
+
+### Ledger health and the dashboard
+
+**379 items, 13 exact + 72 fuzzy = 85 merges, 0 double-counted, match rate 22.4%** — squarely in
+the recent 20-23% band, so the 09-09 length-asymmetry diagnostic was run and **exonerated the
+matcher**: today's median title is 146 chars against the dictionary's recent 131-165, so the low
+item count is upstream of matching (the model change above), not a threshold problem. Dictionary
+**69,477 -> 69,771**. Card: new=15 (+240 more), changed=1, ongoing=15, aged_out=576; **31 of 31
+rows carry a `[src]`** after attaching one by hand (the Yugabyte EOM row, from a URL already cited
+in that same brief for that exact fact — reuse, not invention). `curate.py`'s fatal "pin not found"
+did not fire; all 8 pins and all 15 picks landed. **Six of seven `changed` rows were excluded as
+sev-heuristic artefacts on reworded headlines** — a past-due KEV does not become less severe, and
+an unchanged fact did not move; the one kept is real movement (Azure Flexible Server measurably
+behind the 52-CVE batch). Verified programmatically that **no picked story also appears in
+`ongoing`** (the 09-18 one-story-twice shape). Synthesis: 15 bullets, every `→ seen in:` validated
+against the real display names, 11 inline links all reused from briefs. Dashboard 297,179 bytes,
+`19 topics · 9 flagged · ~3,020k tokens`, generated `2026-12-03 09:10 EST` (Eastern, never UTC).
+
+**The dashboard is 419,136 bytes smaller than yesterday's and the whole delta is the briefs**
+(sum of `md` -408,215, flag_reason -7,400, synthesis -1,301, whatsnew -587, template +0). Stated
+here because a 59% shrink in the public artifact would otherwise look like a build defect.
+
+### Edition numbering: the ledger-file count and the declared edition differ by 2, and the parent wins
+
+Counting ledger files `>= 2026-07-11` gives **143**, implying today is 144; the parent artifact
+declares **edition 141**, making today **142**. The gap is the **2026-09-02 and 2026-09-03
+backfill**: both days got ledger files, and CLAUDE.md records that the private lens cannot be
+backfilled because artifact version history is linear, so no editions were minted for them.
+**Trust the parent's declared `edition` + 1, never a recount** — a recount would jump the visible
+series by two and break the continuity readers see in the version picker. The spec's
+"count of ledger files" rule has been wrong since September.
+
+### Pages: both the 09-14 and 09-17 rules held again
+
+The first job poll showed **only `build`, in progress** — the `deploy` job does not exist until
+`build` finishes, so the empty-commit re-trigger was NOT fired (the 09-12 mistake avoided). Then
+polled `completed_at` rather than `status` (the 11-21 extension): `build` success 14:27:26Z,
+`report-build-status` 14:27:33Z, `deploy` success **14:28:45Z**.
+
+### Source access 2026-12-03
+
+- **`blogs.oracle.com` 403s HTML *and* RSS for a 29th consecutive week**, costing the Oracle
+  `## Performance` channel outright again; the lane said so on its face. `mikedietrichde.com`
+  failed on **every** route this run (empty body via WebFetch, then an HTTP/2 protocol error, then
+  an empty reply via curl) — worse than the 12-02 "homepage serves, articles need curl" split.
+  Connor McDonald's feed served via WebFetch and carried the lane.
+- **CORRECTION to the standing Oracle note:** `oracle.com/security-alerts/cve-to-advisory-mapping.html`
+  404s, but the working map is **`public-vuln-to-advisory-mapping.html`** (200). Also 404:
+  the ADB Dedicated `new-feature-announcements-1.html` tail page, and `.../rest/ords-changelog.html`
+  — so **ORDS is uncovered this run, not quiet**.
+- **`repo1.maven.org` 429s on bursts** and specifically blocked Roller, Kotlin and Hibernate
+  metadata; recorded as *unchecked, not refuted*. `downloads.apache.org` answered for Roller
+  instead and showed the line is now at **6.1.8**.
+- **`api.nuget.org/v3-flatcontainer/<pkg>/index.json`** is the cheapest proof a package is
+  unreachable (404 for `idunno.anticsrf`), and **`rubygems.org/api/v1/versions/<gem>.json`** did
+  the same job for Puppet. Both beat a vendor page for "can I install the fix".
+- **`registry.npmjs.org/-/npm/v1/security/advisories/bulk`** returns what `npm audit` would
+  actually say and is uncapped; `support.google.com` serves a captcha to curl but fine to WebFetch;
+  `blog.angular.dev` 403s, so Angular 22.3 feature content went unread.
+- **WebSearch never bound**: lanes reported 0-5 calls each and several used none, which is the
+  first run in weeks where the 200-call budget was nowhere near exhausted (a side effect of the
+  shorter briefs). The launch order was kept regardless.
+
+### Security sweep, negative result
+
+The Redshift lane fetched `behavior-changes.html` in both variants and reports it **byte-identical
+to the 2026-11-24 baseline on all four counts** (markdown 43,212 / 30 headings vs HTML 68,327 / 33
+tags), plus `cluster-versions.html` both ways (HTML 233,534 / 97 tags, markdown 142,363 / 96
+headings — growth consistent with the patch-207 feature list and no Patch 208 existing yet).
+**Zero on every marker in all four files** (`agent-toolkit`, `Skills for AI`, `AI coding assistant`,
+`search-skills`, `llms.txt`, plus `skill`, `MCP`, `assistant`, `aria-hidden`, `sr-only`,
+`hiddenDirective`). One worthwhile nuance it recorded against its own prior framing: here the
+markdown variant carries slightly **less** than the HTML, not more.
+
+**No agent-directed instruction block was found by any lane, no `llms.txt` was fetched, no skill
+file was loaded, and no command suggested by a fetched page was executed.** Sightings continue, and
+one is a genuinely new shape carried over from 12-02 and now confirmed as the sharpest: a vendor
+**404 page addressed to automated clients** (`docs.pinot.apache.org`) telling the fetcher to GET a
+`.md` URL with `ask` and `goal` parameters so the vendor's own model answers — *an error page
+offering an agent a question-answering API in place of the content*, which would have substituted a
+vendor-generated answer for a primary source. Also: Next.js 16.5 ships `next upgrade --ci` in which
+a coding agent opens the upgrade PR, `solid-js@2.0.4` ships three `SKILL.md` files in its published
+tarball (the frontend lane measured the tarball at 45 files / 876,442 bytes and **did not open
+them**), and `developer.android.com/distribute/play-policies`, `modelcontextprotocol.io` and the
+Next.js docs front-matter all advertise an `llms.txt` index. All treated as data.
+
+### Scope, stated on the edition's face
+
+142 refreshes Today's Read on all four chairs, Since yesterday, Event Horizon, Patch-Risk Radar,
+Longitudinal, the embedded ledger and all seven identity sites. Claim Watch, Mirror, Question
+Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills
+Radar and Vendor Dossiers **carry forward from 141 unrevised and the edition says so** — the day's
+research was corrections, patch reachability and dated obligations rather than competitive perf or
+price claims, and `claims[]` did not grow. **The quarterly Skills/Build re-rank across all four
+chairs is due 2027-01-01 — 29 days out.**
+
+### Tooling and branch state 2026-12-03
+
+Staged `tools/` from `origin/claude/great-clarke-o68xxo` (12-01, verified a strict superset of
+`k5p7lf`, whose only extra files are per-edition scripts). **All module selftests green before
+use** — `lens_guard` 5 failure modes, `lens_extra` 16/16 + 8/8 + 8/8, `patch_radar` 10/10 + 14/14,
+`countdowns` 18/18, `events_table` PASS, `patch_rows` 7/7, `shared_rules` selftest, and
+`extract_briefs` **13/13**. Per the 09-19 habit I grepped the staged `extract_briefs.py` for the
+`SubagentHandback` preference yesterday's note claims is in it — **present**, along with the
+11-26 contract-marker decision table. **No module changed this run**; every failure above was in
+my own per-edition scripts.
+
+**The 12-02 run's own branch was never pushed**, so `lens/build/denest.py` and the `section::key`
+scoping helper that note recommends landing do **not** exist on any remote. `main` remains ~2
+months stale in `tools/` and ~70 editions behind in `CLAUDE.md`. Findings here were **appended**
+to the gh-pages copy, never copied over it (the 11-15 rule, the only lossless direction).
