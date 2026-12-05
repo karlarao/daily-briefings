@@ -20690,3 +20690,260 @@ and Vendor Dossiers **carry forward from 142 unrevised and the edition says so**
 was corrections, patch identity and dated obligations rather than competitive perf or price claims, and
 `claims[]` did not grow. **The quarterly Skills/Build re-rank across all four chairs is due
 2027-01-01 — 28 days out.**
+
+## Run findings 2026-12-05 (edition 144)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks
+clean.** Launched 09:09 EST, last brief in ~14:36, dashboard pushed `8aed0c9` with the Pages
+**`deploy` job `success` at 14:36:05Z** (~36s after the push), lens published as **Version 110**
+(`1796481793-1404`). Hook logs audited on the event FIELD per the 11-05 rule:
+`/tmp/claude-artifact-hook.log` **4 records** (list, `read` with `path`, the plain `read` a
+republish requires, publish) and `/tmp/claude-bash-hook.log` **915** (469 allow / 446 pass) —
+**all `PreToolUse` at `mode=auto`, zero `PermissionRequest` in either.** Run tokens **4,452,400**
+(second-highest; the 12-04 record is ~4,809k). `apply_harness_tokens` moved **+0 across 19/19**,
+the expected result — I extracted every lane only after its completion notification.
+
+### 16 urgent lanes, and the correction is that this is NOT a series record
+
+Audited one at a time against the literal definition; all 16 survive, and the three `ok` lanes
+(bigquery, dbhw, redshift) each wrote out why nothing met the bar while holding real CVEs.
+**I said "a new series high" mid-run and that was wrong** — `longitudinal.stats` puts the high at
+**17 on 2026-10-24** against a 14-day mean of **13.14**, so 16 is the highest of the last eight
+runs (`11, 9, 12, 16` closing a `14, 14, 12, 14` opening) and one below the record. Computing it
+before writing the Longitudinal prose is what caught it; the 09-20 rule (interpolate every figure
+in prose from the table it describes) is now applied to the rank sentence too. **16 flags cover
+14 distinct stories** — GPUStack's KEV entry is shared by aihw and aiappdev, the 12-10 Delta write
+changes by databricks and formats.
+
+The cause is structural and visible on the Event Horizon: **13 dated rows fall in the five days
+2026-12-07..12-11**, 19 inside fourteen days, and **nothing retired** because no row was dated
+12-04. Four of those obligations have opt-outs that are **preconditions rather than settings**
+(Databricks' MCP grant needs the tag first; Snowflake's data-metric grant needs the parameter
+before the grant exists; Snowflake's agent sandbox opt-out itself expires 2027-02-20; Fabric's
+inactive SQL pool configs must be exported before they stop being retrievable). That is now stated
+on the Event Horizon's face, because "read the action column before the date column" is the whole
+point of those four rows.
+
+### THE LEAD FINDING: a correction edition 143 wrote down was never applied to the row
+
+The 12-04 run measured that the AKS row's "Windows Server 2019/23H2 stop getting VHD updates"
+pairing was three months stale (WS2019 unsupported 2026-03-01, 23H2 2026-05-15) and recorded it in
+these notes — **and the row text still said it this morning, so edition 143 shipped the stale half
+again.** Found by probing the board's dated rows before drafting, not by a guard. **A correction
+written down is not a correction applied; the board is the artefact, the notes are not.** Worth a
+habit: after writing a correction into CLAUDE.md, grep the ledger for the string you just
+retracted. Nothing in the guard set can catch this class — the row was well-formed, cited and
+internally consistent, just wrong.
+
+### Two lanes re-tested yesterday's conclusions, with opposite outcomes
+
+This is the clearest return yet on putting the board's own claim into a lane's prompt and asking
+it to **re-verify** rather than confirm.
+
+- **Databricks CONFIRMED and sharpened the 12-04 `CREATE OR REPLACE VIEW` finding.** It shipped
+  **2026-08-10** on DBR 19 and **2026-08-24** on Databricks SQL 2026.35 — 114 days before the
+  2026-12-02 date all three what's-coming pages still phrase as "will". It also named the surface
+  to trust: the **language manual**, which states a predicate (18.3 does not preserve, 19+ does)
+  rather than a flag day, and found that **DBSQL warehouses are the one compute type with no
+  surface stating their default at all**. Then it quantified the whole problem: of 79 what's-coming
+  sections, 28 carry a day-precise date and **15 of those 28 (54%) have already elapsed**, the
+  oldest by nine months, all still worded "will soon".
+- **Challengers FAILED its re-test, by exactly the mechanism 12-04 identified.** It reported
+  ClickHouse 26.11 as "the only line where the brotli v1.2.1 bump appears", having grepped
+  `CHANGELOG.md` and the newest per-patch notes for zero hits. I checked the backport PRs instead:
+  **#127778 → 26.10 (merged 2026-10-25), #127777 → 26.9 and #127775 → 26.3 (both 2026-10-26)**,
+  each titled "Bump `brotli` from v1.2.0 to v1.2.1" and each naming CVE-2026-111497. **The lane
+  grepped `v26.10.22.17-stable` — patch 22 of a line fixed at patch 3** — and a per-patch changelog
+  structurally cannot show an earlier patch's backport. Corrected the brief in place before it
+  reached the dashboard, because "no fix on ClickHouse 26.10/26.9/26.8-LTS" is actively harmful
+  advice on a KEV'd 9.8. **Second consecutive edition where the changelog was wrong on this row and
+  the PR list was right.**
+
+**Generalisable: a lane re-deriving a retracted error from the same wrong surface is evidence the
+SURFACE is the trap, not that the lane was careless.** The fix belongs in the topic spec ("for a
+patch-train project read the PR's backport list, never the aggregated changelog"), not in a
+reminder.
+
+### Corrections of corrections, now at four consecutive days
+
+- **LiteLLM's floor was corrected a THIRD time and this one generalises past LiteLLM.**
+  `litellm>=1.100.4` still admits **six vulnerable builds**: four parallel maintenance lines got
+  one coordinated fix drop on 2026-09-29 (1.100.4/1.101.3/1.102.2/1.103.1 within 32 minutes), so
+  the **pre-fix heads of the higher lines sort ABOVE the post-fix tail of the lower one**
+  (1.101.0–1.101.2, 1.102.0–1.102.1, 1.103.0, all still carrying CVE-2026-114612). **The `>=`
+  operator is itself the defect.** Measured independently by the same lane on the MCP Python SDK
+  (`mcp>=1.30.0` admits 2.0.0–2.1.1) and by the MongoDB lane on `mongoose@8`. Correct remediation
+  is a *set* of per-line floors, or a pin — and no scanner, Renovate policy or SBOM field can
+  express that.
+- **MongoDB: the clean floor is 7.9.1, not the 7.8.0 the board carried** (CVE-2026-129929 affects
+  `>=0 <7.9.1`, every version ever published). And 12-04's "the fix IS reachable on latest"
+  correction is true but nearly useless: **`mongoose@8` pins `~6.20.0`** while Mongoose's own
+  support page tells readers to run 8.x. Also settled: deleting `timeoutMS` **is** the complete
+  remediation for the cross-user pool-desync CVE — 6.22.0's entire changelog is "make timeoutMS a
+  no-op", the vulnerable branch in `Connection.sendWire` is still in the tree and merely
+  unreachable, and NODE-7929 (which specified closing the socket) was closed **Duplicate**.
+  **Withdrawing a feature is now an accepted security fix, and the defect survives it.**
+- **Yesterday's retraction of the APEX comment-block finding was ITSELF wrong, and the Oracle lane
+  recorded both halves so it stops oscillating.** 12-04 tested `docs.oracle.com` release-notes
+  pages (3 comment blocks, no `RDS`) and retracted. The page the original note meant is
+  `oracle.com/tools/downloads/apex-downloads/apex-262-known-issues/`, which holds exactly **116**
+  comment blocks with two `Amazon` and three word-boundary `RDS` hits — a complete commented-out
+  "Amazon RDS for Oracle Customers" section telling RDS users to file a support request, invisible
+  to a human browser and stale against the live bundle. **Two Oracle hosts, two page builds, one
+  page name.** This is rule 6 of the SHARED_RULES handoff chain working as intended.
+- **Two carried claims partially WITHDREW on re-verification**, which is worth as much as a
+  correction: AWS's page no longer lists EKS 1.34 under *standard* support (correctly extended now)
+  — what survives is the 6× billing and an auto-upgrade AWS will not date; and GitHub's "currently
+  runs in evaluate mode" phrasing is gone, replaced by the same defect in a different sentence
+  ("will be enforced on December 2, 2026", three days after enforcement).
+
+### Patch reachability now has seven named shapes, and the register is at 56
+
+Up five from 51, verified by **set difference, not arithmetic**: three new rows (CockroachDB's two
+lost-write advisories, `trino-storage`, Next.js) and **two existing rows that today's corrections
+pushed into the register** (LiteLLM — no build installable on 3.9; MongoDB — four of five CVEs
+fixed only on 7.x). None left. The shapes: the project will never ship (Apache Axis, one artifact
+from 2006, and the fault arrives in a SOAP *fault* **response** to your own outbound call); the
+repository is archived and 404s (`trino-storage`, `allow-local-files` defaults true); the fix is
+licence-gated (Puppet Enterprise — `yum.puppet.com/puppet9/` 404s; Spring Security 6.x/5.x);
+announced but unpublished 22 days on (Tomcat's Critical, TLS 1.2 as the vendor's own interim, and
+11.0.29 deprecates `EncryptInterceptor` "in favour of TLS-PSK", the exact channel it breaks);
+**the KEV-named fix is itself short** (Roller 6.1.6 vs the real floor 6.1.8 — 6.1.6 still carries
+the 15 CVEs fixed in 6.1.7; GPUStack's 2.2.0 vs 2.3.1, 18 advisories short); no fix on your major
+at all (MongoDB Node 6.x, react-router 6.x, Argo CD 2.x, CockroachDB v24.1/v24.3); and a fix
+needing an interpreter or major upgrade.
+
+**`PRAD.count_no_fix` and my own set-difference predicate disagreed by one** — the 12-03 "two
+predicates for one concept" finding recurring. The Next.js row said "no patched version exists",
+which the radar's literal `no fix` test does not see. **Fixed by making the field satisfy both
+predicates rather than loosening the one other code reads** — a `due` field is not prose.
+
+### Lens mechanics
+
+**`assert_not_parent_identity` failed the first assembly and was right to.** My corrections legitimately
+say what edition 143 did, and a bare "edition 143" is indistinguishable from the page claiming to
+*be* 143. The guard's `_BACKREF` whitelist accepts `carried (forward) from`, `vs`, `versus`,
+`against`, `compared with/to`, `relative to`, `since` and `ed.` — **a bare `from` is NOT in it**,
+which cost one cycle. Rewrote all seven back-references to the `ed. 143` form, which is the house
+style the 09-18 note records. **Do not weaken this guard to accommodate prose; it has a vocabulary,
+use it.**
+
+**All other guards green on the FIRST assembly: guard 5 at 778 cited units / zero uncited**
+(thirteenth consecutive edition — mechanism unchanged since 09-15, every row generator calls
+`cite()` inline), `assert_structure` 15 sections, `assert_table_shape` 10 tables,
+`assert_markup_sane` clean, alias-safe **0 parent keys left by omission across 9 sections**,
+exactly one `</body></html>`, title exact, and **all eight identity sites** agree on 144 /
+2026-12-05 (title, masthead, GEN/ED/DSLUG, runbar spans, `var NAV`, `povContent.meta`, `.c`, `.e`).
+
+Size **+23,814 bytes**, accounted to within **−350** (the closing-tag collapse): `__ledger__`
++13,553, `v-events` +4,470, `__pov__` +3,627, `v-wn` +1,253, `v-patch` +1,106, `v-read` +142,
+`v-longitudinal` +65, `__nav__` +9, runbar −66. **10 of 15 sections read exactly +0 bytes** — the
+mechanical proof a carry-forward is a true carry.
+
+**SETTLED: the parent's two `</body></html>` pairs are host behaviour, not a compounding bug.**
+The 09-20 note worried that a builder appending directly to stored source would compound them.
+Measured the cycle: `strip_host_wrapper` takes the stored copy to **0**, `normalize_closing_tags`
+restores exactly **1**, the publish asserts 1, and the stored copy comes back with **2** — so the
+host adds one on store and the cycle is stable at 2 forever. Nothing to fix; recording it so a
+future run does not re-investigate.
+
+**`reuse_key`'s advisory printed same-date parents for all three new events** (1 already on 12-07,
+2 on 12-09, 4 on 12-15) and confirming none was a duplicate took seconds. **The board already
+carried 16 of the window's dated rows before today** — at 144 editions "already on the board"
+remains the normal case. One partial overlap I caught by hand and the advisory could not: my new
+CockroachDB row re-described C20261118-1, which was already tracked; narrowed it to -2/-3 and
+cross-referenced the existing row instead of shipping a second copy.
+
+Ledger: events 48 → **51**, patch 305 → **309**, 12 corrections, 7 new rows, **0 retirements**.
+
+### Tooling and spec changes landed
+
+- **`SHARED_RULES.md` split, acting on the 12-04 flag.** It had reached 1,468 lines / ~54k tokens,
+  past what a lane can read — the 12-04 `aidaily` lane read lines 1–578 and then grepped. Now a
+  **399-line core (~9k tokens, readable in full)** plus **`SHARED_RULES_APPENDIX.md`** as an
+  explicit grep target holding editions 124–141. All 19 lanes were told to read the core in full
+  and grep the appendix; none reported a budget problem.
+- **`TOPIC_SPECS.md` de-rotted.** It carried hand-typed relative-time claims from 2026-11-28 —
+  "re:Invent has NOT started — it is 2 days out", "this is the Saturday of US Thanksgiving weekend",
+  "a three-vendor wall lands 2026-11-30 (2 days out)". **This is the class `shared_rules.py` exists
+  to prevent, in the other file 19 lanes read.** Replaced with pointers to the generated countdown
+  block plus an explicit rule that no relative-time claim belongs in that file; the 11-30 wall block
+  was rewritten to keep its two durable lessons and drop its dates. Also refreshed two stale
+  *measured* baselines (the `docs.aws.amazon.com` soft-404 is now HTTP 302 at ~273 bytes;
+  `cluster-versions.html` byte counts moved) and **dropped the dead ADB Dedicated
+  `new-feature-announcements-1.html` URL**, which the Oracle lane found now 404s to both clients.
+- Rewrote `curate.py`'s PICKS / PIN_ONGOING / EXCLUDE_ONGOING / EXCLUDE_CHANGED against today's row
+  wording. **Nine of eleven `changed` rows were sev-heuristic artefacts on reworded headlines** —
+  the fact had not moved in any of them (PgBouncer "urgent→high" while still unfixed; Fabric's tz
+  bug "urgent→normal" while still unfixed). Excluded them; kept 2. Card: new=15 (+413 more),
+  changed=2, ongoing=15, aged_out=513, **32 of 32 rows carry a `[src]`** after attaching two by
+  hand from URLs their own briefs already cited.
+
+### Source access 2026-12-05
+
+- **`blogs.oracle.com` 403s HTML *and* RSS for a 30th consecutive week** (re-probed `/optimizer/`,
+  `/optimizer/rss`, `/exadata/rss`, `/feed`), so the Optimizer / In-Memory / Smart Scan /
+  Exadata-monthly channel is a standing structural gap and the Oracle brief says so on its face.
+  **`mikedietrichde.com/feed/` failed BOTH ways today** (HTTP/2 `PROTOCOL_ERROR`, empty HTTP/1.1
+  reply to curl, empty body to WebFetch) — a regression on the 12-04 note that curl worked. Connor
+  McDonald's inversion holds (429 to curl, full via WebFetch).
+- **CORRECTION to a standing note, from two lanes independently: the AWS doc-commit-feed trick is
+  per-guide, not per-host.** `github.com/awsdocs/amazon-redshift-management-guide` was **archived in
+  June 2023**, so its `doc_source/` is three years stale and a lane following the standing advice
+  reads 2023 text as current; and the EKS path needs a `versioning/` segment
+  (`latest/ug/versioning/kubernetes-versions.adoc.atom`) — **a negative sourced from the wrong path
+  is not a negative.** Verify the repo is live before trusting its feed.
+- `docs.aws.amazon.com` soft-404 is **302 at 273 bytes** for `/mgmt/` and **271** for `/dg/`;
+  `/mgmt/doc-history.html` 302s while `/mgmt/document-history.html` serves. `repo1.maven.org` 429s
+  on bursts (space them ~4–15s); `org.apache.roller:roller-project` has no Central metadata at all.
+  `api.osv.dev/v1/query` rejects `{"vulnerability_id": …}` — use `/v1/vulns/<id>`.
+  `github.com/advisories/<GHSA>` serves via WebFetch and 403s to curl, which is how the Argo CD
+  global-DB 404s were distinguished from a client failure. `proxy.golang.org` needs the `/vN` path
+  (`fluxcd/flux2` reports v0.41.2 from 2023 on the bare path, v2.10.1 on `/v2`; Grafana reports
+  `v5.4.5+incompatible` from 2019, so Grafana is **unchecked, not quiet**).
+  `cveawg.mitre.org/api/cve/<id>` exposes the CNA's own `lessThan` structure, which is what settles
+  "is there a 6.x fix" — OSV flattens it. `jira.mongodb.org/rest/api/2/issue/<KEY>` is the only
+  place a MongoDB fix's *reasoning* is written down.
+
+### Security sweep and the affordance line
+
+**Redshift's standing negative result holds, byte-exact for a seventh consecutive measurement:**
+`behavior-changes.html` markdown **43,212 bytes / 30 headings vs HTML 68,327 / 33** — identical to
+the 11-24 baseline — with **zero** matches for `agent-toolkit`, `Skills for AI`,
+`AI coding assistant`, `search-skills` and `llms.txt` across all four files, broadened to `skill`,
+`MCP`, `assistant`, `aria-hidden`, `sr-only` and `hiddenDirective`: still zero, **44 measurements,
+all zero**.
+
+**The affordance is now arriving as a DEFAULT GRANT, which is the escalation worth recording.**
+Databricks grants `account users` EXECUTE on every built-in MCP from the week of 12-07 unless you
+tag it first, and its CLI 1.30.0 auto-updates installed AI tools on the first run of each new CLI
+version (so a pinned-CLI estate gets a skill-file bump from a routine version bump). Fabric's Core
+MCP server exposes **41 tools of which 25 mutate** — including `delete_workspace` and
+`onelake_create_or_update_data_access_roles`, which *replaces* every data-access role on the item —
+and its own docs state it "doesn't add settings or audit logs of its own", so the enforcement
+boundary is the client's approval UX. `run_bq_command` runs any `bq` command behind a three-command
+denylist **phrased as a prompt to the model**, and BigQuery's remote MCP `tools/list` answers
+unauthenticated. **The counterweight is real and is a direction change: Oracle's ORDS 26.3.1 can now
+DISABLE the MCP `sql_run` tool and ADB Serverless added enable/disable toggles for its A2A and MCP
+servers; Storybook 11 removed `storybook ai`.** Governance is arriving behind capability, not with
+it. Three agent-directed affordances were *sighted and treated as data* — React Native's release
+process now recommends a first-party Claude Code skill at `.llms/skills/release-copilot/SKILL.md`,
+Solid 2.0 ships `skills/reactivity-diagnostics/SKILL.md` inside its published tarball, and
+`developer.android.com`'s `.md.txt` variant advertises an `llms.txt` index. **No lane fetched an
+`llms.txt`, loaded a skill file, or ran a command a page suggested.**
+
+**New staleness surface worth a standing note: the agent-served variant of a vendor doc can be a
+MAJOR VERSION behind.** `developer.android.com/build/releases/gradle-plugin` serves AGP 9.5.x in
+HTML and **AGP 8.13.2 in `.md.txt`** — and the markdown variant hands you a pinned version to
+paste. The Studio markdown variant on the same host is current, so this is **per-page, not
+per-host**. Cross-check Google Maven's `maven-metadata.xml`, which was right.
+
+### Scope, stated on the edition's face
+
+144 refreshes Today's Read on all four chairs, Since yesterday, Event Horizon, Patch-Risk Radar,
+Longitudinal, the embedded ledger and all eight identity sites. Claim Watch, Mirror, Question
+Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills
+Radar and Vendor Dossiers **carry forward from 143 unrevised and the edition says so** — the day's
+research was dated obligations, patch reachability and corrections rather than competitive perf or
+price claims, and `claims[]` did not grow. **The quarterly Skills/Build re-rank across all four
+chairs is due 2027-01-01 — 27 days out.**
