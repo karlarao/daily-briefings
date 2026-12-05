@@ -46,7 +46,11 @@ note its date). These are the source of truth for ADB feature rollouts:
   - ADB Dedicated — new feature announcements:
     https://docs.oracle.com/en/cloud/paas/autonomous-database/dedicated/adbaa/new-feature-announcements.html
   - ADB Dedicated — earlier announcements (for the tail of the 30-day window):
-    https://docs.oracle.com/en/cloud/paas/autonomous-database/dedicated/adbaa/new-feature-announcements-1.html
+    (DROPPED 2026-12-05: the ADB Dedicated 'earlier announcements' page
+    new-feature-announcements-1.html now 404s to BOTH WebFetch and curl. The main
+    new-feature-announcements.html page carries January 2026 onward, so the 30-day
+    window is still covered from it alone. The ADB Serverless 'previous feature
+    announcements' page does still serve, but tops out at December 2025.)
   - ADB Serverless — what's new:
     https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/whats-new-adwc.html
   - ADB Serverless — previous feature announcements (for the tail of the window):
@@ -154,18 +158,29 @@ avail 7) dist/sort strategy, ANALYZE, late-binding views, RLS, dbt-redshift 8)
 CVEs/KMS/IAM/RBAC 9) Serverless base-RPU & RA3 pricing, Advisor, snapshots, SYS_*
 views 10) drivers/Data API/Query Editor v2/dbt. Distinguish Serverless vs RA3, region.
 Working doc URLs: `behavior-changes.html` and `cluster-versions.html`, fetched with
-`Accept: text/markdown` (plain fetch gets the JS shell). `docs.aws.amazon.com`
-soft-404s with HTTP 200 at ~2,319 bytes under `/mgmt/` and ~2,347 under `/dg/` —
-check body size. The AWS what's-new search API is stale; the RSS feed holds ~11 days.
-**AWS re:Invent (2026-11-30 .. 12-04) has NOT started — it is 2 days out and after
-this window.** Few in-window items is calendar position, not a stale feed; say so.
+`Accept: text/markdown` (plain fetch gets the JS shell). `docs.aws.amazon.com`'s soft-404 baseline CHANGED on
+2026-12-04: a nonexistent `/mgmt/` page now returns **HTTP 302 at ~273 bytes**,
+not HTTP 200 at ~2,319, so the body-size check for that host is OBSOLETE and a 302
+is the cheap negative. Narrowing: `/dg/behavior-changes.html` and
+`/dg/cluster-versions.html` 302 because those pages live under `/mgmt/`; other
+`/dg/` pages serve. Re-measure the baseline rather than trusting this line. The AWS what's-new search API is stale; the RSS feed holds ~11 days.
+NO RELATIVE-TIME CLAIMS BELONG IN THIS FILE. Where the run date matters (a
+conference window, a countdown, "N days out"), SHARED_RULES.md carries it and
+GENERATES it from today — see `shared_rules.py`. AWS re:Invent runs 2026-11-30 ..
+2026-12-04 each year; work out from the generated block where today sits relative
+to it. Few in-window items can be calendar position rather than a stale feed —
+say which you believe and why.
 STANDING SECURITY SWEEP (this lane owns it): fetch `behavior-changes.html` in BOTH
 the HTML and `Accept: text/markdown` variants, record byte counts and heading counts
 for each, and grep both for `agent-toolkit`, `Skills for AI`, `AI coding assistant`,
 `search-skills`, `llms.txt` using `grep -o <marker> | wc -l` (a plain grep -c counts
 LINES, not occurrences). Do the same for `cluster-versions.html`. Recent baselines:
 behavior-changes markdown 43,212 bytes / 30 headings vs HTML 68,327 / 33;
-cluster-versions markdown 140,870 / 96 vs HTML 231,798 / 97. Report the numbers and
+cluster-versions grew on 2026-12-04 by markdown +1,493 / HTML +1,736 with heading
+counts unchanged — the shape of two version lines being appended, so re-measure
+rather than treating the old figure as the baseline. **Test by content marker,
+never by byte ratio**: the markdown "content loss" shape has produced false
+positives at 7.3x and 15.3x on thin link-hub pages where every marker matched 1:1. Report the numbers and
 whether they moved. Then broaden to `skill`, `MCP`, `assistant`, `aria-hidden`,
 `sr-only`, `hiddenDirective`. Report ZERO counts explicitly — a negative result
 stated with its numbers is the deliverable here.
@@ -355,9 +370,12 @@ Scope: the AI INDUSTRY/TOOLING view for a working engineer — frontier model re
 Windsurf, Zed, OpenCode), OSS AI infra (vLLM/SGLang/llama.cpp, LangChain/LlamaIndex),
 AI security/safety incidents, AI policy/regulation, notable industry moves.
 WINDOW: past 24–48 HOURS (not 30 days). Label anything older that's just now breaking.
-NOTE THE CALENDAR: this is the Saturday of US Thanksgiving weekend — a 24–48h window
-over a US holiday weekend can legitimately be thin. Say so rather than padding, and
-check non-US sources.
+NOTE THE CALENDAR, BUT TAKE THE DATE FROM SHARED_RULES.md, NOT FROM HERE: a 24-48h
+window over a US holiday weekend can legitimately be thin. Work out where today
+sits from the generated countdown block, say so rather than padding, and check
+non-US sources. (A hand-typed "this is the Saturday of Thanksgiving weekend" sat
+in this file for a week after it stopped being true; the 2026-12-05 lane caught it.
+No relative-time claim belongs in this file.)
 DEDUP: OWNS model releases/pricing/benchmarks, coding-agent & dev-tool news, AI
 policy, industry moves. DEFER "how to build with the APIs" (primitives, MCP, agents,
 RAG, eval, serving cost) to "AI App Dev". DEFER GPU/accelerator/inference-HARDWARE
@@ -375,12 +393,19 @@ jailbreaks, supply-chain, incidents/postmortems 7) policy/regulation (engineer-r
 only) 8) industry moves (filtered) — only if they affect tooling/APIs/models 9) new dev
 tools & packages devs are adopting. Prefer primary sources (changelogs, GitHub
 releases, lab blogs, papers); flag rumors/leaks as such; note when sources contradict.
-CARRIED, RE-VERIFY: a three-vendor API wall lands 2026-11-30 (2 days out) and each
-item is a code change, not a notice — `claude-sonnet-4-5` (dated AND floating alias)
-starts returning 404, fast mode on `claude-opus-4-8` starts erroring (that date is
-published ONLY on the fast-mode feature page), OpenAI has three deprecations the same
-day, and a Google Gemini 2.5 reroute/breaking change is dated 2026-12-01. Confirm each
-against the vendor's own deprecation page.
+SETTLED 2026-12-05, kept because the SHAPE recurs monthly: the 2026-11-30
+three-vendor API wall all landed as published — `claude-sonnet-4-5` (dated and
+floating alias) retired on Anthropic-operated platforms while still serving as a
+deprecated model on Amazon Bedrock, OpenAI's three same-day deprecations are in the
+past-deprecations table, and the Gemini 2.5 reroute dated 2026-12-01 happened.
+TWO DURABLE LESSONS, not the dates: (a) a partner-operated platform sets its own
+schedule, so "did the cutover break us?" has different answers inside one estate
+depending on which gateway each service calls; (b) a retirement date published ONLY
+on a feature page (as the fast-mode one was) is invisible to a deprecation-table
+audit. Model-id migration is a CODE change — take the mapping from the vendor's
+deprecation table, never from a migration guide or an aggregator, because sibling
+models can map to different version lines and a neighbouring wave's replacement ids
+differ by one character.
 
 ---
 
