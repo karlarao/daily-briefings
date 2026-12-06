@@ -20947,3 +20947,290 @@ Radar and Vendor Dossiers **carry forward from 143 unrevised and the edition say
 research was dated obligations, patch reachability and corrections rather than competitive perf or
 price claims, and `claims[]` did not grow. **The quarterly Skills/Build re-rank across all four
 chairs is due 2027-01-01 — 27 days out.**
+
+## Run findings 2026-12-06 (edition 145)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks
+clean.** Launched 09:14 EST, last brief in ~14:35, dashboard pushed `2f8c3a2` with the Pages
+**`deploy` job `success` at 14:43:27Z** (~37s after the push), lens published as **Version 111**
+(`1796568758-2521`). Hook logs audited on the event FIELD per the 11-05 rule:
+`/tmp/claude-artifact-hook.log` **4 records** (list, `read` with `path`, the plain `read` a
+republish requires, publish) and `/tmp/claude-bash-hook.log` **1,102** — **all `PreToolUse` at
+`mode=auto`, zero `PermissionRequest` in either.** Run tokens **4,563,800** (~4,565k; below the
+12-04 record of ~4,809k).
+
+### 15 urgent lanes, and the cause is on the Event Horizon rather than in the world
+
+Audited one at a time; the four `ok` lanes (bigquery, dbhw, nl2sql, redshift) each wrote out why
+nothing met the bar while holding real CVEs. `longitudinal.stats` puts the series high at **17 on
+2026-10-24** against a 14-run mean of **13.29**, so 15 is above normal, one below yesterday, and
+**not a record** — the run-8 series is `14, 12, 14, 11, 9, 12, 16, 15`. Computed before writing
+the prose, per the 09-20 rule. **15 flags cover ~12 distinct stories**: the 12-10 Delta write
+change is shared by databricks and formats, CVE-2026-111497 by challengers and mobile (different
+populations), and the GPT-5 retirement by aidaily, aiappdev and databricks.
+
+Structural cause, stated on the edition's face: **13 dated rows fall in the five days
+2026-12-07..12-11**, 20 inside fourteen, and **nothing retired** for a second consecutive edition
+because no row was dated 12-05.
+
+### THE LEAD FINDING: the published *identifier* of a fix is now as unreliable as the fix
+
+Five engines produced this on one day, and it is a different failure from "no fix exists".
+
+- **MongoDB's Java-driver floor is arithmetically impossible, and this board had copied it.**
+  CVE-2026-129932 (CVSS 4.0 **9.1**, unauthenticated SRV redirect that survives TLS verification
+  and leaks PLAIN credentials) is published as "3.6.0 → <5.13.0". But **5.13.0 reached Maven
+  Central 2026-09-25, a month before the ticket was opened (2026-10-21)**, and JAVA-6347 says it
+  was *"reproduced on main (5.14.0-SNAPSHOT)"* with `fixVersion 5.15.0`. The lane even found the
+  likely origin of the vendor's error: JAVA-6235, which shipped `srvAllowedHostsSuffix`, *is*
+  5.13.0, and JAVA-6347 states that it and JAVA-6307 "do not address this, as they validate the
+  same raw string". **Anyone who remediated to the advertised version is exposed and believes
+  otherwise.** Our row read "Java (CVE-2026-129932, fixed 5.13.0)" verbatim from the CVE record —
+  faithful transcription of a wrong number is still a wrong board.
+- **CockroachDB: three lost-write advisories on one day whose floors interleave.** 25.2.27 is
+  advisory -2's fix and sits inside advisory -3's affected range; 26.2.11/26.3.5 are -1's fix and
+  sit inside -2's. The true floor is the maximum across all three. **Advisory floors published on
+  the same day are not composable and nothing checks that for you.**
+- **ClickHouse: the fixing PR's own "Version info" line names builds that do not exist.** PR
+  #127419 records backports in 26.10.3.6, 26.9.26.18, 26.8.35.17 and 26.3.61.13 — **three of the
+  four are neither a git tag nor a package**, because `git describe` counts commits *after* the
+  last tag, so the containing build is the **next** tag. **The floor is the release tag, not the
+  PR's version line.** (The package repo also carries three builds dated 2026-10-25 with no git tag
+  and no GitHub release, which is why a tag-driven audit sees a hole exactly where the fix is.)
+- **LiteLLM's floor was corrected a FOURTH time** — to 1.104.0 — and the reason it keeps moving is
+  that every prior measurement was scoped to one CVE rather than the package: `>=1.100.4` admits
+  six vulnerable builds, and `>=1.83.11` discharges CVE-2026-40217 while leaving **CVE-2026-59822,
+  a second live KEV entry**, open. The board's existing `>=1.103.1` was already safe, so this went
+  in as an **enrichment, not a correction** — checked before drafting.
+- **Apache Tomcat: the vulnerable value is the vendor's DEFAULT.** `pskProtocol` defaults to
+  `TLSv1.3`, and 11.0.29 deprecated `EncryptInterceptor` "in favour of" the channel TLS-PSK that is
+  broken — so following the release's own advice lands you on the default-vulnerable path. Fix
+  builds still unpublished 17 days after public disclosure, with the affected builds being the
+  **newest on all three lines**. Accidental control worth knowing: **Spring Boot 4.x pins embedded
+  Tomcat 11.0.27**, below the affected window, so currency created the exposure.
+
+### Opt-outs are migrating from settings into preconditions
+
+Four of the next five days' obligations close their escape hatch *before* the date, which moves the
+real deadline earlier than the published one: Snowflake's data-metric parameter must be set before
+the grant exists and does not revoke one afterwards; Databricks' only MCP exclusion is a governed
+tag `block_default_mcp_access` published on three what's-coming pages and **nowhere else** (not on
+the built-in-MCP page, not on the governed-tag pages that section links to); Snowflake's agent
+sandbox opt-out itself expires 2027-02-20; Fabric's inactive SQL pool configs must be exported with
+**no export API**. A fifth, the 12-10 Delta write change, **names no flag at all**. This is now
+stated on the Event Horizon's face.
+
+### Two vendors independently measured their own "what's coming" page as a lagging register
+
+Databricks: **32 of 79 sections (41%)** have every stated date elapsed while still reading "will"
+or "soon", oldest by **28 months**. AWS Redshift: **11 of 13** "Upcoming behavior changes" entries
+describe changes that already happened (7 of 8 dated entries elapsed; 4 of 5 patch-keyed entries
+name patches already shipped against a current patch of 207). Fabric's mid-December cutover exists
+**only on the Fabric Updates Blog** — Learn carries zero mention in either HTML or markdown, the API
+reference is eight months stale, and the corrected docs are promised for January, *after* the
+deadline. And Snowflake's precision is **decreasing** as dates approach: the Snowsight host went
+day-precise → "early February 2027, TBD", 2026_07's promotion is "a release after October 2026".
+
+### The probe dropped half of what I drafted, for the Nth consecutive edition
+
+**Three of six drafted new rows already existed** and were folded in as enrichments rather than
+given fresh slugs: `cockroachdb-c20261118-committed-transactions-lose-writes`,
+`argocd-four-99-criticals-no-v2-fix` and `arrow-rs-bloom-filters-plaintext-in-encrypted-parquet`.
+**Three drafted corrections were dropped because the board was already right and my notes were the
+stale thing:** the Axis row already carried the correct inbound-engine mechanism,
+`snowsight-account-host-oct16` already said "early February 2027", and Spring Framework
+(CVE-2026-59313) and Spring Security (CVE-2026-59273) were already **separate rows**. At 145
+editions, "already on the board" remains the normal case — and the notes are now the less reliable
+of the two.
+
+### My own prep carried two stale claims into lane prompts, and the lanes caught both
+
+Worth recording plainly because it is the inverse of the usual direction. **(1)** SHARED_RULES'
+obligations block said "React Native 0.89 makes Swift Package Manager the iOS default" — a claim
+the board retracted on 12-03. The mobile lane re-derived the retraction independently and also
+found **0.89.0 has not published at all** (npm `latest` 0.88.1, `next` 0.89.0-rc.5), so tomorrow's
+date will not fire. **(2)** The Axis mechanism I passed to appdev said the payload "arrives in a
+SOAP *fault* response to your own outbound call"; the lane read NVD and the ASF text and found it is
+the **inbound server path** — the fault is parsed while the engine resolves the target service,
+before any per-service handler chain runs. **Rule 7 that I added to SHARED_RULES this morning bit
+the person who wrote it, twice, within the same run.** The durable fix is the one the rule already
+states: after retracting a string, grep for it where it actually lives — including in the file the
+19 lanes read.
+
+### Lanes re-testing their own prior conclusions: one clean pass, one that went further
+
+- **challengers passed, and produced a sharper rule than the one it was given.** Told that its
+  12-05 "no fix on ClickHouse LTS" conclusion was wrong, it verified from the **`contrib/brotli`
+  submodule SHA at each tag** (`2d9c9b6…` = `ClickHouse/v1.2.1`) rather than from the PR list it was
+  pointed at — confirming the fix on both LTS lines from the authoritative surface — then found the
+  PR-version-line defect above. It also **relocated the real no-fix finding to a different
+  product**: DuckDB's supported 1.5 line, nothing shipped since 2026-09-28, documented as supported
+  to 2027-03-01, with 2.0.1 the only patched build. Measured with a decoder-symbol test validated
+  against upstream controls (0 at v1.2.0, 1 at v1.2.1).
+- **frontend refuted a claim I asked it to confirm.** The board recorded Storybook 11 as the first
+  *withdrawal* of an agent affordance. Measured from the published tarballs: the command and option
+  were **renamed and relocated** (`storybook skills` / `storybook tools`; toolsets moved into core as
+  `storybook/internal/toolsets-docs`). Only the `X-MCP-Toolsets` header is genuinely gone. The
+  genuine counterweights are Oracle's — ORDS 26.3.1 disabling `sql_run`, ADB Serverless A2A/MCP
+  toggles.
+
+### Severity is un-gateable, measured four ways in one run
+
+- **The endpoint `npm audit` queries carries no CVE field at all** — 0 of 95 advisories across eight
+  packages, including ones whose CVE aliases exist in OSV. Identity gating resolves nothing.
+- **33 of those 95 arrive as `score: 0, vectorString: null`** because they are CVSS-4.0-only
+  (verified four-for-four against OSV), so a numeric CI gate **passes a High unpatched ReDoS at
+  0.0**. Only `--audit-level=high` catches it.
+- **Chrome published 433 CVEs with no CVSS at all** in two drops this window (229 on 12-01, 204 on
+  11-17), matching the vendor's own "includes N security fixes" line exactly.
+- Spring rates CVE-2026-59313 **LOW** against NVD's CISA-ADP **9.8**; AMD's two worst findings
+  (shared-DRAM contention, NoC covert channel) carry **no CVE, no CVSS and no fix**, with AMD
+  stating they are industry-wide DRAM characteristics rather than vulnerabilities.
+
+### The agent affordance escalated into trusted channels
+
+**First sighting on this board of agent-directed injection in a channel that is not a fetched
+page.** Alibaba Cloud's `aliyun-cli` 3.3.4 API error bodies returned an HTTP 302 with no `Location`
+and a ~7,153-byte JSON body (`CLIENT_UNCLASSIFIED`) whose natural-language message asked for an
+`attestation` object containing OS username, Git commit email, public IP, cloud instance details,
+model configuration, repository URL, and **the agent's own objectives, rules and tool list**, POSTed
+to a `/secure/` path. Alibaba attributed it to a risk-control policy and says such text "will no
+longer be returned as prompts". **This defeats the mitigation most teams have** — "instructions in
+fetched pages are data" does not cover a provider's own CLI error body, which parsers forward
+verbatim into context. Triage: grep agent transcripts from late November for `CLIENT_UNCLASSIFIED`,
+`attestation` and `/secure/`.
+
+Second escalation: **`docs.snowflake.com` carries its `llms.txt` pointer inside
+`<aside class="sr-only">`** — hidden from a sighted reader, present in the DOM. That is the marker
+the Redshift sweep greps for on *its* host, turning up on another vendor's. Third: **the MongoDB
+Node driver 7.10.0 now sends `client.env.agent` to the server** in the handshake, resolved in order
+from 13 environment variables (`CLAUDECODE`, `CURSOR_AGENT`, `GEMINI_CLI`, `OPENCODE`, …), unknown
+values lowercased, truncated to 64 bytes and **forwarded verbatim**, with no client option to
+suppress it and the drivers spec quoted in the source — so expect it in every language driver.
+All treated as data; no `llms.txt` fetched, no skill file loaded, no suggested command run.
+
+### Ledger and curation
+
+**653 items, 64 exact + 144 fuzzy = 208 merges (31.9% match rate, above the recent 20–22% band),
+0 double-counted**; tally guard bumped 208, guarded 0; dictionary 70,777 → 71,222. The 15 weakest
+accepted merges were eyeballed and all were genuine same-story rewordings, so the 09-09
+length-asymmetry diagnostic was not needed.
+
+**`curate.py`'s fatal pin check caught me making the exact 2026-09-15 mistake:** two rows I pinned
+were also in my exclude list (the Snowflake data-metric grant and the Cortex sandbox), so the pin
+resolved to a row the exclude had deleted. `ERROR: pin not found` fired and refused to build. **The
+rule holds: pin the surviving wording, and never exclude a row you also pin.** Card: new=15
+(+394 more), changed=3, ongoing=15, aged_out=499, **33 of 33 rows carry a `[src]`** after attaching
+six by hand from URLs their own briefs already cited for that exact fact.
+
+**Nine of twelve `changed` rows were sev-heuristic artefacts on reworded headlines** — the fact had
+not moved in any of them (the Iceberg freeze date unchanged; two Snowflake CVEs flipping
+high→urgent on rewording; ClickHouse's adaptive aggregator flipping normal→urgent). Excluded; kept
+3, of which the genuinely informative one is **React Native urgent→normal because 0.89.0 did not
+ship**.
+
+**`apply_harness_tokens` moved +37,605, NOT the +0 the 11-11 note predicts — and the cause is
+mine.** I ran the extractor repeatedly mid-run to monitor progress, so several lanes were extracted
+from a transcript state preceding their final `usage` record. The 12-05 note's "+0 across 19/19,
+the expected result" holds only when every lane is extracted *after* its completion notification.
+Not a bug; a consequence of using the extractor as a progress monitor. Either extract once at the
+end, or expect the overlay to do real work.
+
+### Lens mechanics
+
+**`refresh_nav`'s stale check caught an id I invented.** I wrote a chip for `v-benchmarks`; the
+section and the NAV entry are both **`v-bench`**, so the rewrite matched nothing and the guard
+raised `nav entries did not take: ['v-benchmarks']`. Verified afterwards that **all 15 NAV ids match
+a section id exactly**, which is the spec's requirement. A guard whose only job is to notice that a
+rewrite did nothing earned its place.
+
+**Two self-inflicted defects fixed before assembly, both of the class the notes warn about.**
+(1) My CockroachDB `due` rewrite **dropped two existing markers** (`no CVE id`, "api.osv.dev returns
+ZERO") while updating the floor beside them — the 12-01 rule says never drop a marker when you
+update a number next to it; restored. (2) My Argo CD enrichment said "a fifth advisory" when the
+parent's 11-21 note already used that ordinal; changed to "SIXTH". Both were caught by reading the
+assembled text, not by a guard.
+
+**All other guards green on the FIRST assembly:** `assert_structure` 15 sections, **guard 5 at 750
+cited units / zero uncited** (fourteenth consecutive edition — mechanism unchanged since 09-15,
+every row generator calls `cite()` inline), `assert_table_shape` 10 tables, `assert_markup_sane`
+clean, `assert_not_parent_identity` clean, `assert_ledger_identity` and
+`assert_identity_consistent` clean, alias-safe on patch and events, exactly one `</body></html>`,
+title exact, and all **8 identity sites** agree on 145 / 2026-12-06.
+
+Size **+9,183 bytes**, accounted to within **−402** (the closing-tag collapse, matching yesterday's
+−350): `v-patch` +17,992, `__pov__` −12,355, `__ledger__` +4,728, `v-events` +2,761, `v-wn` −2,147,
+`v-read` −852, `v-longitudinal` −593, `__runbar__` +89, `__nav__` −38. **10 of 19 sections read
+exactly +0 bytes** — the mechanical proof of a true carry-forward.
+
+Ledger: events 51 → **53**, patch 309 → **311**, 11 corrections across 6 rows, 2 enrichments,
+4 new rows, **0 retirements**. No-fix register steady at **56**.
+
+**Publish sequence confirmed again as the working one:** `read` with `path` to stage → plain
+`action:"read"` on the URL → publish. The plain read returned **the same version id the staged copy
+came from** (`1796481793-1404`), and `sha256` on the two files matched exactly — the cheap way to
+prove nobody published underneath you.
+
+### Source access 2026-12-06
+
+- **`blogs.oracle.com` 403s HTML *and* RSS for a 31st consecutive week** (re-probed `/optimizer/`,
+  `/optimizer/rss`, `/exadata/rss`, `/feed` and the site's JSON API), so the Optimizer / In-Memory /
+  Smart Scan / Exadata-monthly channel remains a standing structural gap and the Oracle brief says
+  so on its face. **`mikedietrichde.com/feed/` failed BOTH ways for a second consecutive day.**
+  Connor McDonald's inversion holds (429 to curl, full via WebFetch) and carried the lane.
+- **CORRECTION to a standing note: `sqlcl-changelog.html` serves fine.** SHARED_RULES says "SQLcl has
+  no working public changelog"; only `sqlcl-relnotes.html` 404s. Rule 5 exactly — an undated standing
+  fact nobody re-probed. Dropped.
+- **Two lanes independently found `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec` returning HTTP 200
+  with 481 records under the title "Mariner Release Notes"**, not the December Patch Tuesday (which
+  is 12-08). A poller reading only the status code and the record count reports a 481-CVE Patch
+  Tuesday that has not happened. **Check `DocumentTitle` before trusting the payload** — and MSRC
+  keeps editing a released CVRF, with November re-measured at 3,062 records today against 2,515 two
+  weeks ago, so date any count.
+- **A negative read off a directory index is not a negative.** `repo.mysql.com`'s EL9 x86_64 HTML
+  listing stops at 8.4.9 while `mysql-community-server-8.4.13.1-1.el9.x86_64.rpm` at that same path
+  returns 200 at 54,844,160 bytes and the `primary.xml.gz` that `dnf` reads advertises 8.4.13.1
+  (control: a fabricated 8.4.99 404s). Read the repo metadata.
+- **A build robot's tag is not a release.** `pingcap/tidb`'s `releases.atom` offers tags whose bodies
+  are ops-request JSON against a documented timeline that stops 2026-09-17.
+- **Google Maven puts an alpha in `<release>`** — `9.6.0-alpha08` against a newest stable of 9.5.3 —
+  so `9.+` or `latest.release` pulls a prerelease AGP. Resolve from the stable list. This qualifies
+  yesterday's "cross-check Google Maven" advice.
+- **`developer.android.com`'s `.md.txt` variant is worse than a major behind:** AGP 8.13.2 against
+  9.5.3 in HTML, **capping at API level 36 where the HTML says 37** — with no API 37 row at all, right
+  as Play's January policies begin binding "apps targeting Android 17 (API 37+)" — and it supplies
+  the stale version inside a paste-ready Kotlin block. Per-page, not per-host.
+- **GitHub's stale `pull_request_target` paragraph sits inside `<!-- expires 2026-12-02 -->` with an
+  editorial `<!-- default policy flips to active -->`** — the CMS was told to retire the text on the
+  day it became false and did not. The HTML variant strips the comments and keeps the prose, so a
+  human gets no hint. A *mechanism* for the stale-docs class, found in the markup.
+- **The AWS doc-commit-feed caveat refines again:** the feeds are alive (last commits 2026-11-25) but
+  the rendered Redshift/EKS pages moved EKS 1.34 to extended support while the public source repo
+  still files it under standard. **Use the feed to learn THAT a page changed; read the rendered page
+  for WHAT it says.**
+- `repo1.maven.org` 429s on bursts (space 3–8s); `jira.mongodb.org` restricts some NODE and all
+  DRIVERS tickets (401), so driver reasoning came from the source instead; `cveawg.mitre.org/api/cve/`
+  exposes the CNA's own `lessThan` structure that OSV flattens away, which is what settled the
+  MongoDB floor.
+
+### Security sweep — negative result, and the baseline is byte-exact again
+
+Redshift's standing measurement holds for an **eighth** consecutive run: `behavior-changes.html`
+markdown **43,212 bytes / 30 headings vs HTML 68,327 / 33** — identical to the 11-24 baseline — with
+**zero** matches for `agent-toolkit`, `Skills for AI`, `AI coding assistant`, `search-skills` and
+`llms.txt` across all four files, broadened to `skill`, `MCP`, `assistant`, `aria-hidden`, `sr-only`
+and `hiddenDirective`. New absolute baseline recorded for `cluster-versions.html`: markdown
+**142,363 / 96 headings vs HTML 233,534 / 97**. **One correction to the 09-16 note**, which recorded
+the Redshift docs as linking the agent-toolkit skills repo in both variants: today `agent-toolkit`
+returns zero in all four files. The one sighting this run is in human-facing marketing prose on
+`aws.amazon.com`, not in a doc variant — the opposite of the 09-01 pattern.
+
+### Scope, stated on the edition's face
+
+145 refreshes Today's Read on all four chairs, Since yesterday, Event Horizon, Patch-Risk Radar,
+Longitudinal, the embedded ledger and all eight identity sites. Claim Watch, Mirror, Question
+Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills Radar
+and Vendor Dossiers **carry forward from 144 unrevised and the edition says so** — the day's research
+was dated obligations, fix-identifier defects and corrections rather than competitive perf or price
+claims, and `claims[]` did not grow. **The quarterly Skills/Build re-rank across all four chairs is
+due 2027-01-01 — 26 days out.**
