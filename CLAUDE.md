@@ -21234,3 +21234,201 @@ and Vendor Dossiers **carry forward from 144 unrevised and the edition says so**
 was dated obligations, fix-identifier defects and corrections rather than competitive perf or price
 claims, and `claims[]` did not grow. **The quarterly Skills/Build re-rank across all four chairs is
 due 2027-01-01 — 26 days out.**
+
+## Run findings 2026-12-07 (edition 146)
+
+**Clean run: all 19 lanes completed first try on `claude-opus-5`, no suspension, no parked
+prompt, both hooks clean.** Dashboard pushed `2c9b5af` with the Pages **`deploy` job `success`
+at 14:50:23Z** (~30s after the push, no re-trigger fired), lens published as **Version 112**
+(`1796656119-af28`). **~4,420k run tokens**, 666 items, **15 urgent lanes**.
+
+### THE LEAD: three consecutive runs RE-COMMITTED lens content into the public repo
+
+`tools/lens/editions/` was deleted on 11-30 under the 10-11 rule and then **re-added three
+times in five days** — 12-03 (edition-142 builders), 12-05 (144), 12-06 (145), ten files. Three
+of them (`build_145_d.py`, `build_144_d.py`, `sections_142.py`) carry the four chairs'
+`SPEND['oracle'] = ('<h3>Where to spend today&rsquo;s attention</h3>…` bodies **verbatim**.
+Separately, **`tools/lens/build_lens_030.py` IS on `main`** and has been since 2026-08-10,
+through **six** deletions (10-11, 11-07, 11-10, 11-12, 11-15, 12-01) that each landed on an
+unmerged `claude/*` branch — so it has been publicly readable on `main` the entire time.
+
+**The mechanism is the finding, and it is not forgetfulness.** Every re-add was a deliberate
+commit whose own message calls them *"lens builders"*, which reads like tooling. They are not
+tooling: a `build_<ed>_d.py` is the authored chair prose with a `.py` extension. And a deletion
+that lands on an unmerged branch is worse than no deletion, because the commit message creates a
+false record that it was handled — which is exactly why six runs each believed the previous one
+had done it.
+
+**So the rule got a mechanism: `tools/privacy_check.py`, committed, with a selftest.** It denies
+by PATH (`tools/lens/editions/`, `(build|read|chairs|assemble|sections)_\d{3}*.py`,
+`build_lens_*.py`, `parent_ledger.json`, any `lens*.html`) regardless of today's contents,
+because the next one will carry prose even if this one does not; it greps for the private
+artifact id/URL in every file; and it encodes the **12-01 generative-vs-descriptive
+distinction** as a `DESCRIPTIVE` allow-list — CLAUDE.md must pass *despite* quoting the exact
+phrase that leaked, because a note about a breach has to quote it to be evidence of anything.
+Run it on the **staged** set, which is the thing actually being published:
+
+```
+git diff --cached --name-only -z | python3 tools/privacy_check.py --stdin0
+```
+
+Selftest is 4 positives and 3 negative controls, and the negatives are the load-bearing half.
+
+### `count_no_fix` had TWO predicates for one concept, and the 12-01 note recorded it unfixed
+
+The board-wide register tested the bare substring `no fix` in `due` while band-1 **ranking** used
+`NO_FIX_RE`, thirteen alternatives covering the phrasings a run actually reaches for. Measured on
+the edition-145 parent: **bare substring 56, `NO_FIX_RE` 77** — so **21 rows ranked as no-fix and
+were invisible in the headline, and zero went the other way**, i.e. a pure under-count. The
+missing ones are rows whose prose is *better* than "no fix": "no reachable fix" is what you write
+when the fix exists and cannot be applied. Unified to the ranking predicate, so the register
+reads **82** today against 56 yesterday — and **the edition states on its face that 21 of that
+step is a classifier change**, exactly as the Longitudinal `High` column has said since 09-11.
+**A note that records a defect is not a fix; the 12-01 note had the measurement and the next five
+editions published the wrong number anyway.**
+
+### The per-section delta table caught a DROPPED TABLE that all 14 guards passed
+
+My first v-longitudinal shipped two paragraphs and **no table** — parent 8 `<table class=`, mine
+7. `assert_table_shape` passed (it checks each table's internal consistency, not continuity with
+the parent), `assert_structure` passed, guard 5 passed. The only instrument that saw it was the
+delta table reading **−2,304 bytes on a section I had no reason to shrink**. Rebuilt with its
+14-run Date/Items/Oracle/Competitors/DB HW/High/Urgent table and every figure interpolated from
+`longitudinal.stats()` with a read-back assertion. **This is the 11-27 finding exactly, and the
+11-22 corollary applies: "explained" sometimes means "fix it".** Run the delta table in BOTH
+directions every build — a refreshed section at +0 means the shell kept yesterday's text, and a
+carried section at anything but +0 is a silent rewrite.
+
+### Two ledes typed a figure next to the table that produces it — the 09-20 class, twice
+
+(a) v-events said *"44 dated rows inside 60 days"*. 44 is rows **shown**; only **37** of 55 are
+dated at all, with 18 deliberately undated. (b) Four v-read ledes said *"16 dated obligations
+fall between tomorrow and 12-16"*; the window holds **19 event rows plus 1 patch obligation**.
+Both regenerated from `events_table.facts()` and a measured patch count, with read-back
+assertions that the wrong figure is absent. **`facts()` exists for precisely this and its
+docstring says so** — "any figure quoted in prose must come back out of `facts()`". And the
+12-01 rule held on the patch half: **count a date's obligations across `events[]` AND `patch[]`**,
+because a KEV clock whose event was retired lives in `patch[]`.
+
+### A guard I added already existed in a sibling module
+
+I wrote `normalize_closing_tags` into `lens_guard.py` on the strength of a note saying it was
+absent; it is in **`lens_extra.py`**. Removed my duplicate rather than ship two implementations
+of one concept (`grep -c 'def normalize_closing_tags'` now reads 0 / 1). Handoff-rule-5 failure,
+and the cheap check is `grep -n '^def ' tools/lens/*.py` before writing a helper.
+
+**The underlying measurement is settled and worth not re-investigating:** `strip_host_wrapper`
+takes the stored copy to **zero** closing pairs, the build writes **one**, and the published
+parent reads back **two** — so the host appends one at publish and the cycle is **stable at two,
+not compounding**. The 09-20 worry about a builder compounding them does not apply to a build
+that routes through the strip.
+
+### UNRESOLVED and recorded as such: one ledger merge at r=0.13
+
+An aihw survey bullet enumerating five CVE ids matched the single-CVE NVTabular row through the
+**unconditional shared-identifier route** at r=0.13 / p=0.13 / j=0.03. I added an **ID-SET
+ASYMMETRY GUARD** — a shared hard id counts as "same story" only if the id *sets* substantially
+agree (`idj >= 0.34`) or there is minimal wording overlap, deliberately preserving the 10-21 case
+the route exists for (one id each gives an id-set Jaccard of 1.0). **It changed one outcome and
+the row still merges, and I could not isolate the accepting route.** Not claimed as fixed.
+Impact bounded and stated: one `normal`-severity meta-observation of 666 items, not a dated
+obligation. **Next run: print the DECIDING ROUTE beside r/p/j in the weakest-merges log** — the
+diagnosis is blocked on not knowing which branch fired, and that is a two-line change.
+
+### SHARED_RULES handoff rule 8, and the roster now comes from the board
+
+Added **rule 8: a published fix VERSION is a claim to verify, not a fact to transcribe**, with
+the five measured shapes (the floor predates the bug; the build does not exist; same-day floors
+interleave; the floor is scoped to one CVE; the vulnerable value is the default) and the
+instruction to write *"vendor-stated floor, unverified"* rather than repeat a number you cannot
+confirm. It earned itself inside one run: MongoDB's Java floor of 5.13.0 reached Maven Central 26
+days before the ticket was opened (real floor 5.16.0), CockroachDB's 25.2.31 and 25.4.23 are
+announced with full download tables and **404 on every host**, and eight Oracle ORDS CVEs
+including a 9.8 unauth name **no fixed version at all**.
+
+**And the obligations roster is now GENERATED rather than retyped.** My hand-built block was
+missing **5 dated board rows inside the flag bar**, with CockroachDB's 12-17 absent entirely —
+so `tools/ledger/obligations_from_board.py` collects every `events[]`/`patch[]` row with a date
+in `[today−45, today+14]` straight off the lens board. Because 19 lanes were already reading the
+file, I sent **6 targeted addenda by message** rather than mutating it mid-flight; next run
+should generate it before launch.
+
+### Two stale claims of mine reached the lane prompts, and the lanes caught both
+
+(a) The obligations block still said **React Native 0.89 makes SPM the iOS default** — a claim
+the board retracted on 12-03. The mobile lane re-derived the retraction *and* measured one step
+further: npm `latest` is **0.88.1** and `next` is **0.89.0-rc.5**, so the date cannot fire.
+(b) I handed appdev the Axis mechanism as arriving "in a SOAP *fault* response to your own
+outbound call"; it is the **inbound server path**, parsed while the engine resolves the target
+service and before any per-service handler chain runs. **A retraction that does not reach the
+lane prompts is not a retraction** — grep the obligations block and the topic specs for a string
+you retract, not just the board.
+
+### Flag calibration: 15 urgent, derived from the series
+
+`longitudinal.stats`: run-8 **12, 14, 11, 9, 12, 16, 15, 15**, 14-run mean **13.43**, prior high
+**17 on 2026-10-24** with **5** prior runs also at 15, eight-run floor **9**. So 15 is above
+normal, **not a record**, and one of five ties. **The driver is structural and on the Event
+Horizon rather than in the world**: 19 dated event rows plus one patch obligation between
+tomorrow and 12-16 across 8 distinct dates, 13 of them inside five days, and **nothing retired
+for a third consecutive edition**. Items at 666 are well below the 1,376 peak of 2026-10-19, so
+lane volume is not what moved.
+
+**The shape worth carrying past today: four of this week's obligations close their escape hatch
+BEFORE the date**, which makes the real deadline earlier than the published one — Snowflake's
+data-metric parameter is inert once the grant exists and tomorrow's sibling has **no parameter at
+all**, Databricks' only MCP exclusion is a governed tag documented on three what's-coming pages
+and nowhere else, Fabric's inactive pool configs must be read out by hand because the REST
+surface has **no export operation** (measured off the table of contents, not inferred) and the
+corrected docs are promised for January — *after* the deadline. A fifth, the 12-10 Delta write
+change, names no flag anywhere.
+
+### Lens guards and size accounting
+
+**All 14 guards green on the FIRST assembly**, including **guard 5 at 763 cited units with zero
+uncited** (mechanism unchanged since 09-15 — every row generator calls `cite()` inline),
+`assert_structure` 15 sections, `assert_table_shape` 10 tables, `assert_markup_sane` on all five
+generated sections, `assert_ledger_markup` 0 defects, `assert_not_parent_identity`,
+`assert_no_stale_identity`, `assert_ledger_identity`, `assert_identity_consistent`,
+`assert_alias_safe` on events(+retired, forward only) and patch, guard 2 (no accumulating section
+shrank), guard 4 (host wrapper stripped, exactly one `</body></html>`), and the exact title.
+
+**All eight identity sites** read 146 / 2026-12-07 — title, masthead, GEN/ED/DSLUG, runbar spans,
+`var NAV`, `povContent["meta"]`, the per-chair `.c` chip and the `.e` eyebrow — plus the 15
+`<section>` shell `data-chips`, which is what **first paint** reads before `setPov()` runs.
+`rewrite_pov_meta` took the 8 chair-flipped viewids only (passing all 15 raises), and was not
+pre-written by hand, because pre-writing a guarded field turns the guard into a no-op.
+
+**Size +25,961 bytes, accounted to within +22** (the closing-tag collapse): `__ledger__` +14,927,
+`__pov__` +10,764, v-events +3,418, v-wn +2,649, v-longitudinal +325, v-read +79, runbar +29,
+NAV +7, against **v-patch −6,259**. The v-patch drop is accounted the 11-27 way — **column list
+compared to the parent FIRST**: `['Due / floor','Row','Src']` both sides, 26 rows both sides, so
+the contract held and the delta is prose length in the 26 rows that re-ranked in. **10 of 10
+carried sections read exactly +0 bytes**, which is the mechanical proof a carry-forward is a true
+carry.
+
+Ledger: events 53 → **55** (2 new, 0 retired), patch 311 → **317** (6 new, 3 enriched),
+retired_events 162 unchanged, claims/ownclaims/promises/benchmarks/gaps/buildbets/skills all +0.
+3 corrections applied **before** any section was generated (the 09-14 build-order rule).
+`reuse_key`'s advisory dropped one drafted Fabric row as already on the board — it became an
+enrichment of the existing key rather than a fresh slug, which is the only thing that keeps
+`days` honest. **The parent read back byte-identical to my staged copy by sha256** before
+publishing, which is the cheap proof nobody published underneath the build.
+
+### Branch state: the stale-local-ref trap, FOURTH consecutive run
+
+`claude/great-clarke-dng4kc` existed as a **local ref pointing at `dfaa5fc` (2026-09-21, 77
+editions old)** while `git ls-remote --heads origin` returned **nothing** for it. Deleted and
+recreated from `origin/claude/great-clarke-4tmj0k` (12-06, 43 tools files against main's 17,
+verified a descendant of `origin/main` so the merge is a fast-forward). **Check `ls-remote`
+before trusting any local `claude/*` ref, and verify the base commit's DATE after checkout** —
+`git log -1 --format='%h %ci %s'` shows September at a glance.
+
+`main`'s CLAUDE.md is **2,312 lines against gh-pages' 21,236** — still ~77 editions behind, after
+several runs each pushed a sync that was never merged. Today's findings were **appended** to the
+gh-pages copy, never copied over it (the 11-15 rule, the only lossless direction), with the line
+counts diffed and the two copies confirmed byte-identical by sha256 beforehand.
+
+**Module selftests, all green before use:** `lens_guard` (5 failure modes + the ledger-identity
+site), `lens_extra` 8/8, `patch_radar` OK, `countdowns` 18/18, `events_table` PASS, `patch_rows`
+7/7, `shared_rules` 16/16, `extract_briefs` 13/13, and the new `privacy_check` PASS.

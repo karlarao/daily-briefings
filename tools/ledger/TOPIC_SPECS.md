@@ -293,9 +293,15 @@ Langfuse/Braintrust/Phoenix, OTel GenAI) 6) inference/serving/cost (quantization
 KV-cache, spec decoding, gateways: LiteLLM/OpenRouter/Portkey) 7) prompt injection/
 tool-abuse/exfil + CVEs in AI SDKs 8) applied research w/ shipping impact 9) provider
 SDK releases & tooling. VERIFY model IDs & pricing against primary docs — never memory.
-CARRIED, RE-VERIFY: LiteLLM CVE-2026-40217 is in CISA KEV, due 2026-12-02, SSVC
-`exploitation: active`; its own advisory gives three versions and >=1.83.11 is the only
-floor satisfying all three. Confirm the current floor and whether the KEV entry moved.
+CARRIED, RE-VERIFY: LiteLLM CVE-2026-40217 is in CISA KEV (due 2026-12-02, now PAST),
+SSVC `exploitation: active`. **The floor has been corrected FOUR times and the 12-06
+measurement is >=1.104.0** — because every earlier number was scoped to ONE CVE rather
+than the package: >=1.100.4 admits six vulnerable builds (four maintenance lines got one
+coordinated fix drop on 2026-09-29, so 1.101.0-1.101.2 / 1.102.0-1.102.1 / 1.103.0 sort
+ABOVE the fixed 1.100.4 and still carry CVE-2026-114612), and >=1.83.11 discharges
+CVE-2026-40217 while leaving CVE-2026-59822, a SECOND live KEV entry, open. The `>=`
+OPERATOR IS THE DEFECT. Confirm the current floor FOR THE PACKAGE and note the
+interpreter floor (1.83.10 needs Python >=3.10, moving at the build that fixes its KEV).
 
 ---
 

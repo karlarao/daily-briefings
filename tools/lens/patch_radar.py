@@ -359,12 +359,41 @@ def assert_must_show(shown: list, must_show: list) -> None:
 
 
 def count_no_fix(rows: list) -> int:
-    """Board-wide no-fix count, derived from `due` and nothing else.
+    """Board-wide no-fix count, derived from `due` with the SAME predicate the
+    ranking uses.
 
     The 2026-10-05 note measured edition 083 rendering "26 no-fix rows" against
     a ledger holding 22, because the figure was prose. Always derive it.
+
+    FIXED 2026-12-07 (edition 146): it was derived, and it was still wrong.
+    This counted the bare substring `no fix` while band-1 ranking used
+    NO_FIX_RE -- thirteen alternatives covering the phrasings a run actually
+    reaches for. So one concept had two predicates that disagreed, and the
+    notes carried that as a known defect from 2026-12-01 without fixing it:
+
+        "A board-wide register counts the literal substring `no fix`; the
+         ranking also accepts 'no reachable fix', 'no backport', 'unpatchable',
+         'nobody ships'. So a row can rank as no-fix and not be counted."
+
+    Measured on the edition-145 board: bare substring 56, NO_FIX_RE 77, so
+    **21 rows ranked as no-fix and were absent from the register** -- including
+    every "no reachable fix" row, which is STRICTLY BETTER prose than "no fix"
+    and is what a run writes when the fix exists and cannot be applied
+    (`go-125-eol-missed-15-cve-stdlib-batch`, `jackson-unfixed-on-dbr19-...`,
+    `guava-102554-every-supported-dbr-below-fix`), plus "no backport",
+    "no OSS fix", "NO PATCH", "no firmware fix", "never be patched".
+    Zero rows went the other way, so this is a pure under-count and the
+    register was never an over-count.
+
+    The register therefore STEPS 56 -> 77 at edition 146 with no change in the
+    world. That is a classifier change, exactly like the Longitudinal `High`
+    column (09-11), so an edition that moves it must say so on its face rather
+    than present the jump as 21 new unpatchable things.
+
+    SHARED_RULES still asks a lane to say the words "no fix" plainly, and that
+    stays good advice -- but the register no longer depends on it.
     """
-    return sum(1 for r in rows if "no fix" in (r.get("due") or "").lower())
+    return sum(1 for r in rows if NO_FIX_RE.search(r.get("due") or ""))
 
 def _selftest_touched_critical() -> str:
     """The 2026-10-17 promotion, both directions. 10 cases."""

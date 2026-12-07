@@ -371,6 +371,26 @@ def match_all(today, today_date, keys):
                 # excludes dotted versions, so "CVSS 9.9" cannot trigger it, and
                 # the same-topic bucket plus the claimed-set rule still hold.
                 shared_id = bool(hid & chid)
+                # ID-SET ASYMMETRY GUARD (added 2026-12-07, measured not guessed).
+                # The shared-exact-id route above was unconditional, and that is
+                # wrong for a SURVEY bullet. Today's aihw lane wrote "Every NVIDIA
+                # AI-stack CVE I probed returns ZERO from OSV while NVD carries it
+                # with no CPEs" and ENUMERATED five ids; it matched the NVTabular
+                # CVE-2026-100961 row at r=0.13 / p=0.13 / j=0.03 purely on the
+                # shared id. Those are different stories: one is a meta-observation
+                # about a SET of CVEs, the other is a story about one of them.
+                #
+                # A shared hard id means "same story" only if both sides are ABOUT
+                # that id. A title listing five ids is about the set, not any one
+                # member. So require either substantial agreement on WHICH ids are
+                # in play, or some minimal wording overlap. This deliberately keeps
+                # the 2026-10-21 case the route exists for -- a verdict headline vs
+                # the claim it judges, one id each, r=0.28 / j=0.06 -- because one
+                # id each gives an id-set Jaccard of 1.0.
+                if shared_id:
+                    idj = len(hid & chid) / float(len(hid | chid) or 1)
+                    if not (idj >= 0.34 or r >= 0.35 or pr >= 0.45):
+                        shared_id = False
                 ok = (r >= 0.90
                       or shared_id
                       or (r >= 0.62 and (shared_anchor or j >= 0.50))
