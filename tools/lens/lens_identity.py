@@ -102,8 +102,23 @@ def assert_no_stale_identity(html: str, parent_edition: str, parent_dslug: str,
     # identity assertion can actually live, not the whole div.
     sites.append(("runbar", " | ".join(
         re.findall(r'<span class="val">([^<]*)</span>', rb.group(0))) if rb else ""))
-    nv = re.search(r"var NAV\s*=.*?;", html, re.S)
-    sites.append(("NAV", nv.group(0) if nv else ""))
+    # NAV: match to the array's own closing `];`, NOT to the first `;`.
+    # DEFECT FOUND AND PROVEN 2026-12-08 (edition 147): the old pattern was
+    # `var NAV\s*=.*?;` — and every NAV `meta:` string contains `&middot;`,
+    # an HTML entity that ENDS IN A SEMICOLON. So the non-greedy match stopped
+    # inside the FIRST entry's meta, handing the guard an 84-byte blob covering
+    # 1 of 15 entries. Demonstrated by planting "edition 146 / 2026-12-07" in
+    # the v-promises entry: it passed. The 09-09 and 12-07 notes both record
+    # NAV drift as a real recurring failure, and this is the guard that was
+    # supposed to be policing it while inspecting 4% of it.
+    nv = re.search(r"var NAV\s*=\s*\[.*?\n\s*\];", html, re.S)
+    if nv is None:                       # tolerate a one-line array
+        nv = re.search(r"var NAV\s*=\s*\[.*?\];", html, re.S)
+    nav_blob = nv.group(0) if nv else ""
+    assert not nv or nav_blob.count('{id:"') >= 2 or nav_blob.count('{id:"') == html.count('{id:"'), (
+        "NAV blob covers %d of %d entries — the match is truncating again"
+        % (nav_blob.count('{id:"'), html.count('{id:"')))
+    sites.append(("NAV", nav_blob))
     pm = re.search(r'id="povContent">(.*?)</script>', html, re.S)
     if pm:
         import json

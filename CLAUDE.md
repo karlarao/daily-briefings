@@ -21432,3 +21432,307 @@ counts diffed and the two copies confirmed byte-identical by sha256 beforehand.
 **Module selftests, all green before use:** `lens_guard` (5 failure modes + the ledger-identity
 site), `lens_extra` 8/8, `patch_radar` OK, `countdowns` 18/18, `events_table` PASS, `patch_rows`
 7/7, `shared_rules` 16/16, `extract_briefs` 13/13, and the new `privacy_check` PASS.
+
+## Run findings 2026-12-08 (edition 147)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks
+clean.** Launched 09:09 EST, dashboard pushed `ae29792` with the Pages **`deploy` job `success`
+at 14:43:39Z** (~40s after the push), lens published as **Version 113** (`1796741760-1b25`).
+**~4,085k run tokens**, 727 items, **15 urgent lanes**, dashboard 806,454 bytes. Hook logs
+audited on the event FIELD per the 11-05 rule: `/tmp/claude-artifact-hook.log` **4 records**
+(list, `read` with `path`, the plain `read` a republish requires, publish) and
+`/tmp/claude-bash-hook.log` **501** — **all `PreToolUse` at `mode=auto`, zero
+`PermissionRequest` in either.** `apply_harness_tokens` moved **+0 across 19/19**, the expected
+result, because every lane was extracted once at the end rather than mid-run (the 12-06 defect).
+
+### THE LEAD: I nearly shipped a FABRICATED matcher defect, and the error was reading the wrong file as the matcher's output
+
+The match rate looked like **15.1%** (110 of 727), below the 20–23% band, so I ran the 09-09
+diagnostics. What followed is worth recording step by step, because every step after the first
+was investigating a defect **that did not exist**:
+
+1. **DIAG 1 (length asymmetry) exonerated the matcher**: today's titles ran a median **130**
+   chars against the 45-day pool's **159** — ratio **0.818**, i.e. today's are *shorter*, the
+   opposite direction from the 09-09 pathology (~2.0). **DIAG 2 (verdict-shaped headlines)**:
+   **5 of 617, 0.8%**, near the floor the 10-22 SHARED_RULES fix established.
+2. **DIAG 3 (novelty) also "exonerated" it — and DIAG 3 was wrong.** Sampling 16 `new` rows
+   against the **pre-run** dictionary (the 11-18 non-circular route, via
+   `keys.json.presnapshot`) reported **0 of 16 with a plausible merge candidate at
+   jaccard ≥ 0.50**. Reading the printed pairs rather than the score, **at least nine of the
+   sixteen were plainly the same story.**
+3. So I distrusted my own diagnostic and built a proper auditor. It reported **55 of 617 rows
+   where the gate ACCEPTS a dictionary parent yet the row landed in `new`** — including one at
+   **r=1.000 on a byte-identical title** and one at r=0.963.
+4. **A byte-identical title that does not merge is too broken to be true**, so I read the
+   authoritative file instead of the derived one. `archive/ledger/2026-12-08.json` carries that
+   item as `first_seen: 2026-11-18, days_seen: 2` — **it matched all along.**
+
+**Root cause: `whatsnew.raw.json`'s `new` bucket is a PRESENTATION bucket built by
+`derive_lists.py`, not the matcher's classification. 48 of its 617 `new` rows are carried
+stories with `days_seen > 1`.** Computed from the authoritative ledger, the real figures are
+**158 of 727 carried = 21.7%, squarely in band. The matcher is healthy and no threshold was
+changed.**
+
+**Three rules, and the first is the one that saved it:**
+- **When a derived number looks wrong, verify the DENOMINATOR'S SOURCE before investigating a
+  mechanism.** An implausible intermediate is a signal to re-check the instrument, not a
+  phenomenon to explain. The r=1.000 case is the only reason this did not ship.
+- **A diagnostic must not share a failure mode with the thing it diagnoses.** DIAG 3 used
+  content-word jaccard — the same family of measure the matcher's own corroboration step uses —
+  so it was structurally incapable of detecting a jaccard-shaped fault.
+- **Print the COMPARISON, not just the verdict.** What exposed DIAG 3 was that the script
+  printed the best candidate *beside* each row; the eye caught what the threshold did not. A
+  diagnostic that emits a pass/fail count can only ever confirm what you already believe.
+
+**The "55 shortlisting misses" is also RETRACTED, and its second cause is worth knowing: my
+auditor read `topic` where dictionary entries store `topics`** — a **list of SLUGS**
+(`["challengers"]`) — while `whatsnew.raw.json` rows carry the **display NAME**
+(`"Cloud DW Challengers"`). So its topic filter was a silent no-op and it compared across
+topics, where `ledger.py` buckets strictly by slug and correctly refuses. Checked against the
+ledger by hand, the three clearest "misses" (GitHub ARM32 `days_seen=4`, the Delta write
+changes `days_seen=3`, CockroachDB v25.2 `days_seen=3`) **all merged**, and the `new` row
+beside each is the known 09-18 shape: two bullets in one brief produce both a match and a fresh
+key.
+
+### What SURVIVES the retraction: three measured single-instance under-merges, and one has a mechanism
+
+Verified against the ledger rather than inferred — each has a plausible same-story parent in the
+45-day window and `days_seen=1`:
+
+| new row | parent | r | pr | j | anchor |
+|---|---|---|---|---|---|
+| `Database Tools 100.20.1 … floor for four mongorestore/mongofiles CVEs` | `Database Tools 100.20.1 is the fix for four CVEs and names none of them.` | 0.476 | 0.625 | 0.316 | **100.20.1** |
+| `Amazon S3 Tables added a PutRows API: write rows straight into Iceberg` | same story, `last_seen 2026-12-04` | 0.579 | 0.573 | 0.375 | — |
+| `CORRECTION … Aurora PostgreSQL is not a minor behind` | `Aurora PostgreSQL is a minor behind the CVE fixes.` | 0.552 | — | 0.300 | — |
+
+**The first one is the structural case: a shared hard identifier cannot carry a pair on its
+own.** The gate is four routes —
+`r≥.90 | r≥.62 and (anchor or j≥.50) | pr≥.78 and (anchor or j≥.45) | j≥.60 and anchor` — and
+every anchor-honouring route *also* needs `r≥.62`, `pr≥.78` or `j≥.60`. So a dotted-version
+anchor present in both titles is switched off exactly when rewording has driven similarity down,
+which is the condition the 09-08 anchor route was added for.
+
+**And the pair-level length asymmetry is invisible in the corpus-level diagnostic.** That pair
+is **197 chars vs 72 — a 2.7× asymmetry, the 09-09 pathology** — on a day whose corpus median
+ratio read a healthy **0.818**. The aggregate hides it; only a pair dump shows it. (Measured
+while writing the regression test: abbreviating either title makes the pair merge, so the
+test stops testing anything.)
+
+**The third one is the re-verification discipline's own cost, at the matcher level.** The row
+*negates* its parent's claim, and a corrected statement is lexically far from the claim it
+corrects. The 10-22 fix taught the lanes not to write verdict *headlines*; it cannot help when
+the fact itself is a reversal. **A board that asks its lanes to re-verify carried claims will
+systematically under-merge exactly the rows where re-verification changed the answer.**
+
+**No threshold was touched, deliberately.** Three instances is not a measurement, and the 09-11
+measurement still governs: on the real board, true duplicates can score *lower* than same-date
+pairs that must never merge, so a looser floor is dangerous. The next step is a pair dump over a
+window — which is now emittable.
+
+### Landed: `tools/ledger/match_audit.py` — the pair dump the 09-23 note asked for
+
+The 09-23 note said, in these words, that "any change to `tools/ledger/ledger.py` should be
+measured against a full pair dump first, which the tool does not currently emit." Nothing
+emitted one, so every low-rate day since has been argued from the 15 **weakest accepted** merges
+— which says nothing about **rejected** pairs, and a rejected pair is the only place an
+under-merge can hide. The module changes no matching behaviour and carries this run's trap in
+its own docstring:
+
+- `--rate --ledger-day <ledger.json> --raw whatsnew.raw.json` prints the **authoritative** rate
+  from the ledger, the naive bucket rate beside it, and the count of carried rows sitting in the
+  `new` bucket. On today's data: `items 727 | carried 158 | 21.7%` against `naive 15.1%` and
+  `>>> buckets understate the rate by 6.6 points. The ledger is right.`
+- `--rejected-only` re-scores a day's rows against a **pre-run** snapshot with `ledger.py`'s own
+  functions and prints `r / pr / j / anchor / decision` per pair. Its header states that a pair
+  marked MERGE which still landed in `new` is a **shortlisting** miss, not a threshold miss.
+- A crude token prefilter (recall-only, never rejects) makes it usable: scoring 617 rows against
+  a 29k-entry pool with `SequenceMatcher` is ~18M comparisons and does not finish.
+- **Selftest 8/8, with controls in both directions** per the 11-23 rule, including a
+  `GATE_SRC`-style assertion that `ledger.py` still carries the two routes the tool transcribes
+  — so retuning the matcher tells you to update the auditor — and a synthetic regression test
+  that a carried row sitting in the `new` bucket must not reduce the reported rate.
+
+### The probe dropped TEN of sixteen drafted corrections, and one of the ten would have been WRONG
+
+Probing before drafting (the 10-08 rule) its strongest showing yet. The board was already right
+about the Fabric SQL-pool framing, CockroachDB's composed advisory floors, and the MongoDB Java
+floor (already at 5.15.0/5.16.0). **And one drafted correction was not merely unnecessary but
+actively incorrect**: a "the severity is wrong" edit on containerd conflated **two different
+advisories** — the board tracks CVE-2026-95837 (Critical) and the lane had measured GHSA-5p7c
+(Moderate). Shipping it would have downgraded a Critical on the strength of a different
+advisory's score. **A correction is a claim like any other; probe the board AND check that both
+sides name the same identifier before editing a severity.**
+
+`reuse_key`'s advisory then **caught the one row I was most confident was new** (a benchmark
+row), and **0 new events** were added — every drafted dated row was already on the board, and 10
+of 12 probed stories were already tracked. Only **2 genuinely new patch rows** survived: Camel's
+53 CVEs with zero OSV Maven coordinates, and the `npm audit` score-0 gate. One retirement
+(`databricks-default-mcp-execute-grant-account-users-dec7`). At 147 editions **"already on the
+board" is the normal case, and the notes are now the less reliable of the two.**
+
+### A LENS GUARD WAS INERT AND I PROVED IT RATHER THAN READING IT
+
+`assert_no_stale_identity`'s NAV blob was **84 bytes covering 1 of 15 entries**, because its
+regex `var NAV\s*=.*?;` is non-greedy over a blob whose entries contain `;` (via `&middot;`), so
+it stopped at the first entry. Found only because **my own verification regex had the identical
+bug** — reading *why* a wrong check failed is what surfaced the real defect next to it.
+
+**Proven, not inferred:** I planted `edition 146 / 2026-12-07` in the `v-promises` entry and the
+guard **PASSED**. Fixed with a two-tier match (`\n\s*\];` first, then `\];`) plus a coverage
+assertion that the blob holds **≥2** `{id:"` entries or all of them, and re-verified: blob
+**1,887 bytes, 15/15**, the clean file passes, **the poison is caught**.
+
+**Two rules.** A guard that extracts a region before checking it must assert the region's **size
+or entry count**, not merely that the match succeeded — a non-greedy regex over a blob
+containing its own delimiter is the standard way this fails. And **plant a poison value and
+confirm the guard catches it**: a guard that has never been shown to fail has not been tested.
+That took one command and settled in seconds what reading the regex did not. Same family as the
+09-20 "a check that matches nothing is not a check", except this one matched **one of fifteen**,
+which is worse because it looks like it is working.
+
+### A useless completion signal, re-derived because I did not read the module that documents it
+
+`grep -l 'SubagentHandback' tasks/*.output` matched **19 of 19** transcripts within seconds of
+launch, because the literal string appears in every agent's own **tool definition**. Built a
+JSON-parsing detector counting real `tool_use` blocks instead. **`tools/handback_poll.py`
+already documents exactly this (the 10-20 note) and I wrote my own one-liner without reading
+it.** The lesson is not the bug, it is that **a one-liner is how you bypass a module's
+documented lesson** — if a tool exists for the question, read it before writing a shortcut.
+
+### Four API gotchas, each one cycle, each documented in the file I did not read first
+
+- **`reuse_key()` has no `verbose=`** — the signature is
+  `(new_row, parent_rows, datekey, route, same_as=None, warn=print)`.
+- **Some event rows carry `date='TBD'`**, so any `datetime.fromisoformat` over the events list
+  raises. **18 of 54** event rows are deliberately undated.
+- **Selftests fail under `python3 -I`** with `ModuleNotFoundError`, because isolated mode strips
+  the script's own directory from `sys.path` and the lens modules import each other. These are
+  version-controlled repo files, not untrusted downloads, so run them with plain `python3` —
+  the 12-04 lesson, recurring.
+- **A `curate.py` surgery asserted on a line that did not exist** because `EXCLUDE_CHANGED` was
+  **already there** (added 10-23). All-or-nothing writes meant nothing was corrupted and the
+  assert-the-anchor discipline did its job; I rewrote 4 blocks instead of 3.
+
+### Flag calibration: 15 urgent, derived from the series
+
+`longitudinal.stats` over **152 runs**: the last eight read **14, 11, 9, 12, 16, 15, 15, 15**
+(oldest first), a 14-day mean of **13.57**, and a prior high of **17** on 2026-10-24 with **6
+ties**. So today **ties the previous two runs**, sits 1.43 above the mean and 2 below the series
+high — heavy, in band, **not a record**. Audited one at a time; all 15 survive the literal
+definition, and the four `ok` lanes (BigQuery, Database Hardware, NL2SQL, Redshift) each wrote
+out why nothing met the bar while holding real CVEs.
+
+**The cause is structural and is stated on the Event Horizon's face:** of 54 event rows, **36
+are dated, 20 fall inside 14 days, 18 inside 7, 4 land TODAY, and 0 are past due**, across only
+**7 distinct dates inside 14 days** — a wall, not a slope. And **several close their escape
+hatch before the date**: Snowflake's `EXECUTE DATA METRIC FUNCTION` grant can only be refused
+*before* it exists and "doesn't revoke a grant that already exists", its `MANAGE DATA QUALITY`
+sibling has **no parameter at all**, the Cortex agent sandbox's hatch self-expires on
+2027-02-20, Databricks' only MCP exclusion is a governed tag documented on three what's-coming
+pages and nowhere else, and the **2026-12-10 Delta write change names no flag on any of the
+three clouds**. Fabric's is the sharpest: there is no export API because **the GET that surfaces
+an inactive pool configuration *is* the capture mechanism, and that GET is what goes away.**
+
+### The day's content lead, and it is a second consecutive day of the same shape
+
+**The published identifier of a fix is now less reliable than the fix**, in five independent
+ecosystems in one day: MongoDB's Java floor is arithmetically impossible, GPUStack's advertised
+floor leaves two later auth bypasses open, Camel's same-day advisories name floors that swallow
+each other, Struts names a fix release that is itself affected, and Tomcat's advisory denies the
+existence of binaries sitting on Tomcat's own mirror. The 12-06 note recorded this as "as
+unreliable as the fix"; today it is **worse than the fix**, which is an escalation rather than a
+restatement.
+
+**The quieter story, and the one worth most next quarter: AI-assisted review is reshaping the
+advisory curve.** Vercel measured **6 → 14 → 51** advisories across three years with **70% of
+them in code at least a year old**, and three of this window's deepest flaws were found by
+model-assisted scanning of mature C and Go. A rising advisory count is now partly a measure of
+how hard people are looking, not of how much broke.
+
+**And silent wrong results, not downtime, is what this month's engine fixes are about.**
+CockroachDB shipped three advisories where a transaction can commit while losing writes and
+per-block checksums do not reliably catch it; PostgreSQL's 52-CVE batch requires reindexing
+GIN/GiST/bpchar indexes **and a fresh full backup because existing incrementals may be
+corrupt**; Databricks' 12-10 change read backwards says MERGE can write values into the *wrong
+named field* today; Redshift's Patch 208 changes eleven Text/CSV scan results without erroring;
+StarRocks could leave two live rows for one primary key. **Every one is invisible to uptime
+monitoring and most are invisible to the engine's own consistency checker — the detection story
+is auditing, not alerting**, and only CockroachDB shipped an audit to go with it.
+
+### Lens mechanics (edition 147)
+
+**All ten guards green on the FIRST assembly**: `assert_structure` 15 sections,
+`assert_table_shape` 10 tables, `assert_markup_sane`, `assert_not_parent_identity`,
+`assert_no_stale_identity` (after the fix above), `assert_identity_consistent`, **guard 5 at 766
+cited units with zero uncited** — fifteenth consecutive edition, mechanism unchanged since 09-15
+— alias-safe on patch and on events **including retired**, guard 2, exactly one
+`</body></html>`, title exact.
+
+**Size: parent 2,697,933 → new 2,687,838 (−10,095); accounted −10,076; unexplained −19.** The
+drop is dominated by **`__pov__` −16,118** against **`__ledger__` +9,798**, with `v-wn` −4,390,
+`v-longitudinal` −510, `v-events` +784, `v-patch` +402 and `v-read` +37. **The `__pov__` shrink
+is the honest shape of today's diff rather than a lost section**: yesterday's Since-yesterday
+bodies carried 8 new rows across four chairs, and today's carry "the probe refused everything" —
+0 new events, 2 new patch rows. The −19 residual is the shell `data-chips` rewrites and the
+closing-tag normalisation.
+
+**Ledger: events 54 (parent 55), patch 319 (parent 317), benchmarks 25, retired_events 163
+(parent 162), no-fix register 83.** 6 corrections + 1 enrichment, 1 retirement, 2 new patch
+rows, 0 new events.
+
+**Parent integrity proven rather than asserted.** The 09-16 sequence held — `read` with `path`
+to stage and build → plain `action:"read"` on the URL → publish — and the plain read returned
+**the same version id the build was staged from** (`1796656119-af28`), with `sha256` showing
+**one distinct hash** across the staged copy and the freshly-read live copy. That is the cheap
+proof nobody published underneath the run.
+
+### Curation
+
+Card: **new=15 (+482 more), changed=2, ongoing=15, aged_out=717.** `curate.py`'s 4 lists were
+rewritten by regex block replacement with `lambda m, b=block: b` (the 09-17 `re.sub` `\u`
+gotcha). Dictionary **71,704 → 72,273** entries.
+
+### Edition numbering: the file-count formula is still off by 2, and the parent still wins
+
+Counting ledger files ≥ 2026-07-11 gives **149** (today's included), implying edition 149, while
+the parent artifact's embedded `edition: 146` **+1 = 147**. The offset is **2** and is unchanged
+since the 12-03 measurement — it is the 2026-09-02 / 09-03 backfill, which produced ledger files
+but minted no editions because artifact version history is linear. **Trust the parent's declared
+`edition` + 1, never a recount.**
+
+### Branch and tooling state
+
+**The stale-local-ref trap reproduced for a FIFTH consecutive run.** `claude/great-clarke-h5ha4d`
+existed locally pointing at **`dfaa5fc` (2026-09-21 — 78 editions old)** while
+`git ls-remote --heads` returned nothing for it. Deleted and recreated from
+`origin/claude/great-clarke-dng4kc` (12-07). **Check `ls-remote` before trusting any local
+`claude/*` ref, and verify the base commit's DATE after checkout** —
+`git log -1 --format='%h %ci %s'` shows September at a glance.
+
+**`origin/main` carries 17 files under `tools/` against the branch's 35**, so I staged from main
+first and had to re-stage everything. And **the CLAUDE.md in this session's context ended at
+2026-09-21** while the live gh-pages copy ends at 145 — so the run opened by reading the newest
+headings off disk rather than trusting context, which is now the first command of the run:
+`grep -n '^## ' CLAUDE.md | tail`.
+
+**gh-pages was missing the edition-146 section entirely** — yesterday's findings landed only on
+`dng4kc`. Verified by sha256 that the gh-pages copy was a **byte-exact prefix** of the branch
+copy before touching either, then **appended** the 198-line section and today's (the 11-15 rule:
+append is the only lossless direction, and a wholesale copy in the wrong direction deletes run
+history).
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS again today, so the Optimizer / In-Memory / Smart Scan /
+Exadata-monthly channel remains a standing structural gap and the Oracle brief says so on its
+face rather than reporting a quiet month.
+
+### Scope, stated on the edition's face
+
+147 refreshes Today's Read and Since-yesterday on all four chairs, Event Horizon, Patch-Risk
+Radar, Longitudinal, the embedded ledger and all eight identity sites. Claim Watch, Mirror,
+Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar,
+Skills Radar and Vendor Dossiers **carry forward from 146 unrevised and the edition says so** —
+the day's work was corrections, the deadline wall and the fix-identifier theme rather than
+competitive perf or price claims, and `claims[]` did not grow. **The quarterly Skills/Build
+re-rank across all four chairs is due 2027-01-01 — 24 days out.**
