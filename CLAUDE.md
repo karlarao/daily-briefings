@@ -21736,3 +21736,23 @@ Skills Radar and Vendor Dossiers **carry forward from 146 unrevised and the edit
 the day's work was corrections, the deadline wall and the fix-identifier theme rather than
 competitive perf or price claims, and `claims[]` did not grow. **The quarterly Skills/Build
 re-rank across all four chairs is due 2027-01-01 — 24 days out.**
+
+### PRIVACY, sixth consecutive run: the breach file is still on `main`
+
+`tools/lens/build_lens_030.py` — **106,949 bytes carrying 6 positioning-marker lines** (chair
+ledes and the Mirror section's "how it gets attacked / how to arm it" prose) — is **still on
+`origin/main` and publicly readable**. It carries **no** private artifact id (grepped: zero).
+The 10-11, 11-07, 11-10, 11-12, 11-15 and 12-01 notes each record deleting it, and **every one
+of those deletions landed on an unmerged `claude/*` branch.** It is absent from this run's
+branch, so the deletion is carried forward and takes effect **only on merge**.
+
+**The check that settles it in one command greps the REMOTE, not the working tree:**
+`git ls-tree -r --name-only origin/main -- tools/ | grep build_lens_030`. Treat "a prior note
+says this was deleted" as a claim about a merge, never about the repo — and for a *privacy*
+fix that gap is the whole exposure, because the commit message creates a false record that it
+was handled.
+
+Measured today: `origin/main`'s CLAUDE.md is **2,312 lines against 21,738** on both gh-pages and
+this branch (~78 editions behind), and its `tools/` holds **17 files against 36**. The branch is
+a verified superset — nothing on main is absent from it except that one deleted file — so **one
+merge closes the privacy deletion, the memory gap and the toolchain gap together.**
