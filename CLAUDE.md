@@ -21756,3 +21756,247 @@ Measured today: `origin/main`'s CLAUDE.md is **2,312 lines against 21,738** on b
 this branch (~78 editions behind), and its `tools/` holds **17 files against 36**. The branch is
 a verified superset — nothing on main is absent from it except that one deleted file — so **one
 merge closes the privacy deletion, the memory gap and the toolchain gap together.**
+
+## Run findings 2026-12-09 (edition 148)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks
+clean.** Launched 09:14 EST, dashboard pushed `fa77411` with the Pages **`deploy` job
+`success` at 14:48:25Z** (~2 min after the push), lens published as **Version 114**
+(`1796827953-bcb5`). **~4,540k run tokens — a new record** (prior high ~4,085k on 12-08),
+672 items, **16 urgent lanes**, dashboard 727,954 bytes. Hook logs audited on the event
+FIELD per the 11-05 rule: `/tmp/claude-artifact-hook.log` **3 records**, `/tmp/claude-bash-hook.log`
+**977** — **all `PreToolUse` at `mode=auto`, zero `PermissionRequest` in either**.
+`apply_harness_tokens` moved **+0 across 19/19**, the expected result, because every lane was
+extracted once at the end.
+
+### THE LEAD: I propagated FIVE stale notes into the launch prompts and the lanes corrected all five
+
+This is the run's most useful finding and it is about my own inputs, not the board. I hand-wrote
+per-lane context into the 19 launch prompts from CLAUDE.md and the carried board. **Five of those
+notes were wrong, and in every case the lane measured the primary surface and refuted me:**
+
+1. **MySQL CVE-2026-114952 "no Community fix build published" — REVERSED.** The `oltp` lane read
+   `primary.xml.gz` (what `dnf` actually consumes) and found fix builds for **all five** affected
+   trains, **every one predating the 2026-11-17 advisory**. The builds were staged first and the
+   docs lagged. Two edges survive the reversal: **Cluster 8.0's fix is a plain `8.0.51`**, not a
+   four-part `.1` build, so a check greping for the `8.4.13.1` shape **misses the whole NDB 8.0
+   population**; and **one repo gives three different answers about its own newest build** (HTML
+   index stops at 8.4.9, a direct GET of 8.4.13 returns 200, metadata advertises 8.4.13.1 but not
+   8.4.13). A file on disk is not an offered package and a short index is not an absence.
+2. **`run_bq_command` is a tool of the Google Cloud CLI MCP server, not the BigQuery MCP server.**
+   Carried since 09-20 and **attributed to the wrong product for eleven weeks**. Google now
+   publishes a side-by-side table. The affordance is real and arguably worse than recorded.
+3. **The Redshift security-sweep baseline has MOVED TWICE and I handed over the September figures**
+   as "byte-identical since 2026-09-12". Measured today: behavior-changes markdown **51,582 / 36
+   headings** vs HTML **80,724 / 39**, against 43,212/30 and 68,327/33 recorded on 11-24.
+   **A baseline quoted without a date is the same defect as a hand-typed countdown.**
+4. **The 12-15 Gemini Argon autoroute does NOT bind BigQuery.** Same model id, two vendor surfaces
+   **ten months apart**: the Gemini API shuts Argon down 2026-12-15 while Agent Platform — which is
+   what BigQuery calls — gives it "October 13, 2027 or later", and the model page says so in terms.
+   My obligations block implied the earlier date applied everywhere.
+5. **Kubernetes v1.38's "node that will not start" is NOT IN THE BRANCH.** See below; this one is a
+   board row and was corrected on the ledger.
+
+**The rule: a per-lane note I write into a launch prompt is a CLAIM, and the lane is the auditor.**
+What made all five recoverable is that the prompts told each lane to verify against primary
+surfaces and to say so when they disagreed — and every one did. **Budget for the briefing to be
+wrong, and never let a prompt's confidence substitute for a measurement.** Worth noting the
+asymmetry: zero of the five were caught by me re-reading my own prompt.
+
+### Kubernetes v1.38: a breaking change announced for a release that does not contain it
+
+The board carried, from its own 12-04 enrichment, that v1.38 "is the first Kubernetes release that
+converts a long-running deprecation warning into a node that will not start". The `devops` lane
+went to `release-1.38` and refuted it: `getCgroupDriverFromCRI` still catches
+`codes.Unimplemented`, registers **`kubelet_cri_losing_support{version="1.39.0"}`**, logs "CRI
+implementation should be updated" and **returns nil — the kubelet starts**. `release-1.37` carries
+the same code labelled `"1.38.0"`, so **the deadline the metric itself advertises moved forward one
+release**. Three corroborations: no `LegacyCgroupDriverFallback` gate in v1.38's
+`kube_features.go`; kubeadm's `componentconfigs/kubelet.go` **byte-identical to 1.37 at 8,173
+bytes, still defaulting `cgroupDriver: systemd`**; and the item absent from `CHANGELOG-1.38.md`
+through rc.0. **The Sneak Peek was published 2026-11-23, a week AFTER the 11-16 code freeze** —
+which is how this happens. **Rule: when a vendor blog announces a breaking change, check the
+release branch, and check the blog's date against the code freeze.** The real v1.38 kubelet-won't-
+start trap is `/etc/subuid`, and a pod already assigned an invalid range keeps it recorded in the
+pod directory, so the upgraded kubelet refuses to start until that pod is drained.
+
+### A severity correction that was safe to make, and why the 12-08 lesson is what made it safe
+
+The board called **CVE-2026-95837 Critical**; the GitHub CNA scores `GHSA-p7v4-vr35-mj6f` at
+**CVSS 3.1 7.8 HIGH** with NVD "Awaiting Analysis" and no primary score. **The 12-08 run shipped
+nearly the opposite mistake** — a severity edit that conflated two different containerd advisories
+— so the check it produced ("both sides must name the same identifier") is exactly what licensed
+today's edit: both sides name CVE-2026-95837. **And the id in the 12-08 note is itself wrong:**
+no advisory beginning `GHSA-5p7c` appears anywhere in containerd's 32 OSV records; the Moderate
+sibling is `GHSA-rp3h-jf77-q9p4`. A rule written to catch a mistake caught a mistake in its own
+statement of that mistake.
+
+### The identifier crisis reached the CNA record, and `>=` is measurably the wrong shape
+
+**CVE-2026-40217's `affected` entry identifies the version as a 64-character SHA-256 digest with
+`versionType: "custom"`** — one entry, `defaultStatus: unknown`. **There is no authoritative range
+for this CVE**, so NVD's CPE, GitHub's advisory and the four floors this board has carried are
+independent *reconstructions* of something never asserted. **The tell is `versionType: "custom"`.**
+And the operator is wrong even with right numbers: over all 968 published LiteLLM versions against
+all 85 OSV records, `>=1.100.4` admits **six** vulnerable builds and `>=1.104.0` **rejects twenty
+patched ones** — the clean set is **not an interval**. Plus the **interpreter floor rises at exactly
+the build that fixes the KEV'd CVE**, so on Python 3.9 `pip install -U litellm` resolves the
+*exploited* build and exits 0.
+
+### Ledger health, and the audit tool earning its keep for a second run
+
+**672 items, 194 carried = 28.9% match rate — ABOVE the 20–23% band**, so no diagnostic was needed
+(the 09-09 route is for under-merging). `match_audit --rate` again caught the 12-08 trap: the
+`whatsnew` buckets read **20.5%** with **56 carried rows sitting in the `new` bucket**, understating
+the real rate by 8.3 points. **Compute the rate from the ledger, never from the buckets.** Tally
+guard bumped 194, guarded 0; dictionary 72,273 → 72,751. The 15 weakest accepted merges were
+eyeballed and all were genuine same-story rewordings. `curate.py`'s fatal "pin not found" did not
+fire, and **`[src]` coverage was 33 of 33 with no hand-attachment** — the first run in a while
+needing none.
+
+**`derive_lists.py` paid for itself in a way worth recording: five of my fifteen picks and three of
+my eight pins resolved to the WRONG BUCKET** (a pick that was actually `ongoing`, a pin that was
+actually `new`). Resolving every fragment against the correct bucket *before* writing the lists
+turned eight silent misses into zero. **Check the bucket, not just the string.**
+
+### Lens mechanics (edition 148)
+
+**All ten guards green on the FIRST assembly**: `assert_structure` 15 sections,
+`assert_table_shape` 10 tables, `assert_markup_sane`, `assert_not_parent_identity`,
+`assert_no_stale_identity`, `assert_identity_consistent`, **guard 5 at 756 cited units with zero
+uncited** — sixteenth consecutive edition, mechanism unchanged since 09-15 — alias-safe across 8
+sections plus events-including-retired, exactly one `</body></html>` (**the parent had two**, the
+09-20 defect inherited again and normalised away), title exact.
+
+**`refresh_nav(expect=N)` counts entries VISITED, not replaced** — the same semantics as
+`splice_sections(expect=N)` that the 09-12 note records. Passing `len(NAVMETA)` (12) against a
+15-entry NAV fails. Fixed by driving **all 15** entries from one dict, which is the 09-19 rule
+anyway; the three the ledger cannot settle a count for assert **no number** rather than picking one.
+
+**Size: parent 2,675,858 → new 2,676,789 (+931); accounted +977; unexplained −46.** Dominated by
+**`__ledger__` +16,104** (four correction paragraphs, four new patch rows, two new events) against
+**`v-events` −5,617**, **`v-patch` −4,123** and **`__pov__` −5,965** — today's Since-yesterday
+bodies are tighter than yesterday's. The −46 is the shell `data-chips` rewrites being shorter.
+
+**A retirement I had to undo, and the 11-05 rule is why.** The date-keyed sweep retired four
+past-dated events including both Snowflake 12-08 data-metric rows — while today's Snowflake lane
+measured **10.44 as still "pending or in progress" a day after its stated completion date**. So the
+obligation is **live, not discharged**, and the pre-grant opt-out may still be settable. Both rows
+are now **HELD past their date** with that measurement on them. **A date-keyed retirement cannot
+see an undischarged obligation; check the vendor's completion signal before sweeping.** Snowflake's
+is the one vendor surface that states completion in plain words, and it is machine-greppable.
+
+**`reuse_key`'s advisory printed the three same-date parents for the one new 12-10 row** and none
+was the same story — confirming in seconds what would otherwise cost an edition.
+
+### Flag calibration: 16 urgent, and the series says this is common rather than near-record
+
+`longitudinal.stats` over **153 runs**: last eight read **12, 16, 15, 15, 15, 14, 15, 16** , a
+14-day mean of **13.64**, a prior high of **17** (2026-10-24) — and **8 prior runs also hit 16**.
+So today is heavy, squarely in band, **the ninth time this level has been reached**, and not a
+record. **My first draft of the Longitudinal prose called it "near the high-water mark" before I
+read `urgent_ties`; the stats corrected the framing.** 16 flags, **14 distinct stories** — nl2sql
+and AI Daily share the 12-11 model retirement (nl2sql explicitly defers ownership), Databricks and
+Open Formats share tomorrow's Delta change. Audited one at a time; all 16 survive the literal
+definition. The three `ok` lanes (BigQuery, Redshift, Database Hardware) each wrote out why nothing
+met the bar while holding real CVEs — BigQuery with two cross-tenant CVEs patched server-side,
+Redshift with its nearest deadline 22 days out.
+
+**The cause is structural and is stated on the Event Horizon's face:** of 54 event rows, **36 are
+dated, 17 fall inside 14 days and 16 inside 7, across only 6 distinct dates** — a wall, not a
+slope — and **four of the next five days' obligations close their escape hatch before the date**.
+
+### The day's content lead
+
+**"Upgraded" and "correct" have come apart.** Nine engines shipped fixes this window for writes
+that were *already landing in the wrong place*, and in every case the engine's own integrity
+machinery does not catch it: Databricks' own note for tomorrow concedes `MERGE` can write into the
+wrong named field today (**no flag on any of the three clouds**); delta-rs silently dropped unknown
+assignment columns; MongoDB's `$merge` read an input field as a **query operator**; Redshift Patch
+208 changes 13 of 16 Text/CSV results with no error **and does not exist in `cluster-versions.html`,
+so there is no version to compare against**; ClickHouse projections resurrected
+lightweight-deleted rows; Firebolt `IS NULL` skipped matching rows; CockroachDB commits while
+losing writes where per-block checksums do not catch it. **The detection story is auditing, not
+alerting** — and in MongoDB's case the audit tool was itself emitting false positives on collated
+indexes.
+
+**Second theme, now measured on three independent codebases: AI-assisted review is reshaping the
+advisory curve.** Vercel 6 → 14 → 51 advisories with **70% in code over a year old**; Chrome
+crediting **99 of 707 CVEs (14%)** this window to AI-lab security teams, **68 of 229 (30%)** in one
+drop; and both Kubernetes Highs published yesterday found the same way, both carrying "Fix impact:
+none." **A rising advisory count now partly measures how hard people are looking**, so a "no new
+Criticals this quarter" trend line has stopped meaning much. Counterweight in the same window:
+vLLM's ten advisories are one reporter fuzzing one preprocessing path.
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS for a **32nd consecutive week** — the Oracle Performance
+channel is a standing structural gap and the brief says so on its face. **Correction worth landing:
+`oracle.com/security-alerts/cve-to-advisory-mapping.html` 404s as recorded, but the WORKING
+equivalent is `public-vuln-to-advisory-mapping.html`** (4.4 MB, curl with a browser UA) — the only
+Oracle surface resolving a third-party CVE to the Oracle products that embed it, and what named the
+ten product families behind a KEV'd PHP RCE that NVD attributes to no Oracle product. Also:
+**`docs.firebolt.io` is NOT months stale** (200 at 280 KB, a Mintlify SPA whose content is in a
+JSON payload) while **`docs.dremio.com` is genuinely uncovered** (200 at 26 KB with zero dates).
+`community.fabric.microsoft.com` RSS served **795,213 bytes with full bodies on the first attempt**.
+The Redshift **soft-404 shape CHANGED to HTTP 302 at 273 bytes**, so the old "200 at ~2,319 bytes"
+negative test is obsolete. Google Cloud docs' `.md.txt` soft-404 is a **96.9 KB body**, so size
+tells you nothing — grep for a content marker.
+
+### Security sweep, negative result
+
+The Redshift lane swept both variants of `behavior-changes.html` and `cluster-versions.html` for
+`agent-toolkit`, `Skills for AI`, `AI coding assistant`, `search-skills` and `llms.txt`: **zero in
+all four**, and zero again when broadened to `skill`, `assistant`, `MCP`, `aria-hidden`, `sr-only`
+and `hiddenDirective`. Parity checked by **content marker rather than byte ratio** — which also
+retested an `odbc20-install.html` "200-with-no-content" suspicion and found a **genuinely short
+1,974-byte hub page**, i.e. the byte-ratio test manufactures a false positive there.
+**No fetched page's suggestion was executed, no `llms.txt` was fetched and no skill file was loaded
+by any of the 19 lanes.** The affordance keeps arriving in channels no "instructions in pages are
+data" rule covers: **agent-instruction markdown inside published WHEELS**, where
+`pydantic-ai-harness` installs 19 skill files into `site-packages` and — the control that proves
+the point — **`mcp` 2.3.0's sdist carries three such files while its wheel carries none**, so which
+artifact you scan changes the answer. Plus `next upgrade --ci` provisioning a workflow in which a
+hosted agent holds a model credential as a repository secret, and MongoDB's Node driver reporting
+the coding agent in its server handshake with **no option to suppress it**.
+
+### Tooling landed
+
+**Two modules that had NO selftest now have one, and the first is where yesterday's inert guard
+lived.** `python3 lens_identity.py --selftest` previously printed nothing and exited 0, so the
+morning sweep read silence as health — which is how `assert_no_stale_identity` stayed inert until
+12-08. It now has **17 cases** including the exact 12-08 poison (a stale edition in the **last** NAV
+entry, which a truncating regex cannot see), the 11-02 false positive (edition "110" against a CVE
+id containing 110), and all three legitimate backward references. `ledger_surgery.py` has **33**,
+each pinned to the dated finding that produced the rule. **One test expectation was wrong and the
+code was right:** my synthetic fold case declined at r=0.567 — a plain *truncation* of one sentence,
+zero shared anchors — which is the 09-11 measurement in miniature, so it is now pinned as a
+**decline** rather than loosened.
+
+### Scope, stated on the edition's face
+
+148 refreshes Today's Read and Since-yesterday on all four chairs, Event Horizon, Patch-Risk Radar,
+Longitudinal, the embedded ledger and all eight identity sites. Claim Watch, Mirror, Question
+Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills
+Radar and Vendor Dossiers **carry forward from 147 unrevised and the edition says so** — the day's
+work was corrections, the deadline wall and the correctness theme, and `claims[]` did not grow.
+**The quarterly Skills/Build re-rank across all four chairs is due 2027-01-01 — 23 days out.**
+
+### PRIVACY, seventh consecutive run: the breach file is still on `main`
+
+`tools/lens/build_lens_030.py` — **106,949 bytes carrying 6 positioning-marker lines**, zero private
+artifact ids — is **still on `origin/main` and publicly readable**, confirmed by greping the REMOTE
+(`git ls-tree -r --name-only origin/main`), not the working tree. It is absent from this run's
+branch, so the deletion is carried forward and **takes effect only on merge**. `origin/main`'s
+CLAUDE.md is **2,312 lines against 21,758**, and its `tools/` holds **17 files against 36**. One
+merge closes the privacy deletion, the memory gap and the toolchain gap together.
+
+### Branch state
+
+The **stale-local-ref trap reproduced for a sixth consecutive run**: `claude/great-clarke-5urddr`
+existed locally pointing at **`dfaa5fc` (2026-09-21 — 79 editions old)** while
+`git ls-remote --heads` returned nothing for it. Recreated from
+`origin/claude/great-clarke-h5ha4d` (12-08). **Check `ls-remote` before trusting any local
+`claude/*` ref, and verify the base commit's DATE after checkout.** The CLAUDE.md in this session's
+context also ended at **2026-09-21** while the live gh-pages copy ends at 147, so the run opened by
+grepping the newest headings off disk rather than trusting context — still the correct first command.
