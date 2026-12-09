@@ -140,3 +140,171 @@ def assert_no_stale_identity(html: str, parent_edition: str, parent_dslug: str,
             assert bad not in blob, (
                 "stale %r survives in %s (and it is not a legitimate "
                 "'vs edition'/'carried from' reference)" % (bad, name))
+
+
+# --------------------------------------------------------------------- tests --
+# WHY THIS EXISTS (2026-12-09, edition 148)
+# ----------------------------------------
+# On 2026-12-08 `assert_no_stale_identity` was found INERT: its NAV regex was
+# non-greedy over a blob whose entries contain `&middot;` -- an entity ending in
+# a semicolon -- so it inspected an 84-byte slice covering 1 of 15 entries and
+# passed a planted stale edition.  It was fixed that day and verified by hand.
+#
+# But this module had NO SELFTEST AT ALL, which is the reason the defect could
+# live here: `python3 lens_identity.py --selftest` printed nothing and exited 0,
+# so the morning sweep that runs every other lens module's selftest reported
+# silence as health.  The 12-08 rule was "plant a poison value and confirm the
+# guard catches it"; a one-off hand check does that once, a selftest does it
+# every morning.
+#
+# Every case below is a PAIR: the clean input must pass AND the poisoned input
+# must raise (the 2026-11-23 controls-in-both-directions rule).  Positive
+# controls use STRINGS, never ints -- the 2026-10-05 run passed int 83 and got a
+# TypeError out of re.escape on three "ok raise" lines, i.e. three false passes.
+# A control that raises for the wrong reason reports the guard healthy while
+# testing nothing, so each expected failure also asserts on the message.
+def _selftest():
+    ok = 0
+
+    def passes(fn, label):
+        nonlocal ok
+        try:
+            fn()
+        except Exception as exc:                       # pragma: no cover
+            raise AssertionError("%s: clean input raised %r" % (label, exc))
+        ok += 1
+
+    def raises(fn, label, expect=""):
+        nonlocal ok
+        try:
+            fn()
+        except AssertionError as exc:
+            assert expect in str(exc), (
+                "%s: raised, but for the wrong reason (%r does not mention %r)"
+                % (label, str(exc), expect))
+            ok += 1
+            return
+        except Exception as exc:                       # pragma: no cover
+            raise AssertionError("%s: wrong exception type %r" % (label, exc))
+        raise AssertionError("%s: POISON NOT CAUGHT — the guard is inert" % label)
+
+    PE, PD = "147", "2026-12-08"                       # parent identity
+    NE, ND = "148", "2026-12-09"                       # this edition
+
+    def page(title, runvals, nav_entries, povmeta):
+        vals = "".join('<span class="lbl">L</span><span class="val">%s</span>' % v
+                       for v in runvals)
+        nav = "var NAV = [\n" + "".join(
+            '  {id:"%s",meta:"%s"},\n' % (i, m) for i, m in nav_entries) + "];"
+        import json as _j
+        return ("<title>%s</title>"
+                '<div class="runbar">%s<span class="flag">%s</span></div>'
+                "<script>%s</script>"
+                '<script type="application/json" id="povContent">%s</script>'
+                % (title, vals,
+                   "GitLab CVE-2026-110264 due in 3 days",   # contains "110"
+                   nav, _j.dumps({"meta": povmeta, "content": {}})))
+
+    # The 12-08 defect itself, reproduced. EVERY entry's meta carries &middot;,
+    # which is what truncated the old non-greedy match, and the stale value sits
+    # in the LAST entry -- exactly where a 1-of-15 blob cannot see it.
+    CLEAN_NAV = [("v-read", "edition %s &middot; today" % NE),
+                 ("v-wn", "vs edition %s &middot; 8 rows" % PE),      # legitimate
+                 ("v-promises", "98 tracked &middot; edition %s" % NE)]
+    POISON_NAV = [("v-read", "edition %s &middot; today" % NE),
+                  ("v-wn", "vs edition %s &middot; 8 rows" % PE),
+                  ("v-promises", "98 tracked &middot; edition %s" % PE)]
+
+    clean = page("Oracle Competitive Lens — " + ND, [NE, ND, "opus"],
+                 CLEAN_NAV, {"oracle": {"v-read": "edition %s" % NE}})
+    passes(lambda: assert_no_stale_identity(clean, PE, PD), "clean page")
+    raises(lambda: assert_no_stale_identity(
+        page("Oracle Competitive Lens — " + ND, [NE, ND, "opus"], POISON_NAV,
+             {"oracle": {"v-read": "edition %s" % NE}}), PE, PD),
+        "stale edition in LAST nav entry (the 12-08 defect)", "NAV")
+
+    # Each identity site in turn: title, runbar value span, povContent meta.
+    raises(lambda: assert_no_stale_identity(
+        page("Oracle Competitive Lens — " + PD, [NE, ND], CLEAN_NAV,
+             {"oracle": {"v-read": "edition %s" % NE}}), PE, PD),
+        "stale date in title", "title")
+    raises(lambda: assert_no_stale_identity(
+        page("Oracle Competitive Lens — " + ND, [PE, ND], CLEAN_NAV,
+             {"oracle": {"v-read": "edition %s" % NE}}), PE, PD),
+        "stale edition in a runbar value span", "runbar")
+    raises(lambda: assert_no_stale_identity(
+        page("Oracle Competitive Lens — " + ND, [NE, ND], CLEAN_NAV,
+             {"oracle": {"v-read": "edition %s" % PE}}), PE, PD),
+        "stale edition in povContent meta", "povmeta")
+
+    # The 2026-11-02 false positive must STAY fixed: the runbar flag line names
+    # CVE-2026-110264, and a parent edition of "110" is a bare substring of it.
+    passes(lambda: assert_no_stale_identity(
+        page("Oracle Competitive Lens — " + ND, [NE, ND], CLEAN_NAV,
+             {"oracle": {"v-read": "edition %s" % NE}}), "110", "2026-10-30"),
+        "edition 110 vs a CVE id containing 110 (11-02 false positive)")
+
+    # The three legitimate backward references must not trip the guard.
+    for legit in ("vs edition %s" % PE, "carried from %s" % PE, "(ed. %s)" % PE):
+        passes(lambda t=legit: assert_no_stale_identity(
+            page("Oracle Competitive Lens — " + ND, [NE, ND],
+                 [("v-wn", "%s &middot; x" % t)],
+                 {"oracle": {"v-wn": t}}), PE, PD),
+            "legitimate backward reference %r" % legit)
+
+    # A truncating NAV match must be reported as truncation, not as health.
+    # Controls the coverage assertion added 12-08 rather than the staleness check.
+    many = [("v-%d" % i, "row %d &middot; x" % i) for i in range(15)]
+    p = page("Oracle Competitive Lens — " + ND, [NE, ND], many,
+             {"oracle": {"v-read": "edition %s" % NE}})
+    passes(lambda: assert_no_stale_identity(p, PE, PD), "15-entry NAV, clean")
+    nav_blob = re.search(r"var NAV\s*=\s*\[.*?\n\s*\];", p, re.S).group(0)
+    assert nav_blob.count('{id:"') == 15, (
+        "the two-tier NAV match covers %d of 15 entries — truncating again"
+        % nav_blob.count('{id:"'))
+    ok += 1
+
+    # rebuild_runbar: it must take, and must refuse to leave parent values behind.
+    rb = rebuild_runbar(p, edition=NE, gen=ND + " 09:09 EST", model="opus",
+                        inputs="19 briefs", tokens="~4,000k",
+                        skills_review="2027-01-01", flag="x", parent_edition=PE,
+                        parent_dslug=PD)
+    assert '<span class="val">%s</span>' % NE in rb, "rebuild_runbar did not take"
+    assert PD not in re.search(r'<div class="runbar">.*?</div>', rb, re.S).group(0)
+    ok += 1
+    try:
+        rebuild_runbar(p, edition=PE, gen="x", model="m", inputs="i", tokens="t",
+                       skills_review="s", flag="f", parent_edition=PE,
+                       parent_dslug=PD)
+    except AssertionError as exc:
+        assert "edition" in str(exc)
+        ok += 1
+    else:                                              # pragma: no cover
+        raise AssertionError("rebuild_runbar accepted the PARENT edition as its own")
+
+    # The delegation contract: a parameter that does nothing is worse than none.
+    try:
+        rewrite_pov_meta("<html></html>", {}, chairs=["oracle"])
+    except NotImplementedError:
+        ok += 1
+    else:                                              # pragma: no cover
+        raise AssertionError("chairs= was silently ignored")
+
+    # normalize_closing_tags on 0, 1 and 2 pairs, and idempotent on its own output.
+    for src in ("<p>x</p>", "<p>x</p></body></html>",
+                "<p>x</p></body></html></body></html>"):
+        one = normalize_closing_tags(src)
+        assert one.count("</body>") == 1 and one.count("</html>") == 1, src
+        assert normalize_closing_tags(one) == one, "not idempotent: %r" % src
+        ok += 1
+
+    print("lens_identity selftest: %d/%d PASS" % (ok, ok))
+
+
+if __name__ == "__main__":
+    import sys
+    if "--selftest" in sys.argv:
+        _selftest()
+    else:
+        print(__doc__.splitlines()[0])
+        print("usage: lens_identity.py --selftest")

@@ -219,3 +219,171 @@ def assert_alias_safe(new_rows: list, parent_rows: list, label: str) -> None:
     missing = [p["k"] for p in parent_rows if p["k"] not in have]
     if missing:
         raise SystemExit(f"{label}: {len(missing)} parent keys vanished: {missing[:5]}")
+
+
+# --------------------------------------------------------------------- tests --
+# WHY THIS EXISTS (2026-12-09, edition 148)
+# ----------------------------------------
+# This module holds the two load-bearing dedupe guards (quantity conflict and
+# hard-identifier disjointness), the ADVISORY-only `same_story`, and
+# `assert_alias_safe` -- whose contract has been corrected twice (11-11 scope,
+# 11-12 direction).  It had NO SELFTEST, so `python3 ledger_surgery.py
+# --selftest` printed nothing and exited 0: the morning sweep read silence as
+# health, which is exactly how `lens_identity.assert_no_stale_identity` stayed
+# inert until 2026-12-08.
+#
+# Every documented finding below is pinned as a test, with controls in BOTH
+# directions (2026-11-23): the clean case must pass AND the poisoned case must
+# be refused.  The cases are not synthetic inventions -- each is the measured
+# pair from the dated note that produced the rule, so a future retune that
+# breaks one is told which finding it is overturning.
+def _selftest():
+    ok = 0
+
+    def chk(cond, label):
+        nonlocal ok
+        assert cond, "FAIL: " + label
+        ok += 1
+
+    # --- guard 1: quantity conflict (2026-09-10). Dell TPC-H 1TB vs 3TB: same
+    # vendor, same month, near-identical wording, genuinely different runs.
+    A = "Dell PowerEdge TPC-H 1TB result posted at 1.2M QphH"
+    B = "Dell PowerEdge TPC-H 3TB result posted at 1.2M QphH"
+    chk(quantity_conflict(A, B), "1TB vs 3TB is a quantity conflict")
+    chk(not quantity_conflict(A, A), "identical text is not a conflict")
+    chk(not quantity_conflict(A, "Dell PowerEdge TPC-H result posted"),
+        "no unit on one side is not a conflict")
+    chk(not same_story(A, B, "anchor"), "quantity conflict blocks the anchor route")
+
+    # --- guard 2: hard-identifier disjointness (2026-09-10). A JFrog KEV row
+    # must not fold into a Kestra one just because both say CVE and KEV.
+    C = "JFrog Artifactory CVE-2026-82329 added to CISA KEV, due in 5 days"
+    D = "Kestra CVE-2026-71319 added to CISA KEV, due in 5 days"
+    chk(id_disjoint(C, D), "different CVE ids are disjoint")
+    chk(not id_disjoint(C, C), "the same CVE id is not disjoint")
+    chk(not id_disjoint(C, "KEV adds an entry with no id named"),
+        "an id on only one side is not disjoint")
+    chk(not same_story(C, D, "similarity"), "id disjointness blocks the similarity route")
+
+    # --- same_story is ADVISORY and its documented asymmetry must hold.
+    # Measured 2026-09-11: true duplicates often score LOWER than same-date
+    # pairs that must never merge, so this returns False on real duplicates a
+    # lot.  Pinning that keeps a future "fix" from loosening it into a merger.
+    J1 = "JDK 27 reaches general availability"
+    J2 = "Java 27 ships on 15 September as a non-LTS release"
+    chk(not same_story(J1, J2, "anchor"),
+        "same_story declines an independently-worded true duplicate (09-11)")
+    chk(same_story("Oracle CSPU ships 11 database patches",
+                   "Oracle CSPU ships 11 database patches today", "anchor"),
+        "same_story accepts a near-identical restatement")
+    # the 09-10 route split: the anchor route is too eager on security rows
+    chk(not same_story("Snowflake CVSS 9.1 cve-2026-11111 kev",
+                       "Fabric CVSS 9.1 cve-2026-22222 kev", "similarity"),
+        "two different CVEs sharing only cve/kev/cvss vocabulary never fold (09-10)")
+
+    # MEASURED WHILE WRITING THIS TEST, and it is the 09-11 finding in miniature:
+    # "Oracle CSPU ships" against "Oracle CSPU ships 11 database patches today"
+    # -- a plain TRUNCATION of one sentence -- scores r=0.567 with ZERO shared
+    # anchors ("11" is two characters, below the anchor floor) and does NOT fold.
+    # A guard tuned to catch that would merge distinct same-date deadlines, which
+    # is the trade fold_map.py measured and refused. Pinned as a decline.
+    chk(not same_story("Oracle CSPU ships",
+                       "Oracle CSPU ships 11 database patches today", "anchor"),
+        "a truncation of the same sentence still declines at r=0.567 (09-11)")
+
+    # --- fold(): survivor keeps the LONGEST title and absorbs loser keys.
+    rows = [{"k": "a", "date": "2026-12-15", "t": "Oracle CSPU ships 11 database patches"},
+            {"k": "b", "date": "2026-12-15", "t": "Oracle CSPU ships 11 database patches today"},
+            {"k": "c", "date": "2026-12-16", "t": "Kubernetes v1.38 GA"}]
+    out, n = fold(rows, "date", "anchor")
+    chk(n == 1, "fold folded exactly one pair")
+    chk(len(out) == 2, "fold left two survivors")
+    surv = [r for r in out if r["date"] == "2026-12-15"][0]
+    chk(surv["t"].endswith("today"), "survivor kept the LONGER title")
+    chk(set(surv["aliases"]) == {"a"} or set(surv["aliases"]) == {"b"},
+        "the loser's key is preserved in aliases[]")
+    # a fold must never cross dates, however similar the rows
+    xd = [{"k": "x", "date": "2026-12-10", "t": "Fabric Runtime 2.0 becomes the default"},
+          {"k": "y", "date": "2026-12-11", "t": "Fabric Runtime 2.0 becomes the default"}]
+    chk(fold(xd, "date", "anchor")[1] == 0, "fold never merges across dates")
+
+    # --- reuse_key: `same_as` is the mechanism; the matcher is advisory only.
+    parent = [{"k": "oracle-cspu-dec-15", "date": "2026-12-15", "t": "Oracle CSPU"},
+              {"k": "iceberg-113-freeze", "date": "2026-12-15", "t": "Iceberg freeze"}]
+    draft = {"k": "oracle-december-cspu-new-slug", "date": "2026-12-15", "t": "Oracle CSPU ships"}
+    said = []
+    got = reuse_key(draft, parent, "date", "anchor", warn=said.append)
+    chk(got == draft["k"], "reuse_key NEVER silently reuses a key (09-11 correction)")
+    chk(any("2 existing row(s)" in s for s in said),
+        "reuse_key printed the same-date peers as an advisory")
+    chk(all("oracle-cspu-dec-15" in s or "already dated" in s or "iceberg" in s
+            for s in said), "the advisory names the candidate keys")
+    chk(reuse_key(draft, parent, "date", "anchor", same_as="oracle-cspu-dec-15",
+                  warn=said.append) == "oracle-cspu-dec-15",
+        "an explicit same_as is honoured")
+    try:
+        reuse_key(draft, parent, "date", "anchor", same_as="not-a-parent-key")
+    except SystemExit as exc:
+        chk("not a parent row" in str(exc), "same_as against a non-existent key is refused")
+    else:                                              # pragma: no cover
+        raise AssertionError("reuse_key accepted a same_as that is not on the board")
+    # a draft on a date with no peers must stay silent, not warn emptily
+    quiet = []
+    reuse_key({"k": "z", "date": "2027-03-01", "t": "x"}, parent, "date", "anchor",
+              warn=quiet.append)
+    chk(not quiet, "no peers on that date -> no advisory noise")
+
+    # --- assert_alias_safe. FORWARD ONLY (11-12 direction pin) and
+    # SECTION-SCOPED (11-11 scope note). Both corrections are pinned here.
+    P = [{"k": "p1", "t": "one"}, {"k": "p2", "t": "two"}]
+    assert_alias_safe([{"k": "p1", "t": "one"}, {"k": "p2", "t": "two"}], P, "identity")
+    ok += 1
+    assert_alias_safe([{"k": "p1", "t": "one", "aliases": ["p2"]}], P, "folded")
+    ok += 1
+    # a genuinely NEW row must not fail it -- the 11-12 defect was asserting the
+    # reverse direction, which fails on any edition that adds a row.
+    assert_alias_safe([{"k": "p1"}, {"k": "p2"}, {"k": "brand-new"}], P, "added")
+    ok += 1
+    try:
+        assert_alias_safe([{"k": "p1", "t": "one"}], P, "poison/vanished")
+    except SystemExit as exc:
+        chk("vanished" in str(exc) and "p2" in str(exc),
+            "a dropped parent key is caught AND named")
+    else:                                              # pragma: no cover
+        raise AssertionError("POISON NOT CAUGHT — a parent key vanished silently")
+    # 2026-10-14: a bare key STRING where a row dict belonged satisfies a naive
+    # containment check while the row's title/date/url are silently gone.
+    try:
+        assert_alias_safe(["p1", {"k": "p2"}], P, "poison/bare-string")
+    except SystemExit as exc:
+        chk("non-dict" in str(exc), "a bare string row is refused (10-14)")
+    else:                                              # pragma: no cover
+        raise AssertionError("POISON NOT CAUGHT — a bare string passed as a row")
+    try:
+        assert_alias_safe([{"t": "no key here"}], P, "poison/keyless")
+    except SystemExit as exc:
+        chk("no key" in str(exc), "a keyless row dict is refused")
+    else:                                              # pragma: no cover
+        raise AssertionError("POISON NOT CAUGHT — a keyless row passed")
+
+    # --- tokenisation: STOP words must not create false overlap, and a dotted
+    # version must register as an anchor (it is what the 09-08 anchor route
+    # exists for).
+    chk("2.0.1" in anchors("DuckDB 2.0.1 is the only patched build"),
+        "a dotted version is an anchor")
+    chk("cve-2026-40217" in hard_ids("LiteLLM CVE-2026-40217 is in KEV"),
+        "a CVE id is a hard identifier, lowercased")
+    chk(not (toks("the and for with from") & {"the", "and", "for"}),
+        "stop words are dropped before scoring")
+    chk(jac(set(), set()) == 0.0, "jaccard of empty sets is 0, not a ZeroDivisionError")
+
+    print("ledger_surgery selftest: %d/%d PASS" % (ok, ok))
+
+
+if __name__ == "__main__":
+    import sys
+    if "--selftest" in sys.argv:
+        _selftest()
+    else:
+        print(__doc__.splitlines()[0] if __doc__ else "ledger_surgery")
+        print("usage: ledger_surgery.py --selftest")
