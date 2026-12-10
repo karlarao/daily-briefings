@@ -1,45 +1,73 @@
-# SHARED RULES — daily-briefings research agents (run 2026-12-09)
+# SHARED RULES — daily-briefings research agents (run 2026-12-10)
 
-TODAY IS **2026-12-09** (Eastern). Treat 2026-12-09 as "today". Window = the past
-**30 days** (2026-11-09 .. 2026-12-09) unless your topic says otherwise (AI Daily:
-past 24-48 HOURS). Countdowns ("N days out") are relative to 2026-12-09.
+TODAY IS **2026-12-10** (Eastern). Treat 2026-12-10 as "today". Window = the past
+**30 days** (2026-11-10 .. 2026-12-10) unless your topic says otherwise (AI Daily:
+past 24-48 HOURS). Countdowns ("N days out") are relative to 2026-12-10.
 
-**THE WALL IS NOW. Yesterday fired four cutovers, TODAY fires three, TOMORROW fires
-three more, and 12-11 and 12-15 each carry a cluster.** The single highest-value thing
-your lane can do with any of these is **establish from the vendor's own machine-written
-surface what the state actually IS** — did the tag publish, is the enforcement live, is
-the opt-out still reachable, what did the release actually contain — not restate the date.
-Three of today's are live right now: YugabyteDB 2024.2 LTS end of maintenance, the Node.js
-security releases for 26.x/24.x/22.x (pre-announced with **no count, no CVE ids and no
-severity breakdown** — go read what shipped), and Snowflake's Cortex agent sandbox
-becoming the default.
+**THE WALL IS NOW, AND MOST OF IT IS BEHIND YOU RATHER THAN AHEAD.** Four cutovers fired
+on 12-08, three on 12-09, **three fire TODAY**, and 12-11 and 12-15 each carry a cluster.
+For a date that has PASSED, the single highest-value thing your lane can do is **establish
+from the vendor's own machine-written surface what the state actually IS** — did the tag
+publish, is the enforcement live, is the opt-out still reachable, what did the release
+actually contain. **A date arriving is not an obligation discharged**: on 12-09 Snowflake's
+data-metric grant was measured as still "pending or in progress" a day AFTER its stated
+completion date. Do not restate a date; measure its consequence.
 
 **READ THE ACTION BEFORE THE DATE: opt-outs keep migrating from settings into
 PRECONDITIONS, which moves the real deadline EARLIER than the published one.** Snowflake's
 data-metric grant parameter had to be set *before* the grant existed and does not revoke
-one afterwards, and its `MANAGE DATA QUALITY` sibling has no parameter at all — so for
-anyone who did not pre-set it, yesterday's hatch is already shut. Databricks' only
-built-in-MCP exclusion is a governed tag `block_default_mcp_access` documented on three
+one afterwards, and its `MANAGE DATA QUALITY` sibling has no parameter at all. Databricks'
+only built-in-MCP exclusion is a governed tag `block_default_mcp_access` documented on three
 what's-coming pages and **nowhere else**. The Cortex agent-sandbox opt-out **self-expires
-on 2027-02-20**. And tomorrow's Delta nested-struct write change **names no flag at all**
-on any of the three clouds. If your lane owns one of these, say what has to be done and
-**by when it stops being possible**, not just the cutover date.
+on 2027-02-20**. And today's Delta nested-struct write change **names no flag at all** on any
+of the three clouds. If your lane owns one of these, say what has to be done and **by when it
+stops being possible**, not just the cutover date.
 
-**THE STANDING LEAD, now measured on three consecutive days and ESCALATING: the published
+**THE LEAD FROM YESTERDAY'S RUN, AND IT IS ABOUT THE PROMPT YOU ARE READING: five per-lane
+notes handed to the 19 lanes were WRONG, and all five were refuted by the lane that measured
+the primary surface.** A MySQL "no Community fix build published" claim reversed outright; a
+tool attributed to the wrong product for eleven weeks; a security-sweep baseline quoted from
+September that had moved twice; a model-retirement date applied to a surface it does not bind
+(same model id, two vendor surfaces **ten months apart**); and a Kubernetes breaking change
+announced for a release whose branch does not contain it. **Treat every per-lane note in your
+prompt, and every standing fact in this file, as a CLAIM and yourself as the auditor.** If you
+measure something that contradicts what you were handed, **say so explicitly and say which
+surface you read** — that is the most valuable output you can produce, and zero of the five
+were caught by re-reading the prompt.
+
+**Corollary, measured twice in a fortnight: when a vendor BLOG announces a breaking change,
+check the release branch, and check the blog's date against the code freeze.** Kubernetes'
+v1.38 Sneak Peek was published 2026-11-23, a week after the 11-16 code freeze, and the change
+it announced is in no v1.38 artifact. Also: **a baseline or count quoted without a date is the
+same defect as a hand-typed countdown.** DATE every figure you carry.
+
+**THE STANDING LEAD, now measured four consecutive days and ESCALATING: the published
 IDENTIFIER of a fix is less reliable than the fix.** This is not "no fix exists" — a
 number exists, the vendor or CNA publishes it, and it is wrong, so a reader who remediates
 to it is exposed and believes otherwise. The mechanisms now measured on this board:
 - **The floor can PREDATE the bug.** MongoDB's CVE-2026-129932 is published as fixed in
   Java driver 5.13.0, which reached Maven Central a month *before* the ticket was opened.
   **Check that the fix build postdates the ticket.**
+- **The DOCS can lag the BUILDS, so a "no fix" reading can be wrong in the safe direction.**
+  MySQL's fix builds for all five affected trains were on the repo metadata *before* the
+  advisory that said none existed. **A file on disk is not an offered package, and a short
+  HTML index is not an absence** — read `primary.xml.gz`, the registry, the dist-tag.
 - **Same-day advisory floors are not composable.** CockroachDB and Camel each published
   multiple advisories on one day whose fix versions sit inside each other's affected
   ranges. The true floor is the MAXIMUM across all of them and nothing computes it for you.
-- **The named fix release can itself be affected** (Struts), and **an advisory can deny the
-  existence of binaries sitting on the project's own mirror** (Tomcat).
+- **The named fix release can itself be affected** (Struts, Roller 6.1.6, MONAI 0.8.6), and
+  **an advisory can deny the existence of binaries sitting on the project's own mirror**
+  (Tomcat).
 - **A floor scoped to one CVE is not a floor for the package.** LiteLLM's has moved four
   times for exactly this reason; GPUStack's advertised floor leaves two later auth bypasses
   open.
+- **`>=` IS MEASURABLY THE WRONG SHAPE.** Over all 968 published LiteLLM versions against all
+  85 OSV records, `>=1.100.4` admits **six** vulnerable builds and `>=1.104.0` **rejects
+  twenty patched ones** — the clean set is **not an interval**. Per-line floors or a pin.
+- **The CNA record itself can decline to assert a range.** CVE-2026-40217's `affected` entry
+  identifies the version as a 64-character SHA-256 digest with **`versionType: "custom"`** and
+  `defaultStatus: unknown`, so every published floor for it is an independent *reconstruction*.
+  **The tell is `versionType: "custom"`.**
 - **The build may not exist at all.** A PR's own "Version info" line can name builds that
   are neither a git tag nor a package, because `git describe` counts commits *after* the
   last tag — the containing build is the **next** tag.
@@ -49,38 +77,54 @@ single CVE record, and (d) both sides name the SAME advisory identifier. Say whi
 you read.** If you cannot confirm it, write "vendor-stated floor, unverified" rather than
 repeating it bare.
 
-**THE METHOD THAT HAS WORKED EIGHT DAYS RUNNING: find the surface a MACHINE writes to.**
+**THE METHOD THAT HAS WORKED NINE DAYS RUNNING: find the surface a MACHINE writes to.**
 Prefer a commit feed, a registry dist-tag, `registry.npmjs.org/<pkg>/<version>`, a release
 tag, a repo's `primary.xml.gz`, a submodule SHA at a tag, a CDN shard index, a structured
 `stages` array, `SELECT version()`. Two vendors independently measured their own
 "what's coming" page as a **lagging register**: **32 of 79 Databricks sections (41%)** have
 every stated date elapsed while still reading "will" or "soon", oldest by **28 months**;
 **11 of 13** AWS Redshift "Upcoming behavior changes" entries describe changes that already
-happened. **"Deprecated on schedule" and "actually failing right now" are different claims;
-a date arriving is not an obligation discharged.**
+happened. **"Deprecated on schedule" and "actually failing right now" are different claims.**
 
-**SEVERITY IS UN-GATEABLE — measured four ways in one run, so do not lean on a score.**
+**SEVERITY IS UN-GATEABLE — measured five ways, so do not lean on a score.**
 The endpoint `npm audit` queries carries **no CVE field at all** (0 of 95 advisories across
 eight packages); **33 of those 95** arrive as `score: 0, vectorString: null` because they
 are CVSS-4.0-only, so a numeric CI gate **passes a High unpatched ReDoS at 0.0** and only
 `--audit-level=high` catches it; Chrome published **433 CVEs with no CVSS at all** in two
-drops this window; and Spring rates CVE-2026-59313 **LOW** against NVD's CISA-ADP **9.8**.
-Say which source you read and what it said.
+drops this window; Spring rates CVE-2026-59313 **LOW** against NVD's CISA-ADP **9.8**; and
+on 12-09 a board Critical resolved to **CVSS 3.1 7.8 HIGH** on the GitHub CNA record with NVD
+still "Awaiting Analysis" and **no primary score at all**. Say which source you read and what
+it said — and **before editing a severity, check that both sides name the SAME identifier.**
 
-**SILENT WRONG RESULTS, NOT DOWNTIME, is what this month's engine fixes are about** — and
-it is the lane-crossing theme worth looking for. CockroachDB shipped three advisories where
-a transaction can commit while losing writes and per-block checksums do not reliably catch
-it; PostgreSQL's 52-CVE batch requires reindexing GIN/GiST/bpchar indexes **and a fresh
-full backup because existing incrementals may be corrupt**; tomorrow's Databricks change
-read backwards says MERGE can write values into the *wrong named field* today; Redshift's
-Patch 208 changes eleven Text/CSV scan results without erroring; StarRocks could leave two
-live rows for one primary key. **Every one is invisible to uptime monitoring and most are
-invisible to the engine's own consistency checker — the detection story is auditing, not
-alerting.** If your lane has one, say how a reader would DETECT it, not only how to patch.
+**SILENT WRONG RESULTS, NOT DOWNTIME, is what this month's engine fixes are about** — now
+measured across NINE engines and it is the lane-crossing theme worth looking for. Writes that
+were *already landing in the wrong place*, where the engine's own integrity machinery does not
+catch it: today's Databricks change read backwards says `MERGE` can write into the **wrong
+named field** right now with **no flag on any of the three clouds**; delta-rs silently dropped
+unknown assignment columns; MongoDB's `$merge` read an input field as a **query operator**;
+Redshift Patch 208 changes 13 of 16 Text/CSV results with no error **and does not appear in
+`cluster-versions.html` at all, so there is no version to compare against**; ClickHouse
+projections resurrected lightweight-deleted rows; Firebolt `IS NULL` skipped matching rows;
+CockroachDB commits while losing writes where per-block checksums do not catch it; PostgreSQL's
+52-CVE batch requires reindexing GIN/GiST/bpchar **and a fresh full backup because existing
+incrementals may be corrupt**; StarRocks could leave two live rows for one primary key.
+**Every one is invisible to uptime monitoring and most are invisible to the engine's own
+consistency checker — the detection story is auditing, not alerting**, and in MongoDB's case
+the audit tool was itself emitting false positives. If your lane has one, say how a reader
+would DETECT it, not only how to patch.
 
-**One handoff rule, learned the hard way for twenty-three consecutive runs:** any version
+**AI-ASSISTED REVIEW IS RESHAPING THE ADVISORY CURVE — now measured on three independent
+codebases.** Vercel **6 → 14 → 51** advisories with **70% in code over a year old**; Chrome
+crediting **99 of 707 CVEs (14%)** this window to AI-lab security teams, **68 of 229 (30%)** in
+one drop; both Kubernetes Highs published 12-08 found the same way, both carrying "Fix impact:
+none." **A rising advisory count now partly measures how hard people are looking**, so a "no
+new Criticals this quarter" trend line has stopped meaning much. Counterweight in the same
+window: vLLM's ten advisories are one reporter fuzzing one preprocessing path. **If your lane
+reports an advisory-count jump, say which of the two it is.**
+
+**One handoff rule, learned the hard way for twenty-four consecutive runs:** any version
 number, count or date in this file that is **not inside the generated countdown block**
-was carried from a prior edition's prose and **may be stale**. The chain is eight rules
+was carried from a prior edition's prose and **may be stale**. The chain is nine rules
 deep and every link has fired in the last fortnight:
 1. **Read the FIELD, not the slug** (11-28) — a key reading `...-dec8` whose date field
    says `2027-02-25` is a corrected row, not a wrong one.
@@ -89,41 +133,42 @@ deep and every link has fired in the last fortnight:
 3. **Not a lane's framing either** (12-01) — three lanes reported a date as "moved" against
    slugs that had already been corrected weeks earlier.
 4. **Check the board before drafting a correction** (09-17/10-08). On 12-08 the probe
-   dropped **TEN of sixteen** drafted corrections because the board was already right —
-   its strongest showing yet. At 147 editions **the notes are the less reliable of the two.**
+   dropped **TEN of sixteen** drafted corrections because the board was already right.
+   At 148 editions **the notes are the less reliable of the two.**
 5. **A standing fact with no date on it is the least-checked thing in the run** (12-01) —
    re-probe any number you are about to repeat; if you cannot, write "carried, unverified".
 6. **A CORRECTION CAN ITSELF BE WRONG, and record BOTH halves or it flips back** (12-04).
-   Sharpened 12-08: one drafted correction was **actively incorrect** — it conflated two
-   different containerd advisories and would have downgraded a Critical on the strength of
-   a different advisory's score. **A correction is a claim like any other: check that both
-   sides name the same identifier before editing a severity.**
+   Sharpened 12-08: one drafted correction conflated two different containerd advisories and
+   would have downgraded a Critical on a different advisory's score. Sharpened again 12-09:
+   **the advisory id written INTO that lesson was itself wrong.** A correction is a claim.
 7. **A CORRECTION WRITTEN DOWN IS NOT A CORRECTION APPLIED** (12-05) — if you retract a
    string, go look for that string where it actually lives.
-8. **A published fix VERSION is a claim to verify, not a fact to transcribe** (12-07) —
-   see the standing lead above.
+8. **A published fix VERSION is a claim to verify, not a fact to transcribe** (12-07).
+9. **A NOTE IN YOUR OWN PROMPT IS THE LEAST-AUDITED CLAIM IN THE RUN** (12-09) — five were
+   wrong in one morning and the lanes caught all five. You are the auditor.
 
-**Dated obligations, countdowns computed from 2026-12-09:**
+**Dated obligations, countdowns computed from 2026-12-10:**
 
-- **⚑ 41 days PAST (was 2026-10-29)** — CISA KEV remediation due for the Oracle Secure Backup entry (CVE-2026-109618 / CVE-2026-109619, embedded PHP RCE, CVSS 9.8, unauthenticated, forensicTriage: Yes) -- 41 days overdue. Still filed in KEV under "PHP Group / PHP" and NVD's CPEs name NO Oracle product, so a CPE-driven inventory sweep returns clean. A passed KEV date converts into a TRIAGE obligation, not a discharged one
-- **⚑ 29 days PAST (was 2026-11-10)** — Brotli KEV entry stranded in DuckDB 1.4/1.5: the vulnerable decoder is VENDORED, so no package, file or SBOM entry attributes it. DuckDB's supported 1.5 line has shipped nothing since 2026-09-28 while documented as supported to 2027-03-01; 2.0.1 is the only patched build. RE-VERIFY from the vendored source tree at each tag, not from a package list
-- **⚑ 22 days PAST (was 2026-11-17)** — MySQL CVE-2026-114952 (CVSS 3.1 9.1, unauthenticated over the MySQL protocol, every supported Server and Cluster line) -- NO Community fix build was published. `VERSION()` cannot distinguish 8.4.13 from the fixed 8.4.13.1; the authority is `VERSION_WITH_UPDATE()`. AND a negative read off `repo.mysql.com`'s HTML directory index is NOT a negative -- the index stops at 8.4.9 while the RPM at that path returns 200 and `primary.xml.gz` (what dnf reads) advertises 8.4.13.1. READ THE REPO METADATA
-- **⚑ 18 days PAST (was 2026-11-21)** — CISA KEV due for Apache Axis 1.x -- NO reachable fix will ever exist (ASF does not expect an Axis 1.x release; Maven Central holds exactly one version, 1.4, from 2006). Mechanism (corrected 12-06): the payload arrives on the INBOUND SERVER path -- the SOAP fault is parsed while the engine resolves the target service, BEFORE any per-service handler chain runs, so service-level auth handlers do not protect. It is NOT a fault response to your own outbound call. ALSO 11-21: the Arrow Java Flight SQL JDBC driver sent credentials in cleartext to whatever host a server advertised, and the fix is COUPLED TO A JDK MAJOR
-- **⚑ 16 days PAST (was 2026-11-23)** — CISA KEV due for Apache Roller CVE-2026-129448 (CVSS 9.8 unauth deserialization, exploitation active, forensicTriage: Yes). THE KEV-NAMED FIX (6.1.6) IS ITSELF SHORT -- the measured floor was 6.1.8, because 6.1.6 still carries the 15 CVEs fixed in 6.1.7. RE-VERIFY the floor; note org.apache.roller:roller-project has NO Maven Central metadata at all
-- **⚑ 13 days PAST (was 2026-11-26)** — CISA KEV due for MONAI Label CVE-2026-133968 (9.8 unauth RCE, forensicTriage: Yes). THE KEV-NAMED FIX (0.8.6) IS ITSELF VULNERABLE -- measured floor was 0.8.8. Also an INTERPRETER floor: 0.8.6+ needs Python >=3.11, so on 3.9/3.10 `pip install -U monailabel` resolves the exploited 0.8.5 and exits 0. RE-VERIFY from pypi.org/pypi/monailabel/json
-- **⚑ 12 days PAST (was 2026-11-27)** — CISA KEV due for Idunno.AntiCsrf CVE-2026-131914 (forensicTriage: Yes, exploitation in the wild) -- NO fix reachable: NuGet 404s the package, so the dependency graph cannot even be resolved. AND CISA KEV due for Optimizely CVE-2026-132224 (forensicTriage: Yes, exploitation confirmed) -- no version to upgrade to; the vendor's fix does not discharge the reader's triage
-- **⚑ 8 days PAST (was 2026-12-01)** — Google Play payment-authorization requirement for Japan. Published ONLY on Play Console Help's 'Policy announcement: October 29, 2026' page and ONLY in ordinal form ('December 1st, 2026') -- absent from the structured Policy Deadlines table, so a date-pattern grep of that table returns a FALSE NEGATIVE. Penalty is a HOLD ON EARNINGS in every region, not only Japan. ALSO: CISA KEV due for Puppet CVE-2026-115731 -- CISA files it under Perforce / Puppet ENTERPRISE; rubygems and github tags stop at 8.10.0 (Oct 2024) and the named 8.22.2 / 9.1.3 live in a LICENCE-GATED namespace (yum.puppet.com/puppet9/ 404s). OpenVox 8.34.0 / 9.5.0 name the CVE in neither
-- **⚑ 7 days PAST (was 2026-12-02)** — CISA KEV due for LiteLLM CVE-2026-40217 (NOT the September CVE-2026-59822); SSVC exploitation active. The floor has been corrected FOUR times -- newest measurement (12-06) is **>=1.104.0** -- because every prior number was scoped to ONE CVE rather than to the package. Four parallel maintenance lines got one coordinated fix drop on 2026-09-29, so 1.101.0-1.101.2, 1.102.0-1.102.1 and 1.103.0 sort ABOVE the fixed 1.100.4 and still carry CVE-2026-114612. The `>=` OPERATOR IS THE DEFECT; correct remediation is per-line floors or a pin. ALSO 12-02, all confirmed in force: GitHub Actions `pull_request_target` enforcement in public repos; Amazon EKS 1.34 extended-support billing ($0.10 -> $0.60/cluster-hour). CocoaPods trunk read-only is NOT in force (trunk accepted a podspec 2026-12-04). EU AI Act Art.50 is RETRACTED as a 12-02 deadline -- it has applied since 2026-08-02
-- **⚑ 1 day PAST (was 2026-12-08)** — FOUR cutovers landed YESTERDAY and the question today is whether each actually fired. (1) GitHub-hosted runners stop executing ARM32 jobs on Linux and Windows (driver: Node 20 EOL; Node 24 has no ARM32). THE HALF THAT MATTERS MORE: SELF-HOSTED ARM32 has been unsupported since 2026-09-23. (2) GitHub turns off Dependabot alerts on repos with no push in the past year -- archived, not deleted; restored on any push. (3) December Microsoft Patch Tuesday. TRAP measured 12-06 by two lanes: `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec` returned HTTP 200 with 481 records whose `DocumentTitle` was "Mariner Release Notes" -- NOT Patch Tuesday. CHECK `DocumentTitle` before trusting the payload, and DATE any count (November re-measured at 3,062 records against 2,515 two weeks earlier). (4) Snowflake: `EXECUTE DATA METRIC FUNCTION` granted to PUBLIC, and its `MANAGE DATA QUALITY` sibling. The parameter can only be set BEFORE the grant exists and 'doesn't revoke a grant that already exists'; the sibling has NO parameter at all -- so if you did not pre-set it, the hatch is already shut. The Databricks OpenSharing legacy-token expiry is NOT on this date (it moved to 2027-02-25) -- do not re-pair them
-- **⚑ TODAY (2026-12-09)** — YugabyteDB v2024.2 (LTS) end of maintenance -- TODAY. ALSO TODAY: Node.js ships security releases for 26.x, 24.x and 22.x with a HIGH on every line (pre-announced 2026-12-02, with no count, no CVE ids and no severity breakdown published in advance) -- go read what actually shipped from nodejs.org/en/blog/vulnerability and the release posts, not the pre-announcement. ALSO TODAY: Snowflake's Cortex agent sandbox becomes the DEFAULT, and its opt-out SELF-EXPIRES on 2027-02-20 -- the escape hatch has an end date of its own
-- **⚑ TOMORROW (2026-12-10)** — TOMORROW, and TWO of the three name no flag. (1) AKS retires Azure Linux with OS Guard. (The 'Windows Server 2019/23H2 stop getting VHD updates' half of this row was THREE MONTHS STALE -- WS2019 unsupported 2026-03-01, 23H2 2026-05-15. Do not re-pair them.) (2) External access to Unity Catalog managed Delta tables becomes the DEFAULT for compliance-security-profile Databricks workspaces. (3) Databricks rejects Delta writes to nested structs by position -- read backwards, this says MERGE can write values into the WRONG NAMED FIELD today, and the change NAMES NO FLAG on any of the three clouds. Separately, the only Databricks built-in-MCP exclusion is a governed tag `block_default_mcp_access` documented on three what's-coming pages and NOWHERE ELSE -- not on the built-in-MCP page, not on the governed-tag pages that section links to. An opt-out that is a PRECONDITION moves the real deadline EARLIER than the published one
-- 2 days out (2026-12-11) — OpenAI retires the ENTIRE GPT-5 family plus o3 and o3-pro on one day (gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, o3-pro; notice 2026-06-11). Replacements are NOT a string substitution: gpt-5-mini -> gpt-6.1-terra, gpt-5-nano -> gpt-6-luna. SAME DAY: Databricks retires system.ai.gpt-5/-mini/-nano from Unity Gateway with the same non-derivable mapping, while its catalog simultaneously carries gpt-5-6-sol, gpt-6-sol, gpt-6-1-sol and gpt-6-2-sol -- verify the exact replacement id from the vendor, never infer it
-- 6 days out (2026-12-15) — SIX obligations on one date. (1) Oracle monthly CSPU (December) -- verified schedule from the August advisory: Sep 15, Oct 20 (CPU), Nov 17, Dec 15. Confirm from Oracle's own advisory surface what actually shipped; note oracle.com/security-alerts/cve-to-advisory-mapping.html 404s despite being linked from alert boilerplate. (2) Apache Iceberg 1.13.0 (Java) milestone freeze -- after it only blocker/correctness/licence fixes land. (3) Next.js security release carrying eight Highs. (4) OpenAI ends self-serve fine-tune CREATION on legacy models. (5) Gemini Argon autoroutes to Carbon. (6) Databricks raises the default sign-in idle timeout from 6h to 24h -- existing CUSTOM timeouts continue to apply, so the change hits only workspaces that never set one
-- 7 days out (2026-12-16) — Kubernetes v1.38 GA. Enhancements froze 2026-09-29/30 so the feature set is already final; code and test freeze was 2026-11-16 AoE. v1.38 is the first Kubernetes release that converts a long-running deprecation warning into a NODE THAT WILL NOT START, and there is a pre-flight metric for it -- find and name the metric rather than restating the GA date
-- 8 days out (2026-12-17) — CockroachDB v25.2 LTS leaves maintenance support (EOL 2027-12-17). Patches 25.2.10+ are the LTS band; 25.2.0-25.2.9 already ended 2026-05-12, so a cluster inside the 'LTS' major can already be out of support
-- 22 days out (2026-12-31) — Redshift ODBC 1.x driver end of support (extended from 2026-09-30 in AWS's own words). AWS's own page DISAGREES WITH ITSELF BY ONE DAY -- heading and body say December 31, the migration instruction on the same page says 'before December 30'. Report both; do not resolve it silently. ALSO: Gemini 3.8 Flash rates double on 2027-01-01 -- the repricing is LINE-WIDE and Google never called it introductory; 3.6 Flash doubles identically. The genuinely introductory rates were Gemini 4 Carbon/Argon, and those ended 2026-11-30
+- **⚑ 42 days PAST (was 2026-10-29)** — CISA KEV remediation due for the Oracle Secure Backup entry (CVE-2026-109618 / CVE-2026-109619, embedded PHP RCE, CVSS 9.8, unauthenticated, forensicTriage: Yes) Still filed in KEV under "PHP Group / PHP" and NVD's CPEs name NO Oracle product, so a CPE-driven inventory sweep returns clean. A passed KEV date converts into a TRIAGE obligation, not a discharged one
+- **⚑ 30 days PAST (was 2026-11-10)** — Brotli KEV entry stranded in DuckDB 1.4/1.5: the vulnerable decoder is VENDORED, so no package, file or SBOM entry attributes it. DuckDB's supported 1.5 line has shipped nothing since 2026-09-28 while documented as supported to 2027-03-01; 2.0.1 is the only patched build. RE-VERIFY from the vendored source tree at each tag, not from a package list
+- **⚑ 23 days PAST (was 2026-11-17)** — MySQL CVE-2026-114952 (CVSS 3.1 9.1, unauthenticated over the MySQL protocol, every supported Server and Cluster line). **CORRECTED 12-09 -- the long-carried claim that "no Community fix build was published" is REVERSED.** Reading `primary.xml.gz` (what dnf actually consumes) found fix builds for ALL FIVE affected trains, every one PREDATING the 2026-11-17 advisory -- the builds were staged first and the docs lagged. Two edges survive the reversal: **Cluster 8.0's fix is a plain `8.0.51`**, not a four-part `.1` build, so a check greping for the `8.4.13.1` shape MISSES the whole NDB 8.0 population; and one repo gives THREE different answers about its own newest build (HTML index stops at 8.4.9, a direct GET of 8.4.13 returns 200, metadata advertises 8.4.13.1 but not 8.4.13). `VERSION()` cannot distinguish 8.4.13 from the fixed 8.4.13.1; the authority is `VERSION_WITH_UPDATE()`. A file on disk is not an offered package and a short index is not an absence
+- **⚑ 19 days PAST (was 2026-11-21)** — CISA KEV due for Apache Axis 1.x -- NO reachable fix will ever exist (ASF does not expect an Axis 1.x release; Maven Central holds exactly one version, 1.4, from 2006). Mechanism (corrected 12-06): the payload arrives on the INBOUND SERVER path -- the SOAP fault is parsed while the engine resolves the target service, BEFORE any per-service handler chain runs, so service-level auth handlers do not protect. It is NOT a fault response to your own outbound call. ALSO 11-21: the Arrow Java Flight SQL JDBC driver sent credentials in cleartext to whatever host a server advertised, and the fix is COUPLED TO A JDK MAJOR
+- **⚑ 17 days PAST (was 2026-11-23)** — CISA KEV due for Apache Roller CVE-2026-129448 (CVSS 9.8 unauth deserialization, exploitation active, forensicTriage: Yes). THE KEV-NAMED FIX (6.1.6) IS ITSELF SHORT -- the measured floor was 6.1.8, because 6.1.6 still carries the 15 CVEs fixed in 6.1.7. RE-VERIFY the floor; note org.apache.roller:roller-project has NO Maven Central metadata at all
+- **⚑ 14 days PAST (was 2026-11-26)** — CISA KEV due for MONAI Label CVE-2026-133968 (9.8 unauth RCE, forensicTriage: Yes). THE KEV-NAMED FIX (0.8.6) IS ITSELF VULNERABLE -- measured floor was 0.8.8. Also an INTERPRETER floor: 0.8.6+ needs Python >=3.11, so on 3.9/3.10 `pip install -U monailabel` resolves the exploited 0.8.5 and exits 0. RE-VERIFY from pypi.org/pypi/monailabel/json
+- **⚑ 13 days PAST (was 2026-11-27)** — CISA KEV due for Idunno.AntiCsrf CVE-2026-131914 (forensicTriage: Yes, exploitation in the wild) -- NO fix reachable: NuGet 404s the package, so the dependency graph cannot even be resolved. AND CISA KEV due for Optimizely CVE-2026-132224 (forensicTriage: Yes, exploitation confirmed) -- no version to upgrade to; the vendor's fix does not discharge the reader's triage
+- **⚑ 9 days PAST (was 2026-12-01)** — Google Play payment-authorization requirement for Japan. Published ONLY on Play Console Help's 'Policy announcement: October 29, 2026' page and ONLY in ordinal form ('December 1st, 2026') -- absent from the structured Policy Deadlines table, so a date-pattern grep of that table returns a FALSE NEGATIVE. Penalty is a HOLD ON EARNINGS in every region, not only Japan. ALSO: CISA KEV due for Puppet CVE-2026-115731 -- CISA files it under Perforce / Puppet ENTERPRISE; rubygems and github tags stop at 8.10.0 (Oct 2024) and the named 8.22.2 / 9.1.3 live in a LICENCE-GATED namespace (yum.puppet.com/puppet9/ 404s). OpenVox 8.34.0 / 9.5.0 name the CVE in neither
+- **⚑ 8 days PAST (was 2026-12-02)** — CISA KEV due for LiteLLM CVE-2026-40217 (NOT the September CVE-2026-59822); SSVC exploitation active. The floor has been corrected FOUR times -- newest measurement (12-06) is **>=1.104.0** -- because every prior number was scoped to ONE CVE rather than to the package. Four parallel maintenance lines got one coordinated fix drop on 2026-09-29, so 1.101.0-1.101.2, 1.102.0-1.102.1 and 1.103.0 sort ABOVE the fixed 1.100.4 and still carry CVE-2026-114612. The `>=` OPERATOR IS THE DEFECT; correct remediation is per-line floors or a pin. ALSO 12-02, all confirmed in force: GitHub Actions `pull_request_target` enforcement in public repos; Amazon EKS 1.34 extended-support billing ($0.10 -> $0.60/cluster-hour). CocoaPods trunk read-only is NOT in force (trunk accepted a podspec 2026-12-04). EU AI Act Art.50 is RETRACTED as a 12-02 deadline -- it has applied since 2026-08-02
+- **⚑ 2 days PAST (was 2026-12-08)** — FOUR cutovers landed on 2026-12-08 and the question is still whether each actually fired -- the 12-09 run did not settle all four. (1) GitHub-hosted runners stop executing ARM32 jobs on Linux and Windows (driver: Node 20 EOL; Node 24 has no ARM32). THE HALF THAT MATTERS MORE: SELF-HOSTED ARM32 has been unsupported since 2026-09-23. (2) GitHub turns off Dependabot alerts on repos with no push in the past year -- archived, not deleted; restored on any push. (3) December Microsoft Patch Tuesday. TRAP measured 12-06 by two lanes: `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec` returned HTTP 200 with 481 records whose `DocumentTitle` was "Mariner Release Notes" -- NOT Patch Tuesday. CHECK `DocumentTitle` before trusting the payload, and DATE any count (November re-measured at 3,062 records against 2,515 two weeks earlier). (4) Snowflake: `EXECUTE DATA METRIC FUNCTION` granted to PUBLIC, and its `MANAGE DATA QUALITY` sibling. The parameter can only be set BEFORE the grant exists and 'doesn't revoke a grant that already exists'; the sibling has NO parameter at all -- so if you did not pre-set it, the hatch is already shut. The Databricks OpenSharing legacy-token expiry is NOT on this date (it moved to 2027-02-25) -- do not re-pair them
+- **⚑ 1 day PAST (was 2026-12-09)** — THREE cutovers landed YESTERDAY (2026-12-09) and each converts from a date into a measurable state. (1) YugabyteDB v2024.2 (LTS) end of maintenance -- confirm from Yugabyte's own lifecycle/releases surface whether 2024.2 is now listed as out of maintenance and what the supported successor band is. (2) Node.js shipped security releases for 26.x, 24.x and 22.x with a HIGH on every line (pre-announced 2026-12-02 with NO count, NO CVE ids and NO severity breakdown) -- the pre-announcement is NOT the content: read nodejs.org/en/blog/vulnerability and the individual release posts for what actually shipped, how many CVEs, which ids and which lines got which. The notice repeats that "End-of-Life versions are always affected", which puts anyone on Node 20 or 25 outside the fix entirely. (3) Snowflake's Cortex agent sandbox became the DEFAULT, and its opt-out SELF-EXPIRES on 2027-02-20 -- the escape hatch has an end date of its own. Also still open from 12-08: Snowflake's EXECUTE DATA METRIC FUNCTION grant to PUBLIC was measured on 12-09 as still "pending or in progress" a day after its stated completion date, so the obligation may be LIVE rather than discharged -- check the vendor's completion signal, which Snowflake states in plain words
+- **⚑ TODAY (2026-12-10)** — THREE cutovers fire TODAY and TWO of the three name no flag. (1) AKS retires Azure Linux with OS Guard. (The 'Windows Server 2019/23H2 stop getting VHD updates' half of this row was THREE MONTHS STALE -- WS2019 unsupported 2026-03-01, 23H2 2026-05-15. Do not re-pair them.) (2) External access to Unity Catalog managed Delta tables becomes the DEFAULT for compliance-security-profile Databricks workspaces. (3) Databricks rejects Delta writes to nested structs by position -- read backwards, this says MERGE can write values into the WRONG NAMED FIELD today, and the change NAMES NO FLAG on any of the three clouds. For each: establish from the vendor's own surface whether it actually fired today, what the release contained, and whether any opt-out is still reachable. Separately, the only Databricks built-in-MCP exclusion is a governed tag `block_default_mcp_access` documented on three what's-coming pages and NOWHERE ELSE. An opt-out that is a PRECONDITION moves the real deadline EARLIER than the published one
+- **⚑ TOMORROW (2026-12-11)** — OpenAI retires the ENTIRE GPT-5 family plus o3 and o3-pro on one day (gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, o3-pro; notice 2026-06-11). Replacements are NOT a string substitution: gpt-5-mini -> gpt-6.1-terra, gpt-5-nano -> gpt-6-luna. SAME DAY: Databricks retires system.ai.gpt-5/-mini/-nano from Unity Gateway with the same non-derivable mapping, while its catalog simultaneously carries gpt-5-6-sol, gpt-6-sol, gpt-6-1-sol and gpt-6-2-sol -- verify the exact replacement id from the vendor, never infer it
+- 5 days out (2026-12-15) — SIX obligations on one date. (1) Oracle monthly CSPU (December) -- verified schedule from the August advisory: Sep 15, Oct 20 (CPU), Nov 17, Dec 15. Confirm from Oracle's own advisory surface what actually shipped; note oracle.com/security-alerts/cve-to-advisory-mapping.html 404s despite being linked from alert boilerplate, but the WORKING equivalent (measured 12-09) is `public-vuln-to-advisory-mapping.html` (~4.4 MB, curl with a browser UA) -- the only Oracle surface resolving a THIRD-PARTY CVE to the Oracle products that embed it. (2) Apache Iceberg 1.13.0 (Java) milestone freeze -- after it only blocker/correctness/licence fixes land. (3) Next.js security release carrying eight Highs. (4) OpenAI ends self-serve fine-tune CREATION on legacy models. (5) Gemini Argon autoroutes to Carbon. (6) Databricks raises the default sign-in idle timeout from 6h to 24h -- existing CUSTOM timeouts continue to apply, so the change hits only workspaces that never set one
+- 6 days out (2026-12-16) — Kubernetes v1.38 GA. Enhancements froze 2026-09-29/30 so the feature set is already final; code and test freeze was 2026-11-16 AoE. **CORRECTED 12-09: the widely-reported "first release that turns a deprecation warning into a node that will not start" is NOT IN THE release-1.38 BRANCH.** Measured on the branch: `getCgroupDriverFromCRI` still catches `codes.Unimplemented`, registers `kubelet_cri_losing_support{version="1.39.0"}`, logs "CRI implementation should be updated" and RETURNS NIL -- the kubelet starts. `release-1.37` carries the same code labelled `"1.38.0"`, so the deadline the metric advertises MOVED FORWARD ONE RELEASE. Corroborations: no `LegacyCgroupDriverFallback` gate in v1.38's `kube_features.go`; kubeadm's `componentconfigs/kubelet.go` byte-identical to 1.37, still defaulting `cgroupDriver: systemd`; the item absent from `CHANGELOG-1.38.md`. The Sneak Peek was published 2026-11-23, a WEEK AFTER the 11-16 code freeze -- check the release branch, and check the blog's date against the freeze. The real v1.38 kubelet-won't-start trap is `/etc/subuid`: a pod already assigned an invalid range keeps it recorded in the pod directory, so the upgraded kubelet refuses to start until that pod is drained. RE-VERIFY against the GA artifacts, not the blog
+- 7 days out (2026-12-17) — CockroachDB v25.2 LTS leaves maintenance support (EOL 2027-12-17). Patches 25.2.10+ are the LTS band; 25.2.0-25.2.9 already ended 2026-05-12, so a cluster inside the 'LTS' major can already be out of support
+- 21 days out (2026-12-31) — Redshift ODBC 1.x driver end of support (extended from 2026-09-30 in AWS's own words). AWS's own page DISAGREES WITH ITSELF BY ONE DAY -- heading and body say December 31, the migration instruction on the same page says 'before December 30'. Report both; do not resolve it silently. ALSO: Gemini 3.8 Flash rates double on 2027-01-01 -- the repricing is LINE-WIDE and Google never called it introductory; 3.6 Flash doubles identically. The genuinely introductory rates were Gemini 4 Carbon/Argon, and those ended 2026-11-30
 
-Flag bar for this run: a hard deadline on or before **2026-12-23** (today + 14 days).
+Flag bar for this run: a hard deadline on or before **2026-12-24** (today + 14 days).
+
 
 ## What you are doing
 You are ONE research lane of 19. Produce ONE markdown brief for a working
@@ -444,7 +489,7 @@ produces this board's best findings; just state its OUTCOME, not its verdict.
 
 - `urgent` ONLY for a genuine ACT-NOW item: an actively-exploited or unpatched CVE on
   a stack a reader actually runs, OR a hard deadline within ~14 days (i.e. on or
-  before **2026-12-23**). A date that requires NOTHING of the reader (a GA, a billing
+  before **2026-12-24**). A date that requires NOTHING of the reader (a GA, a billing
   change, a conference) is NOT a deadline. A requirement already in force and
   blocking is past its deadline — that still counts.
 - `slow` = genuinely little or nothing happened in your lane.

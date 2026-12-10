@@ -22000,3 +22000,275 @@ existed locally pointing at **`dfaa5fc` (2026-09-21 — 79 editions old)** while
 `claude/*` ref, and verify the base commit's DATE after checkout.** The CLAUDE.md in this session's
 context also ended at **2026-09-21** while the live gh-pages copy ends at 147, so the run opened by
 grepping the newest headings off disk rather than trusting context — still the correct first command.
+
+## Run findings 2026-12-10 (edition 149)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks
+clean.** Launched 09:09 EST, all 19 briefs extracted by ~09:35, dashboard pushed `8fa3d9c` with
+the Pages **`deploy` job `success` at 14:42:02Z** (~1 min after the push), lens published as
+**Version 115** (`1796914288-a1fb`). **~4,765k run tokens — a new record** (prior high ~4,540k on
+12-09), 795 items, **16 urgent lanes**, dashboard 718,365 bytes. Hook logs audited on the event
+FIELD per the 11-05 rule: `/tmp/claude-artifact-hook.log` **4 records**, `/tmp/claude-bash-hook.log`
+**1,184** (650 allow / 534 pass) — **all `PreToolUse` at `mode=auto`, zero `PermissionRequest` in
+either**. `apply_harness_tokens` moved **+0 across 19/19**.
+
+### THE LEAD: I propagated nine stale notes into the launch prompts and the lanes refuted eight
+
+Second consecutive run where this is the most useful finding, and the count went **up**. Nine
+per-lane notes were wrong; the lanes measured the primary surface and corrected eight of them:
+
+1. **"vLLM's ten advisories are one reporter fuzzing one preprocessing path" — REFUTED.**
+   CVE-2026-115912 is credited to "Patch the Planet (Trail of Bits + OpenAI)" and CVE-2026-115915
+   to a different reporter; the eight-advisory drop spans Jinja2 chat-template rendering, SHM
+   handle forgery into `pickle.loads()`, **permissive default CORS origins** and a Responses-API
+   trust bypass. **A default-configuration weakness is not preprocessing fuzz.** The framing came
+   from the 12-09 notes and I passed it on unexamined.
+2. **"the ENTIRE GPT-5 family retires 12-11" — OVER-REACHES.** `gpt-5.1`, `5.2`, `5.3-codex`,
+   `5.4`, `5.4-mini`, `5.4-nano` and `5.5-cyber-preview` all survive with later, differently-shaped
+   entries. The 12-11 wave is the base generation **plus the o3 pair** — so a `gpt-5` substring
+   audit both over-reports it and **misses `o3`/`o3-pro` entirely**.
+3. **"Roller 6.1.6 is itself short for CVE-2026-129448" — WRONG for that CVE.** NVD directs users
+   to "6.1.6 or later" and attributes the Critical to 6.1.6. 6.1.8 is the right *package* floor only
+   because 6.1.7 fixed 15 further CVEs; Roller publishes **no advisory for 6.1.8 at all**.
+4. **"phoronix.com serves to curl with a browser UA" — WRONG.** HTTP 403 with a Cloudflare
+   interstitial to curl *and* WebFetch. SHARED_RULES was right and my note was wrong. Refinement
+   worth keeping: `phoronix.com/rss.php` returns 200 with 32 items each carrying a ~285-char
+   description, which is better than the "titles only" the standing note claims.
+5. **"amd.com returns 503" — STALE.** `www.amd.com/en/newsroom.html` and
+   `ir.amd.com/news-events/press-releases` both 200 to curl with a browser UA; the IR *detail*
+   pages 403 to WebFetch and serve to curl. The 503 note is WebFetch-specific or simply old.
+6. **"the TPC advanced-sort view reports availability dates, not submission dates" — HALF WRONG.**
+   It carries **both** columns, with System Availability printed **first**. The trap is column
+   order, not a missing column.
+7. **"`*_last_ten_results.asp` 404s" — IT RETURNS HTTP 200** with a 109,672-byte body. It is a
+   **soft 404** whose only tell is `<title>TPC-Error 404</title>`. Neither status code nor body size
+   identifies it.
+8. **"the MongoDB audit tool emits false positives on collated indexes" — UNSOURCEABLE.** 85
+   `validate` tickets since 11-01 and 20 collation tickets since 10-01 hold no such report. The
+   measured defect in that path is a **crash** (CVE-2026-141639), not a false positive.
+9. **"EKS extended support is +$0.60/cluster-hour" — the $0.60 is INCLUSIVE of the $0.10 base**, so
+   the delta is **$0.50**. Also: the ARM32 retirement post says nothing about self-hosted runners;
+   that half lives only on the 2026-09-23 Node 20 page.
+
+**What makes all nine recoverable is the same thing as yesterday: the prompts told each lane to
+verify against primary surfaces and to say so when they disagreed.** The rule stands and should be
+read as load-bearing rather than aspirational — **a per-lane note is a claim and the lane is the
+auditor** — and note the asymmetry again: **zero of the nine were caught by me re-reading my own
+prompt.** The one note that was *confirmed and extended* is the MySQL reversal (below), which is
+the shape to want: the lane did not take my word for it either.
+
+### Handoff rule 7 fired on our own board: a correction written down for four days and never applied
+
+The board's Apache Axis row said the KEV'd payload "arrives in a RESPONSE to your outbound call."
+**The mechanism is the inverse** — it arrives on the **inbound server** path, parsed while the engine
+resolves the target service, *before any per-service handler chain runs*, so service-level auth
+handlers do not protect the endpoint. That correction was measured on **12-06**, written into the
+run notes and the obligations roster, and **never applied to the row**; editions 146–148 all shipped
+the backwards mechanism. This is rule 7 ("a correction written down is not a correction applied")
+firing on the artefact the rule was written to protect. **The durable habit: when a correction lands
+in the notes, grep the board for the string it corrects in the same pass.**
+
+### The published identifier of a fix is wrong in both directions, now on one day
+
+- **MongoDB's 12-08 batch publishes two fix versions that were never built.** `8.0.39` and `7.0.49`
+  appear in the advisory; `full.json` has 8.0.38 → 8.0.40 and 7.0.48 → 7.0.50. The reachable builds
+  were downloadable **2026-11-24, 14 days before the advisory**. All the records carrying them use
+  `versionType: "custom"` — the same tell as LiteLLM's.
+- **MySQL's reversal extends from five trains to SEVEN**, every build staged before the 2026-11-17
+  advisory. Three surviving edges: Cluster 8.0's fix is a plain **`8.0.51`** so a four-part-shape
+  regex misses the whole NDB 8.0 population; the 9.7 fix lives in `mysql-9.7-community` and **404s
+  in `mysql-innovation-community`**, so a host pointed at innovation is offered nothing; and one
+  repo still gives three answers about its own newest build.
+- **Tomcat's fix builds are on all three supported lines** (Maven Central 11.0.30 / 10.1.63 /
+  9.0.125) while **all three security pages still read "not yet released" and still recommend the
+  TLS 1.2 workaround**. A grep for `CVE-2026-133325` in the 11.0.30 changelog returns nothing, so a
+  CVE-keyed changelog diff scores the release as non-security.
+- **`>=` is measurably the wrong shape, and the floor this board published was itself wrong.** Over
+  all 972 LiteLLM versions against 85 OSV records, `>=1.100.4` admits six vulnerable builds and
+  `>=1.104.0` rejects twenty patched ones — so the row's carried `>=1.103.1` is replaced by per-line
+  floors. Same shape on the MCP Python SDK (`>=1.30.0` admits four vulnerable builds because its two
+  fix releases landed the same day on different majors), containerd (three advisories, three
+  per-line floors, the composite on none), CockroachDB (25.2.28 is the max across two
+  non-composable advisories) and MongoDB's Java driver (5.16.0 is the max, named by no single record).
+- **Brotli has THREE patched upstream releases and CISA's note links one.** Control matrix by symbol:
+  1.0.9→0, **1.0.10→1**, 1.1.0→0, **1.1.1→1**, 1.2.0→0, **1.2.1→1**. Which also means SingleStore's
+  "1.0.9 → 1.0.10" fix looks wrong against the CVE description and is right. And **NVD's prose says
+  one interval where its own CPE data correctly says three** — read `cpeMatch`, not the summary.
+
+### A guard found an inherited defect that ten editions had shipped
+
+`assert_ledger_markup` (landed 11-30) failed on `patch/containerd-checkpoint-restore`: balanced at
+36/36 but **nested to depth 2** — `<b>CVE-2026-95837 (<b>CVSS 3.1 7.8 HIGH</b>, not Critical)</b>`.
+The parent fails it identically, so **editions 139–148 were not running this guard on the merged
+ledger**; it exists and nothing called it. Repaired by deleting the redundant inner pair with the
+word count verified unchanged, per the guard's own warning that hand-repairing authored prose is the
+most destructive thing this build does. **Lesson, and it is the 12-09 `lens_identity --selftest`
+lesson again: a guard that is never called is indistinguishable from a guard that passes.** Add
+`assert_ledger_markup(led)` to the standing build sequence, not to a one-off script.
+
+### Two guards caught my own mistakes inside one build, which is the behaviour to want
+
+`rewrite_pov_meta` refused a 15-entry `nav_meta` because `povContent.meta` holds only the **eight
+flipped views** — it named the seven unknown viewids instead of silently writing nothing. And
+`assert_not_parent_identity` / `assert_no_stale_identity` both reject the `edition=`/`dslug=` kwargs
+I invented; their real signatures are positional `(html, parent_ed, parent_date)`. Neither failure
+was expensive, and both are the class that used to ship silently.
+
+### Ledger health, and the whatsnew-bucket trap reproduced exactly
+
+**795 items, 226 carried = 28.4% match rate — ABOVE the 20–23% band**, so no diagnostic was needed.
+`match_audit --rate` reproduced the 12-08/12-09 trap for a third run: the `whatsnew` buckets imply
+**~21.5%** because **55 carried rows sit in the `new` bucket**. **Compute the rate from the ledger,
+never from the buckets.** Tally guard bumped 226, guarded 0; dictionary 72,751 → 73,320. The 15
+weakest accepted merges were eyeballed and all were genuine same-story rewordings. `curate.py`'s
+fatal "pin not found" did not fire; all 15 picks and all 10 pins landed, and `new_more` came out at
+499 of 624 — the known residue.
+
+**`derive_lists.py` paid for itself again and the bucket resolution is the reason.** Eight of my
+candidate picks resolved to **`ongoing`, not `new`** (the k8s GC token at day 2, LiteLLM at 13,
+DuckDB at 24, MySQL at 4, CockroachDB at 5, Tomcat at 4, UC external access at 8, Cortex sandbox at
+2). Putting any of them under "🆕 New" would have been false. **Check the bucket, not just the
+string** — and the 09-18 corollary held too: the GPT-5 retirement exists in `new` (AI Daily),
+`changed` (AI Daily) and `ongoing` (AI App Dev, day 10), so I picked the Databricks Unity Gateway
+row for `new` and pinned the AI App Dev `ongoing` row, keeping both facts without printing one story
+twice. **`[src]` coverage 41 of 41**, four attached by hand from URLs already cited in the same
+brief for that exact fact.
+
+### Lens mechanics (edition 149)
+
+**All eleven guards green on the FIRST assembly**: `assert_structure` 15 sections,
+`assert_table_shape` 10 tables, `assert_markup_sane`, `assert_not_parent_identity`,
+`assert_no_stale_identity`, `assert_identity_consistent`, `assert_ledger_identity`, **guard 5 at 796
+cited units with zero uncited** — seventeenth consecutive edition, mechanism unchanged since 09-15
+(every row generator calls `cite()` inline), `assert_ledger_markup` after the repair above,
+alias-safe across 9 sections, exactly one `</body></html>`, title exact.
+
+**`reuse_key`'s advisory printed the six same-date parents for the drafted 12-15 Fabric row** and
+none was the same story — confirmed in seconds. **The Fabric row then went on the board DELIBERATELY
+UNDATED**, because Microsoft publishes "by mid-December 2026" and no day: the 09-19 rule ("when a row
+is day-precise, check that the vendor said a day") applied *before* a wrong date could be minted
+rather than as a correction later.
+
+**Size: parent 2,688,819 → new 2,733,367 (+44,548).** Dominated by fourteen correction paragraphs,
+five new patch rows, one new event and refreshed Today's Read plus Since-yesterday on all four
+chairs, against two folds (the duplicate Tomcat and MySQL rows). A growth needs less explaining than
+a shrink, but it is still stated.
+
+### Flag calibration: 16 urgent, and the series says in-band rather than near-record
+
+`longitudinal.stats` over **154 runs**: last eight read **9, 12, 16, 15, 15, 15, 16, 16**, a 14-day
+mean of **13.79**, a prior high of **17** (2026-10-24) — and **9 prior runs also hit 16**, so today
+is the **tenth** time this level has been reached. Audited one at a time; all 16 survive the literal
+definition. **16 flags, ~13 distinct stories** — the GPT-5 retirement is shared by AI Daily and
+NL2SQL (which defers ownership explicitly) with Databricks carrying a *different* mapping on its own
+surface, the Brotli KEV entry is shared by Challengers (DuckDB) and Mobile (iOS, a disjoint
+population), and the Delta nested-struct change is shared by Databricks and Open Formats. The three
+`ok` lanes (BigQuery, Redshift, Database Hardware) each wrote out why nothing met the bar while
+holding real CVEs — BigQuery with a 9.3 and an 8.5 patched server-side 40 and 67 days before
+disclosure, Redshift with its nearest deadline 21 days out, Database Hardware with three AMD CVEs
+that are local-only with OEM-BIOS fixes. **The number that actually moved is the eight-run floor,
+now 9.**
+
+**The structural cause is sharper than usual and is stated on the Event Horizon's face:** of 38
+dated rows inside 60 days, **14 fall inside 14 days and every one of those is inside SEVEN**, across
+only **5 distinct dates**.
+
+### The day's content lead
+
+**"Upgraded" and "correct" have come apart, now on ten engines in one window** — and the carried
+12-09 version of this theme got stronger rather than fading. Databricks' change today concedes that
+`MERGE` could write into the wrong *named* struct field inside maps and arrays, with **no flag on
+any of the three clouds** (`spark.databricks.delta` appears **zero** times in all three doc pages)
+and **nothing in the Delta log recording how a historical write resolved** — `PROTOCOL.md` has zero
+occurrences of "positional". The audit method that does work is derivable from schemas alone:
+structs nested in arrays/maps with ≥2 same-type sibling fields where the writing job's source field
+**order** differed from the target's. **And `DELTA_MISSING_STRUCT_FIELDS_IN_WRITE` has zero
+occurrences in `delta-error-classes.json` on `delta-io/delta@master`**, so OSS Delta Spark gets
+neither the fix nor the error. Alongside it: Redshift patch 208 changes **13 of 16** Text/CSV scan
+results with no error, ClickHouse projections resurrected lightweight-deleted rows *and* silently
+skipped source rows in `APPEND INCREMENTAL` views, StarRocks could leave two live rows per primary
+key, Firebolt's `IS NULL` skipped matching rows on indexed and partitioned columns, PostgreSQL 19's
+`REPACK (CONCURRENTLY)` is documented as not MVCC-safe so a `pg_dump` exits 0 with the table empty,
+and MongoDB's `$merge` read a source value as a query operator.
+
+**Second theme, measured rather than asserted: a green scanner is now weak evidence in every lane.**
+`npm audit`'s endpoint carries **no CVE field at all** (72 of 72 advisories across eight packages)
+and 22 of those arrive `score: 0, vectorString: null` — including one marked **critical at 0.0**
+because it is CVSS-4.0-only. Helm's seven GHSAs 404 at OSV four days after publication; Nuxt's three
+are absent from the GitHub database `npm audit` reads, so `npm audit` returns **zero** for
+`nuxt@4.6.4`; Pgpool-II's five frontend-reachable memory-safety bugs have no CVE ids at all;
+CloudNativePG's password-verifier leak and all three Vitess GHSAs return "not found"; the go-getter
+CVEs are absent from both OSV and `vuln.go.dev` while Terraform pins the exact version
+`vuln.go.dev` calls fixed. **And three of AMD's most operationally consequential findings — DRAM
+bank-contention DoS, cross-core NoC latency perturbation, an SEV-SNP RowHammer path — arrived with
+no CVE, no CVSS and no patch.**
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS for a **33rd consecutive week** across `/optimizer/`,
+`/optimizer/rss`, `/exadata/rss` and `/feed` — the Oracle Performance channel is a standing
+structural gap and the brief says so on its face; Connor McDonald carried the lane.
+**`mikedietrichde.com` was unreachable by every route tried**: empty body to WebFetch, and
+`PROTOCOL_ERROR` then `Empty reply from server` to curl with and without `--http1.1`. Recorded as a
+fetch failure, not a dormant blog. `connor-mcdonald.com/feed/` reproduced the documented client
+inversion exactly (429 to curl, full feed via WebFetch). **New and useful:**
+`oracle.com`'s 404 baseline is **exactly 2,847 bytes**, control-verified against a known-bad path —
+which is what let the Oracle lane assert a real absence for the December CSPU pre-release page.
+`repo1.maven.org` 429s on bursts in three separate lanes; 7–8 second spacing was needed.
+`bugs.openjdk.org` 403s to WebFetch **and** curl, including its REST endpoint. Mintlify-hosted doc
+sites (`docs.firebolt.io`, `clickhouse.com/docs`, `motherduck.com/docs`) all serve an
+`aria-hidden` agent-directed `llms.txt` block in **both** HTML and `.md` variants.
+
+### Security sweep, negative result
+
+The Redshift lane swept both variants of `behavior-changes.html` and `cluster-versions.html` for
+`agent-toolkit`, `Skills for AI`, `AI coding assistant`, `search-skills` and `llms.txt`, then
+broadened to `skill`, `assistant`, `MCP`, `aria-hidden`, `sr-only` and `hiddenDirective`: **zero in
+all four files, every marker.** Baseline re-measured and **dated**: behavior-changes markdown
+**51,582 bytes / 36 headings** vs HTML **80,724 / 39**; cluster-versions **142,839 / 96** vs
+**234,207 / 97** — identical to 12-09, so the page grew once and has been stable a day. Parity
+checked by **content marker, not byte ratio** (13 markers matched 1:1 except `max_failed_login_attempts`,
+md 2 / HTML 3, the extra being an `href`). **The host's soft-404 shape moved again: it is now HTTP
+302 at 273 bytes**, so the 12-09 "200 at ~2,319 bytes" negative test is obsolete too.
+**No fetched page's suggestion was executed, no `llms.txt` was fetched and no skill file was loaded
+by any of the 19 lanes.** The affordance keeps arriving as a versioned release artefact:
+`pydantic-ai-harness` installs **19 agent-instruction files into `site-packages`** (443,398 bytes,
+**up 11.7% in fourteen days**), while `mcp` 2.3.0's **sdist carries four and its wheel carries
+none** — so which artefact you scan changes the answer. Storybook 11 writes a section into
+`AGENTS.md`/`CLAUDE.md` and says it "keeps it current on upgrade"; `next upgrade --ci` provisions a
+daily workflow holding a model credential **and** a fine-grained PAT with write access to Contents
+and Pull requests; Google's own Play Billing docs instruct the reader to run `android skills add`.
+Counterweight, and it is a new shape: **SQLite 3.55.0 deleted `dbdump.c` and `vtshim.c` from its
+source tree specifically "so that they would no longer be a target of AI-powered bug scanners"** —
+shrinking the attack surface to shrink the report surface.
+
+### Scope, stated on the edition's face
+
+149 refreshes Today's Read and Since-yesterday on all four chairs, Event Horizon, Patch-Risk Radar,
+Longitudinal, the embedded ledger and all eight identity sites. Claim Watch, Mirror, Question
+Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills Radar
+and Vendor Dossiers **carry forward from 148 unrevised and the edition says so** — the day's work
+was fourteen corrections, five new patch rows and the deadline wall, and `claims[]` did not grow.
+**The quarterly Skills/Build re-rank across all four chairs is due 2027-01-01 — 22 days out.**
+
+### PRIVACY, eighth consecutive run: the breach file is still on `main`
+
+`tools/lens/build_lens_030.py` — **106,949 bytes carrying 6 positioning-marker lines**, zero private
+artifact ids — is **still on `origin/main` and publicly readable**, confirmed by greping the REMOTE
+(`git ls-tree -r --name-only origin/main`). It is absent from this run's branch, so the deletion is
+carried forward and **takes effect only on merge**. `origin/main`'s CLAUDE.md is **2,312 lines
+against 22,300**, and its `tools/` holds **17 files against 37**. One merge closes the privacy
+deletion, the memory gap and the toolchain gap together. `tools/privacy_check.py` ran clean on this
+run's staged paths (0 lens paths, no artifact id).
+
+### Branch state
+
+**The stale-local-ref trap reproduced for a SEVENTH consecutive run**, and this time on the
+session's own designated name: `claude/great-clarke-3aizbt` existed locally pointing at **`dfaa5fc`
+(2026-09-21 — 80 editions old)** while `git ls-remote --heads` returned nothing for it, so
+`git checkout -b` failed with "a branch named … already exists" and left the session on `gh-pages`.
+Recreated with `git checkout -B` from `origin/claude/great-clarke-5urddr` (12-09, `603ba03`) and the
+base commit's DATE verified after checkout. **Check `ls-remote` before trusting any local `claude/*`
+ref, use `-B` not `-b`, and verify the base date.** The CLAUDE.md in this session's context also
+ended at **2026-09-21** while the live gh-pages copy ends at 148, so the run opened by grepping the
+newest headings off disk rather than trusting context — still the correct first command.
