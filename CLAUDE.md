@@ -22565,3 +22565,26 @@ not `-b`, and verify the base date.** The CLAUDE.md in this session's context al
 **2026-09-21** while the live gh-pages copy ended at 149, so the run opened by grepping the newest
 headings off disk rather than trusting context — still the correct first command, and now nine runs
 of evidence that it is mandatory rather than defensive.
+
+### Post-run 2026-12-11: I invoked a guard bare and then substituted a hand grep for it
+
+`tools/privacy_check.py` was called as `python3 tools/privacy_check.py` with no arguments, so it
+walked the whole repo — now **136 MB across 158 archive dashboards** — timed out at 120s in the
+foreground, ran ~30 min in the background and was killed at its limit. **This is an invocation
+error, not a tool defect: the script's own docstring gives the usage**,
+`git diff --cached --name-only -z | python3 tools/privacy_check.py --stdin0`, i.e. it takes the
+STAGED set on stdin, which is the thing actually being published.
+
+What I did while it hung was substitute a targeted `grep` for the artifact id and lens markers over
+the staged files. That grep was correct and came back clean, and I ran a second one before the
+main-track commit — but **substituting a hand check for a guard is precisely what the guard exists
+to prevent**, and it is the 12-09/12-10 "a guard that is never called is indistinguishable from a
+guard that passes" failure wearing a different hat. Closed the loop properly afterwards: run the
+documented way against all three of this run's commits, every one exits 0 with "no lens content, no
+artifact id" (`ace648f` 5 paths, `d89d883` 4 paths, `01b02db` 1 path).
+
+**Worth knowing about its output:** the one `WARN SECRET` on CLAUDE.md is correct and must never be
+"fixed" — it is a pre-existing line that is a note *about* having grepped for the artifact id, in
+past tense, and the tool classifies it DESCRIPTIVE rather than GENERATIVE by design. Read every hit;
+never judge by the count. **Two rules for next run: read a tool's usage line before calling it, and
+never replace a guard with a manual equivalent — if a guard will not run, say so and fix the call.**
