@@ -1,0 +1,70 @@
+[
+ [
+  "2026-10-29",
+  "CISA KEV remediation due for the Oracle Secure Backup entry (CVE-2026-109618 / CVE-2026-109619, embedded PHP RCE, CVSS 9.8, unauthenticated, forensicTriage: Yes) Still filed in KEV under \"PHP Group / PHP\" and NVD's CPEs name NO Oracle product, so a CPE-driven inventory sweep returns clean. A passed KEV date converts into a TRIAGE obligation, not a discharged one"
+ ],
+ [
+  "2026-11-10",
+  "Brotli KEV entry stranded in DuckDB 1.4/1.5: the vulnerable decoder is VENDORED, so no package, file or SBOM entry attributes it. DuckDB's supported 1.5 line has shipped nothing since 2026-09-28 while documented as supported to 2027-03-01; 2.0.1 is the only patched build. RE-VERIFY from the vendored source tree at each tag, not from a package list"
+ ],
+ [
+  "2026-11-17",
+  "MySQL CVE-2026-114952 (CVSS 3.1 9.1, unauthenticated over the MySQL protocol, every supported Server and Cluster line). **CORRECTED 12-09 -- the long-carried claim that \"no Community fix build was published\" is REVERSED.** Reading `primary.xml.gz` (what dnf actually consumes) found fix builds for ALL FIVE affected trains, every one PREDATING the 2026-11-17 advisory -- the builds were staged first and the docs lagged. Two edges survive the reversal: **Cluster 8.0's fix is a plain `8.0.51`**, not a four-part `.1` build, so a check greping for the `8.4.13.1` shape MISSES the whole NDB 8.0 population; and one repo gives THREE different answers about its own newest build (HTML index stops at 8.4.9, a direct GET of 8.4.13 returns 200, metadata advertises 8.4.13.1 but not 8.4.13). `VERSION()` cannot distinguish 8.4.13 from the fixed 8.4.13.1; the authority is `VERSION_WITH_UPDATE()`. A file on disk is not an offered package and a short index is not an absence"
+ ],
+ [
+  "2026-11-21",
+  "CISA KEV due for Apache Axis 1.x -- NO reachable fix will ever exist (ASF does not expect an Axis 1.x release; Maven Central holds exactly one version, 1.4, from 2006). Mechanism (corrected 12-06): the payload arrives on the INBOUND SERVER path -- the SOAP fault is parsed while the engine resolves the target service, BEFORE any per-service handler chain runs, so service-level auth handlers do not protect. It is NOT a fault response to your own outbound call. ALSO 11-21: the Arrow Java Flight SQL JDBC driver sent credentials in cleartext to whatever host a server advertised, and the fix is COUPLED TO A JDK MAJOR"
+ ],
+ [
+  "2026-11-23",
+  "CISA KEV due for Apache Roller CVE-2026-129448 (CVSS 9.8 unauth deserialization, exploitation active, forensicTriage: Yes). THE KEV-NAMED FIX (6.1.6) IS ITSELF SHORT -- the measured floor was 6.1.8, because 6.1.6 still carries the 15 CVEs fixed in 6.1.7. RE-VERIFY the floor; note org.apache.roller:roller-project has NO Maven Central metadata at all"
+ ],
+ [
+  "2026-11-26",
+  "CISA KEV due for MONAI Label CVE-2026-133968 (9.8 unauth RCE, forensicTriage: Yes). THE KEV-NAMED FIX (0.8.6) IS ITSELF VULNERABLE -- measured floor was 0.8.8. Also an INTERPRETER floor: 0.8.6+ needs Python >=3.11, so on 3.9/3.10 `pip install -U monailabel` resolves the exploited 0.8.5 and exits 0. RE-VERIFY from pypi.org/pypi/monailabel/json"
+ ],
+ [
+  "2026-11-27",
+  "CISA KEV due for Idunno.AntiCsrf CVE-2026-131914 (forensicTriage: Yes, exploitation in the wild) -- NO fix reachable: NuGet 404s the package, so the dependency graph cannot even be resolved. AND CISA KEV due for Optimizely CVE-2026-132224 (forensicTriage: Yes, exploitation confirmed) -- no version to upgrade to; the vendor's fix does not discharge the reader's triage"
+ ],
+ [
+  "2026-12-01",
+  "Google Play payment-authorization requirement for Japan. Published ONLY on Play Console Help's 'Policy announcement: October 29, 2026' page and ONLY in ordinal form ('December 1st, 2026') -- absent from the structured Policy Deadlines table, so a date-pattern grep of that table returns a FALSE NEGATIVE. Penalty is a HOLD ON EARNINGS in every region, not only Japan. ALSO: CISA KEV due for Puppet CVE-2026-115731 -- CISA files it under Perforce / Puppet ENTERPRISE; rubygems and github tags stop at 8.10.0 (Oct 2024) and the named 8.22.2 / 9.1.3 live in a LICENCE-GATED namespace (yum.puppet.com/puppet9/ 404s). OpenVox 8.34.0 / 9.5.0 name the CVE in neither"
+ ],
+ [
+  "2026-12-02",
+  "CISA KEV due for LiteLLM CVE-2026-40217 (NOT the September CVE-2026-59822); SSVC exploitation active. The floor has been corrected FOUR times -- newest measurement (12-06) is **>=1.104.0** -- because every prior number was scoped to ONE CVE rather than to the package. Four parallel maintenance lines got one coordinated fix drop on 2026-09-29, so 1.101.0-1.101.2, 1.102.0-1.102.1 and 1.103.0 sort ABOVE the fixed 1.100.4 and still carry CVE-2026-114612. The `>=` OPERATOR IS THE DEFECT; correct remediation is per-line floors or a pin. ALSO 12-02, all confirmed in force: GitHub Actions `pull_request_target` enforcement in public repos; Amazon EKS 1.34 extended-support billing ($0.10 -> $0.60/cluster-hour). CocoaPods trunk read-only is NOT in force (trunk accepted a podspec 2026-12-04). EU AI Act Art.50 is RETRACTED as a 12-02 deadline -- it has applied since 2026-08-02"
+ ],
+ [
+  "2026-12-08",
+  "FOUR cutovers landed on 2026-12-08 and the question is still whether each actually fired -- the 12-09 run did not settle all four. (1) GitHub-hosted runners stop executing ARM32 jobs on Linux and Windows (driver: Node 20 EOL; Node 24 has no ARM32). THE HALF THAT MATTERS MORE: SELF-HOSTED ARM32 has been unsupported since 2026-09-23. (2) GitHub turns off Dependabot alerts on repos with no push in the past year -- archived, not deleted; restored on any push. (3) December Microsoft Patch Tuesday. TRAP measured 12-06 by two lanes: `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec` returned HTTP 200 with 481 records whose `DocumentTitle` was \"Mariner Release Notes\" -- NOT Patch Tuesday. CHECK `DocumentTitle` before trusting the payload, and DATE any count (November re-measured at 3,062 records against 2,515 two weeks earlier). (4) Snowflake: `EXECUTE DATA METRIC FUNCTION` granted to PUBLIC, and its `MANAGE DATA QUALITY` sibling. The parameter can only be set BEFORE the grant exists and 'doesn't revoke a grant that already exists'; the sibling has NO parameter at all -- so if you did not pre-set it, the hatch is already shut. The Databricks OpenSharing legacy-token expiry is NOT on this date (it moved to 2027-02-25) -- do not re-pair them. THREE DAYS PAST as of today: the value now is the measured state, not the date"
+ ],
+ [
+  "2026-12-09",
+  "THREE cutovers landed YESTERDAY (2026-12-09) and each converts from a date into a measurable state. (1) YugabyteDB v2024.2 (LTS) end of maintenance -- confirm from Yugabyte's own lifecycle/releases surface whether 2024.2 is now listed as out of maintenance and what the supported successor band is. (2) Node.js shipped security releases for 26.x, 24.x and 22.x with a HIGH on every line (pre-announced 2026-12-02 with NO count, NO CVE ids and NO severity breakdown) -- the pre-announcement is NOT the content: read nodejs.org/en/blog/vulnerability and the individual release posts for what actually shipped, how many CVEs, which ids and which lines got which. The notice repeats that \"End-of-Life versions are always affected\", which puts anyone on Node 20 or 25 outside the fix entirely. (3) Snowflake's Cortex agent sandbox became the DEFAULT, and its opt-out SELF-EXPIRES on 2027-02-20 -- the escape hatch has an end date of its own. Also still open from 12-08: Snowflake's EXECUTE DATA METRIC FUNCTION grant to PUBLIC was measured on 12-09 as still \"pending or in progress\" a day after its stated completion date, so the obligation may be LIVE rather than discharged -- check the vendor's completion signal, which Snowflake states in plain words. TWO DAYS PAST as of today: measure what the releases actually contained"
+ ],
+ [
+  "2026-12-10",
+  "THREE cutovers fired YESTERDAY (2026-12-10) and two of the three named no flag. (1) AKS retired Azure Linux with OS Guard. (The 'Windows Server 2019/23H2 stop getting VHD updates' half of this row was three months stale -- WS2019 unsupported 2026-03-01, 23H2 2026-05-15. Do not re-pair them.) (2) External access to Unity Catalog managed Delta tables became the DEFAULT for compliance-security-profile Databricks workspaces. (3) Databricks began rejecting Delta writes to nested structs by position -- read backwards, this says MERGE could write values into the WRONG NAMED FIELD before yesterday, and the change NAMES NO FLAG on any of the three clouds. A DATE ARRIVING IS NOT AN OBLIGATION DISCHARGED: for each, establish from the vendor's own machine-written surface whether it actually fired, what the release contained, and whether any opt-out is still reachable. Note also that `DELTA_MISSING_STRUCT_FIELDS_IN_WRITE` has ZERO occurrences in delta-error-classes.json on delta-io/delta@master, so OSS Delta Spark gets neither the fix nor the error -- re-verify that against master rather than carrying it"
+ ],
+ [
+  "2026-12-11",
+  "TODAY. OpenAI retires the BASE GPT-5 generation plus the o3 pair -- gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, o3-pro (notice 2026-06-11). **CORRECTED 12-10: 'the ENTIRE GPT-5 family' OVER-REACHES.** gpt-5.1, gpt-5.2, gpt-5.3-codex, gpt-5.4, gpt-5.4-mini, gpt-5.4-nano and gpt-5.5-cyber-preview all SURVIVE with later, differently-shaped entries -- so a `gpt-5` substring audit both over-reports the wave AND MISSES o3/o3-pro entirely. Replacements are NOT a string substitution: gpt-5-mini -> gpt-6.1-terra, gpt-5-nano -> gpt-6-luna. SAME DAY, DIFFERENT SURFACE: Databricks retires system.ai.gpt-5/-mini/-nano from Unity Gateway with its OWN non-derivable mapping, while its catalog simultaneously carries gpt-5-6-sol, gpt-6-sol, gpt-6-1-sol and gpt-6-2-sol. Verify the exact replacement id from each vendor's own surface; never infer one, and never assume the two surfaces retire the same set"
+ ],
+ [
+  "2026-12-15",
+  "SIX obligations on one date. (1) Oracle monthly CSPU (December) -- verified schedule from the August advisory: Sep 15, Oct 20 (CPU), Nov 17, Dec 15. Confirm from Oracle's own advisory surface what actually shipped; note oracle.com/security-alerts/cve-to-advisory-mapping.html 404s despite being linked from alert boilerplate, but the WORKING equivalent (measured 12-09) is `public-vuln-to-advisory-mapping.html` (~4.4 MB, curl with a browser UA) -- the only Oracle surface resolving a THIRD-PARTY CVE to the Oracle products that embed it. (2) Apache Iceberg 1.13.0 (Java) milestone freeze -- after it only blocker/correctness/licence fixes land. (3) Next.js security release carrying eight Highs. (4) OpenAI ends self-serve fine-tune CREATION on legacy models. (5) Gemini Argon autoroutes to Carbon. (6) Databricks raises the default sign-in idle timeout from 6h to 24h -- existing CUSTOM timeouts continue to apply, so the change hits only workspaces that never set one"
+ ],
+ [
+  "2026-12-16",
+  "Kubernetes v1.38 GA. Enhancements froze 2026-09-29/30 so the feature set is already final; code and test freeze was 2026-11-16 AoE. **CORRECTED 12-09: the widely-reported \"first release that turns a deprecation warning into a node that will not start\" is NOT IN THE release-1.38 BRANCH.** Measured on the branch: `getCgroupDriverFromCRI` still catches `codes.Unimplemented`, registers `kubelet_cri_losing_support{version=\"1.39.0\"}`, logs \"CRI implementation should be updated\" and RETURNS NIL -- the kubelet starts. `release-1.37` carries the same code labelled `\"1.38.0\"`, so the deadline the metric advertises MOVED FORWARD ONE RELEASE. Corroborations: no `LegacyCgroupDriverFallback` gate in v1.38's `kube_features.go`; kubeadm's `componentconfigs/kubelet.go` byte-identical to 1.37, still defaulting `cgroupDriver: systemd`; the item absent from `CHANGELOG-1.38.md`. The Sneak Peek was published 2026-11-23, a WEEK AFTER the 11-16 code freeze -- check the release branch, and check the blog's date against the freeze. The real v1.38 kubelet-won't-start trap is `/etc/subuid`: a pod already assigned an invalid range keeps it recorded in the pod directory, so the upgraded kubelet refuses to start until that pod is drained. RE-VERIFY against the GA artifacts, not the blog"
+ ],
+ [
+  "2026-12-17",
+  "CockroachDB v25.2 LTS leaves maintenance support (EOL 2027-12-17). Patches 25.2.10+ are the LTS band; 25.2.0-25.2.9 already ended 2026-05-12, so a cluster inside the 'LTS' major can already be out of support"
+ ],
+ [
+  "2026-12-31",
+  "Redshift ODBC 1.x driver end of support (extended from 2026-09-30 in AWS's own words). AWS's own page DISAGREES WITH ITSELF BY ONE DAY -- heading and body say December 31, the migration instruction on the same page says 'before December 30'. Report both; do not resolve it silently. ALSO: Gemini 3.8 Flash rates double on 2027-01-01 -- the repricing is LINE-WIDE and Google never called it introductory; 3.6 Flash doubles identically. The genuinely introductory rates were Gemini 4 Carbon/Argon, and those ended 2026-11-30"
+ ]
+]
