@@ -469,14 +469,20 @@ DEDUP: DEFERS commodity DRAM/DDR/CXL, DB-server CPUs/NVMe, GPU-for-DB, and DB-be
 SOURCE NOTES: `github.com/NVIDIA/product-security` serves full CSAF and Markdown
 bulletins and is a better route than the 403-ing `nvidia.custhelp.com` portal; NVIDIA
 PSIRT moved to GitHub-only publishing on 2026-10-01. `raw.githubusercontent.com/NVIDIA/
-product-security/main/2026/<id>/<id>.md` serves cleanly. `phoronix.com` 403s WebFetch
-but serves curl with a browser UA.
+product-security/main/2026/<id>/<id>.md` serves cleanly. `phoronix.com` 403s WebFetch AND
+curl-with-browser-UA (Cloudflare interstitial, re-measured 2026-12-11 and 12-12 by two
+lanes independently); `phoronix.com/rss.php` is the ONLY route and returns 200 with 32
+items each carrying a ~285-char description, which is better than titles-only.
 CARRIED, RE-VERIFY: GPUStack CVE-2026-102895 (CVSS 9.8, CISA KEV, forensicTriage: Yes)
 is well past its 2026-11-12 date. The mitigation previously carried was WRONG —
 stripping `X-GPUStack-Real-IP` closes the forged-header path only, because a same-host
 reverse proxy whose peer genuinely is 127.0.0.1 needs no header; the setting is
-`force_auth_localhost=true` and the floor is 2.2.2 (2.2.0 leaves CVE-2026-103002 and
-the Critical SAML bypass CVE-2026-102894).
+`force_auth_localhost=true` and the floor is **2.3.1**, NOT the 2.2.0 the advisory and
+CISA KEV both name and NOT the 2.2.2 this file carried until 2026-12-12: 2.2.0 leaves
+CVE-2026-103002 and the Critical SAML bypass CVE-2026-102894, and 2.2.2 still leaves 21
+later security fixes unapplied. The lens board has carried 2.3.1 since 2026-12-09 — this
+line was the stale copy, which is the shape of the 2026-12-12 lead finding: a correction
+applied to the board and not to the prompt that 19 lanes read.
 
 ---
 
