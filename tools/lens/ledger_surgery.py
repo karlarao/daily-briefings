@@ -129,6 +129,34 @@ def fold(rows: list, datekey: str, route: str) -> tuple[list, int]:
     return out, folded
 
 
+# 2026-12-13 (edition 152): the advisory was keying on EXACT `datekey` equality,
+# which silently stopped working as `patch[].due` drifted from a date into prose.
+# Measured on the edition-151 board: 266 of 331 patch rows carry prose in `due`,
+# and only 23 of those share a byte-identical value, so the advisory was
+# effectively blind on 243 of 331 rows (73%) -- it peered against nothing and
+# printed nothing, which reads exactly like "no duplicates found".
+#
+# This is the SECOND guard that one field's drift disabled on the same morning:
+# tools/ledger/obligations_from_board.py had the identical defect (76% of rows
+# invisible) and took the identical fix. Neither failed loudly. The general
+# lesson is in CLAUDE.md: a generated check is only as good as the field it
+# reads still being shaped like what it was named -- and when a field drifts,
+# look for every tool that keys on it, not just the one that surfaced.
+_ISO_ANY = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
+
+
+def _loose_date(v):
+    """The first ISO date in `v`, whether `v` IS a date or merely contains one.
+
+    Returns None when there is no ISO-shaped substring, so a row with a prose
+    `due` that names no date still peers against nothing -- which is correct,
+    not a regression: it has no date to be a same-date duplicate of.
+    """
+    s = str(v or "")
+    m = _ISO_ANY.search(s)
+    return m.group(1) if m else None
+
+
 def reuse_key(new_row: dict, parent_rows: list, datekey: str, route: str,
               same_as: str | None = None, warn=print):
     """Build-time key reuse.
@@ -152,8 +180,9 @@ def reuse_key(new_row: dict, parent_rows: list, datekey: str, route: str,
             raise SystemExit(f"reuse_key: same_as={same_as!r} is not a parent row")
         return same_as
 
-    d = new_row.get(datekey)
-    peers = [p for p in parent_rows if p.get(datekey) == d]
+    d = _loose_date(new_row.get(datekey))
+    peers = [p for p in parent_rows
+             if _loose_date(p.get(datekey)) == d] if d else []
     if peers:
         warn(f"  [reuse_key] {len(peers)} existing row(s) already dated {d} — "
              f"confirm none is the same story as {new_row['k']!r}:")

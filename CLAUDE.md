@@ -22878,3 +22878,296 @@ exit 0.** No hand grep substituted for it this run (the 12-11 failure, not repea
 unattended run**: `list`, a `read` with `path` (2.6 MB), the plain `read` a republish requires, and the
 edition-151 publish all ran with **zero prompts**. No Bash compound parked; the "never start a compound
 with `VAR=`" rule was held throughout.
+
+## Run findings 2026-12-13 (edition 152)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:09 EST, briefs in by ~09:30, dashboard pushed `6dd7175` with the Pages **`deploy` job
+`success` at 14:47:06Z** (~40s after the push, no re-trigger), lens published as **Version 118**
+(`1797173905-e69d`). **~4,545k run tokens**, 613 items, **14 urgent lanes**, dashboard 702,638 bytes.
+
+### THE LEAD: one field stopped being a date, and it silently disabled TWO separate guards
+
+The roster of dated obligations handed to all 19 lanes is *generated* from the board precisely so a
+dated row can never be silently absent. That held for `events[]` and **has never held for
+`patch[]`**: measured on the edition-151 board, **250 of 331 patch rows carry PROSE in `due`**
+("CISA KEV due 2026-11-12 (29d PAST)", "fixed 18.7 / 17.12 / 16.16 / 15.20"), so the strict date
+parser returned nothing for 76% of the list. **44 in-window obligations were invisible, 13 of them
+CISA KEV entries already past their remediation date.** Only one was a future deadline, so nothing
+upcoming was missed — the loss was the expired-KEV backlog, which is exactly the set nobody re-reads.
+Fixed with a prose-date fallback that **marks** recovered dates rather than asserting them, plus an
+11-case selftest pinning the measured field shapes. Roster went **14 rows / 8 dates → 58 / 30**.
+
+**Then the same root cause turned up in a second tool, hours later.** `ledger_surgery.reuse_key`'s
+duplicate advisory groups candidates by **exact `due` equality**, so on the same board it was
+**effectively blind on 243 of 331 patch rows (73%)** — it peered against nothing and printed nothing,
+**which reads exactly like "no duplicates found."** Same fix; the repaired advisory immediately
+surfaced two real same-date peers (TeamCity 12-13, Puppet 12-01), both confirmed distinct.
+**The generalisable rule: when a field drifts out of being what its name says, go find EVERY tool
+that keys on it — not just the one that surfaced.** Neither guard failed loudly; both reported
+success while checking almost nothing. `events[]` is 60% ISO-dated, so both tools work there, which
+is why this survived 150 editions.
+
+### THE SECOND LEAD: ed. 151's single "genuine board error" was itself wrong, on BOTH halves
+
+Edition 151 moved the Fabric tenant-wide Copilot flip from 12-18 to **12-08** and recorded it as
+that run's one real board error. Today's Fabric lane overturned both halves:
+- **The date is 2026-12-18.** Microsoft's *newest* surface — Power BI Updates Blog `ba-p/5454486`,
+  `pubDate 07 Dec 2026` — is headed "Copilot defaults change on December 18th, 2026". The
+  "December 8 ×6 / December 18 ×0" count is real but is a property of the **Learn transition doc,
+  whose `ms.date` is 11/13/2026 — it PREDATES the blog.** The right thing was measured on the stale
+  surface and the fresh value was called an error.
+- **The "fabricated quotation" was not fabricated.** "If your admin has already configured either
+  tenant setting, that choice will stay in effect" is verbatim on that post, and the November
+  Feature Summary says it independently. Ed. 151's "zero occurrences on any readable Microsoft
+  surface" was a statement about **reachability, not existence**: those community pages 403 to
+  WebFetch *and* curl, and the RSS board feed is the only route to the text.
+
+**And the mechanism explains both readings, which is the best source finding of the run: the blog's
+date was edited in place from 8 to 18** — `December </STRONG><STRONG>1</STRONG><STRONG>8</STRONG>`,
+the "1" inserted in its own run ahead of an existing "8". **A raw grep for "December 18" returns
+ZERO on that feed; the date appears only after tag-stripping.** Yesterday's grep was correct and its
+conclusion wrong. **Two rules: strip tags before grepping a date, and never conclude "not published"
+from "not reachable by my client."** We accused a vendor of a fabricated promise on the strength of
+a 403.
+
+**That client-blindness caused a second wrong conclusion the same day.** BigQuery's TabFM
+effective date was stale on the board because **`cloud.google.com/bigquery/pricing` returns only
+the page title plus "[Content truncated]" to WebFetch while serving 4,521,595 bytes to curl** — the
+date clauses are invisible to one client and plain to the other. The real date is **2026-11-21, 22
+days past**, and the page still reads "*will* be moving". The identical mechanism sustains a
+widely-circulated claim that Google publishes no Ironwood price; it publishes **$12.00/chip-hour**.
+**Promote to SHARED_RULES: a negative sourced from a client-specific failure is not a negative.**
+
+### 119 per-lane note audits — the count rose for a sixth consecutive run
+
+5 on 12-09, 9 on 12-10, ~29 on 12-11, ~41 on 12-12, **119 today** (full roster in the scratchpad as
+`audit/note_audits.md`). The jump is partly because lanes were asked to audit explicitly, but the
+*shapes* are new and worth carrying:
+- **A correction can flip three times.** Apache Axis CVE-2026-90436's threat model went inbound
+  (12-07) → outbound (12-11) → outbound-confirmed (12-12) → **inbound again today**, and this time
+  with the patch itself: the commit message ("the engine force-parses the **request body** during
+  service dispatch"), the code comment it adds ("straight from the **inbound message**"), its new
+  `AxisServer`-based test, and NVD's `Analyzed` text ("before any per-service handler chain runs").
+  The outbound path is real but secondary. **Record both halves and the surface, or it flips again.**
+- **A count is a property of the sample — three times in one run.** My "LiteLLM `>=1.104.0` rejects
+  twenty patched builds" measured **eleven**; my "GPUStack 21 later security fixes" measured
+  **19**; my "npm audit 213 of 213" measured **32 of 32** on a different sample. The shapes all
+  survived; the figures did not.
+- **A floor can be the right answer to the wrong CVE.** "MongoDB's real Java floor is 5.16.0" is
+  correct for CVE-2026-141347 (the POJO RCE) and wrong as a correction: the *understated* floor is
+  **CVE-2026-129932**, where the CNA **and NVD's Analyzed CPE range** say 5.13.0 while Jira says
+  **5.15.0**. And the phantom 8.0.39 / 7.0.49 builds belong to **three UNAUTHENTICATED CVSS 8.7
+  bugs**, not the collated-index pair I attached them to.
+- **A denominator can be wrong while the finding is right:** Redshift's retrospective "Upcoming"
+  entries are **11 of 14**, not 11 of 13, measured on a byte-identical page.
+- **I pointed at the wrong TrendForce table.** The stamp that governs a server BOM is in **Module
+  Spot Price** (13 days old), not Contract Price (44 days) — which carries no RDIMM row at all.
+- **And a byte-size constant of mine is a property of the sample too:** `blocksandfiles.com/feed/`
+  at 393,373 bytes is byte-identical only because nothing has been published since. **Not a health
+  check.**
+
+### Test by content marker — never status code, body size, archive page or ranged GET
+
+Promoted on 12-12 and it earned itself again, with new instances: `developers.openai.com` returns
+**HTTP 404 with a 484,838-byte body, LARGER than its 417,595-byte 200**; Android's security bulletin
+`.md.txt` **404s at 110,282 bytes** *and the bulletin index links to that very form*;
+`docs.cloud.google.com` soft-404s across a **96,820–96,973-byte spread** so even ±150 bytes
+misclassifies; MongoDB's `fastdl` answers a nonexistent build with **403**;
+`binaries.cockroachdb.com` with **HTTP 206**; `docs.singlestore.com` with **404 at exactly 476,251
+bytes**; `debezium.io/blog/feed.xml` with **404 at 50,979 bytes**; and
+`microsoft.com/releasecommunications/api/v2/azure/<id>` returns **HTTP 403 with a 148-byte body that
+says "502 Bad Gateway"**. Also: **`grep -c` counts LINES** — on one Redshift page it returned 108
+against **142 actual occurrences**, a 24% undercount. Count occurrences with `grep -oF | wc -l`.
+
+### Markdown variants: the loss is per-page, not per-host — and one GAINS content
+
+Snowflake's `new-features.md` serves **1,306 bytes with all three sections empty** against 201,133
+of HTML (and the HTML is now **201,133, not the 206,284 I carried** — it shrank ~5 KB, so date every
+figure). ClickHouse's `.md` drops the Cloud release-schedule **table body** while keeping the freeze
+note. Android's returns a JS shell. **But Redshift's two pages are faithful** (the only HTML-only
+headings are the `Topics` nav), **MongoDB's are byte-faithful at 3,124 ticket references vs 3,124**,
+and **GitHub's `.md` is RICHER than its HTML** — it preserves the `<!-- expires 2026-12-02 -->`
+editorial comments that reveal its `pull_request_target` guidance is eleven days stale. First
+positive case for the markdown variant on this board.
+
+### Vendor forward-registers are retrospective on four vendors at once
+
+Databricks **36 of 81 sections (44%)**, oldest elapsed by **28 months**; Redshift **11 of 14**,
+oldest **409 days**; Snowflake **9 of 22** still reading "Pending", oldest planned **February 2021**;
+plus GitHub's docs insisting a 12-02 enforcement "will" happen, Azure's Venice VM pages 404ing 33
+days after AMD's GA, Tomcat's three security pages reading "not yet released" for builds that
+**have** published, and BigQuery's "*will* be moving … from 11/21/2026". **Read the gating patch,
+`CURRENT_VERSION()`, or the registry — never the tense.**
+
+### Flag calibration: 14 urgent, and the floor fell for the first time in six runs
+
+`longitudinal.stats` over **157 runs**: last eight read **15, 15, 15, 16, 16, 16, 16, 14**, so the
+eight-run floor drops back to **14** against a 14-run mean of **14.07** and a series high of **17**
+(2026-10-24). **Items fell further than urgency did** — 613, the lowest in a fortnight, against a
+1,376 peak — so the urgency *rate per item* rose while both counts fell. Oracle-lane items rose to
+**50**, the window's high, which is the December CSPU pre-release landing inside the window rather
+than any change in competitor behaviour. Five lanes held `ok` while carrying real CVEs and each
+wrote out why: BigQuery (two CVEs patched server-side in October, "no customer action", CISA SSVC
+`exploitation: none`), Redshift (no CVE published in-window at all; nearest obligation 18 days out
+and a support-policy date, not a cutoff), Snowflake (both CVEs patched, neither in KEV), NL2SQL (a
+genuinely unfixable CVE on a library dormant **314 days**, correctly declined: not in KEV, PoC only,
+nine months old, reachable only through a legacy path), Database Hardware (an **unfixable CVSS 9.4**
+PSP boot-ROM bypass where AMD states "does not plan to release mitigations" — held at `ok` because
+it is not in KEV, needs SPI-flash access, and **is scored CVSS 4.0 only, so a 3.1-keyed gate scores
+it as nothing**).
+
+### The day's content lead: a KEV deadline today, one tomorrow, and 13 already expired
+
+TeamCity CVE-2026-136858 was due **today** — and the "no evidence of exploitation" framing this
+board carried is **contradicted by CISA itself**: the NVD record's own `ssvcV203` block
+(`role: CISA Coordinator`, timestamped **2026-12-02, eight days before the KEV listing**) reads
+`exploitation: active`, `automatable: yes`, `technicalImpact: total`, with attempts observed 12-03.
+The vendor's line covers TeamCity **Cloud** only. The attack needs only a **guessable agent id such
+as `1`**, and **the patch does not discharge it** — rotate every secret passed to affected builds and
+treat their artifacts as untrusted. Then Vite CVE-2026-140097 fell due **tomorrow**, CVSS 9.1, and is
+**invisible four ways at once**: OSV-by-package misses it, the GHSA id **404s while naming the CVE
+alias in its own error body**, the surviving record carries `package: null` with GIT SHAs only, and
+NVD is `Received` with **no CPE configuration**.
+
+**"The patch does not discharge the incident" is now the default shape, not the exception** — five
+independent vendors in one window: Vitess leaves **existing znodes world-writable** after the fix
+(new ones get an ACL); PostgreSQL 18.7 ships **five REINDEX obligations** and **invalidates
+incremental backups a post-upgrade backup does not repair**; Valkey's Sentinel **broadcast the
+primary's password**; Node's eight TLS CVEs are authentication bypasses, so the upgrade cannot tell
+you who got in; and arrow-rs's patch **refuses new writes and leaves already-written cleartext on
+disk**. Add AKS CVE-2026-136558, CVSS **9.9**, where "updating AKS alone does not apply this
+protection", the fix is a policy-definition major bump **existing assignments will not take**,
+**MSRC's own FAQ names the wrong Gatekeeper template version** (`requireRecursiveReadOnly` occurs
+0× in v5 and 5× in v6/v7), and the field then **defaults to false**.
+
+### Lens mechanics (edition 152)
+
+**All guards green on the first assembly:** `assert_structure` 15 sections, `assert_table_shape` 12
+tables, `assert_not_parent_identity` clean, `assert_identity_consistent`, `assert_ledger_identity`,
+`assert_ledger_markup` 0 defects, `assert_alias_safe` across 8 sections, **guard 5 at 762 cited
+units with zero uncited (20th consecutive edition)**, `assert_markup_sane`, and exactly one
+`</body></html>` after `normalize_closing_tags` (**the parent carried two**, as the 09-20 note
+predicts for a builder that appends to stored source).
+
+**Three guards caught real work, and two caught the same mistake of mine twice in one build:**
+- **`assert_not_parent_identity` fired on 16 "edition 151" strings** that were my own deliberate
+  historical prose in the corrections. The guard is right by contract — a backward reference must be
+  qualified — so the fix was to phrase them as **`ed. 151`** (the documented convention), not to
+  weaken the guard. It then went 16 → 6 → 1 → 0 across three rebuilds, **because I kept fixing the
+  source without regenerating the artifact built from it**: `read_bodies.json` and then
+  `gen_meta.json` each held a pre-fix copy. That is the 12-05 rule ("a correction written down is
+  not a correction applied") firing on my own build pipeline, twice. **Run the chain in dependency
+  order after any source edit.**
+- **`rewrite_pov_meta` refused seven viewids** because `povContent.meta` holds **only the 8
+  chair-flipped views** — the shared sections' chips travel via `splice_sections(chips=)` and
+  `refresh_nav`. A guard that refuses an unknown key instead of ignoring it is what caught this.
+- **Signature traps, three of them, each costing one cycle:** `events_table.render` returns
+  **`(html, shown_count)`** and its `lane_of`/`act_of` are **MAPPINGS, not callables** (its own
+  docstring says so and flags itself as the exception worth checking first);
+  `rebuild_runbar` takes **`skills_review`**, plus `parent_edition` and `parent_dslug`.
+
+**Ledger: events 48 → 49** (2 new, 1 retired), **patch 331 → 335** (4 new),
+retired_events 176 → 177; claims/ownclaims/promises/gaps/benchmarks/buildbets/skills all **+0**.
+**15 rows corrected or restored against 4 new patch rows — that ratio is the edition.** Output
+2,728,890 → 2,740,691 chars (**+11,801**), accounted for by the correction prose, 4 new patch rows
+and 2 new events against one retirement.
+
+**Scope, on the edition's face:** 152 refreshes Today's Read and Since-yesterday on all four chairs,
+Event Horizon, Patch-Risk Radar, Longitudinal, the embedded ledger and all identity sites. Claim
+Watch, Mirror, Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker,
+Build Radar, Skills Radar and Vendor Dossiers **carry forward from 151 and the edition says so** —
+the day's work went into the correction audit and the deadline wall. **The quarterly Skills/Build
+re-rank across all four chairs is due 2027-01-01 — 19 days out.**
+
+### Ledger health, and the bucket trap for a SIXTH consecutive run
+
+**613 items, 205 carried = 33.4% match rate** — above the 20–23% band and above yesterday's 28.1%,
+so no length-asymmetry diagnostic was needed. Tally guard bumped 205, **guarded 0**; dictionary
+74,397 → 74,805. `match_audit --rate` reproduced the trap again: the buckets imply **23.7%** because
+**60 carried rows sit in the `new` bucket**. **Compute the rate from the ledger, never the buckets.**
+`derive_lists.py` had its best run yet: **5 of 15 intended `new` picks resolved to `ongoing`** with
+real day counts (TeamCity day 3, GPUStack day 20, Oracle CSPU day 2, Databricks MCP day 2, Snowflake
+JDBC day 4) — printing any under "🆕 New" would have been false. It also **refused an
+EXCLUDE_ONGOING target that lives in `new`**, enforcing the 11-12 rule mechanically. `curate.py`'s
+fatal "pin not found" did not fire; all 10 picks and all 9 pins landed. **`[src]` coverage 38 of 38**,
+none attached by hand. `apply_harness_tokens` reported **+0 across 19/19**, so the extractor matched
+the harness to the token — no early-extraction artefact (contrast 12-12's bigquery +4.74%).
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS for a **35th consecutive week** (exactly **1,450 bytes** on
+both `/optimizer/rss` and `/feed`) — a standing structural gap, and the Oracle brief says so on its
+face; Connor McDonald carried the lane. **`mikedietrichde.com` failed all three ways again** (empty
+WebFetch, HTTP/2 `PROTOCOL_ERROR`, `--http1.1` empty reply) — **intermittent, and stop
+re-adjudicating it.** Confirmed: the `oracle.com` 404 baseline is **exactly 2,847 bytes**,
+`docs.oracle.com`'s `dbmso/` baseline **15,118**, `public-vuln-to-advisory-mapping.html` serves
+**4,386,742 bytes** with **5,814** distinct `CVE-2026-*` ids, and `docs.snowflake.com`'s 404 baseline
+is **30,238 bytes** across seven URLs. New and sharp: **`api.azul.com/metadata/v1/zulu/packages/` is
+an uncapped machine-written route** that resolves a Zulu distro version to its JDK builds — the only
+thing that made the Java4Shell question answerable, and it showed `Zulu21.54` spans **three** builds,
+one of which NVD names as *affected*. **`amd.com` 503s to WebFetch while serving curl fine** (the
+inverse of the `intel.com` note); `newsroom.intel.com` **301s into Intel's own 404 handler**;
+`azure.microsoft.com/updates?id=` is a JS shell whose RSS `<description>` is **truncated at ~250
+chars**; `developer.chrome.com/release-notes/<n>` is a soft-404 at a constant **~76.8 KB to BOTH
+clients** (control-tested on a version that does not exist); `repo1.maven.org` 429s are
+**interleaved, not threshold-based**, and cost the Apache ORC and Nessie checks — **unverified, not
+quiet**. Scraping Chrome's blog archive yields **2 posts / 274 CVEs** where the Blogger **JSON feed**
+returns **4 / 707**; `lists.apache.org/api/mbox.lua` was again the only route to the Iceberg 1.13
+freeze date and the iceberg-go known-issues list.
+
+### Security sweep, negative — and the affordance crossed into write authority
+
+The Redshift lane swept both variants of `behavior-changes.html` and `cluster-versions.html` for
+`agent-toolkit`, `Skills for AI`, `AI coding assistant`, `search-skills`, `llms.txt`, then broadened
+to `skill`, `assistant`, `MCP`, `aria-hidden`, `sr-only`, `hiddenDirective`: **44 zero counts across
+11 markers × 4 files**, with positive controls live (`Redshift` 142/156/571/590; `class=` 0 in
+markdown against 332 and 1,274 in HTML) and the redirect-sensitive negative control reproducing
+exactly (302 at 273 bytes without `-L`, 200 at 2,319 with it) while correctly rejecting a fabricated
+probe *and* a page the lane had guessed at. Baseline **byte-identical to 12-10/12-11/12-12**.
+**No fetched page's suggestion was executed, no `llms.txt` was fetched and no skill file was loaded
+by any of the 19 lanes.**
+
+**But the affordance is no longer only a pointer.** The Python-UDF banner on **every** Redshift doc
+page links to an AWS Big Data post carrying a paste-ready Kiro skill install whose documented
+**Phase 8 drops production Python UDFs and renames replacements into their place**; Databricks'
+managed `default_mcp_access` policy grants every `account user` **EXECUTE on MCPs that run Python,
+shell and SQL — and invalidates the opt-out tag an admin may already have applied**; BigQuery's
+`run_bq_command` self-declares **Destructive / not read-only**, reaches reservation management, and
+sits on the **Cloud CLI MCP server, which the documented IAM deny policy does not cover** (that
+policy covers `execute_sql` on the BigQuery server, "the only MCP tool that isn't read-only");
+ClickHouse's `.md` carries an `## Agent Instructions` block telling an assistant to
+`curl -fsSL https://clickhouse.com/cli | sh` — and **in the HTML that payload exists only as a CMS
+field, `"markdown":{"instructions":[…]}`, so a sighted reader never sees it**; `mongodb.com/docs`
+serves its pointer inside a container classed `hiddenDirective`; and **MongoDB's and Snowflake's
+clients now fingerprint the coding agent that launched them** (13 env vars, first match wins, sent as
+`client.env.agent`, **no opt-out**; Snowflake's CLI names Kimi, Grok Build, Cline, Goose, Devin and
+ten more). Counterweight worth recording: **SQLite deleted `dbdump.c` and `vtshim.c` specifically so
+they "would no longer be a target of AI-powered bug scanners"** — shrinking the attack surface to
+shrink the report surface.
+
+### Branch state
+
+The **stale-local-ref trap did NOT reproduce** this run: `git ls-remote --heads` returned nothing for
+the designated `claude/great-clarke-ft3hqa`, so it was created with `-B` from
+`origin/claude/great-clarke-y5axb9` (12-12, `65dbb32`), verified a descendant of `origin/main`, with
+the base SHARED_RULES date checked after checkout. **Eleven runs of evidence that checking
+`ls-remote` first is mandatory.** The CLAUDE.md in this session's context again ended at
+**2026-09-21** while the live gh-pages copy ended at 151, so the run opened by grepping the newest
+headings off disk — twelve runs of evidence that this is mandatory, not defensive.
+
+**All 12 module selftests green before use**, run with `PYTHONPATH=tools/lens:tools/ledger` and
+**not** `python3 -I` (the 12-12 lesson): shared_rules 16/16, extract_briefs 13/13, lens_guard (5
+failure modes + ledger identity), lens_extra 8/8, lens_identity 17/17, lens_links OK, ledger_surgery
+33/33 (still 33/33 **after** today's prose-date patch), events_table PASS, patch_radar OK, countdowns
+18/18, patch_rows 7/7, privacy_check PASS. New: `obligations_from_board --selftest` 11/11.
+
+**`privacy_check` run the documented way** (`git diff --cached --name-only -z | python3
+tools/privacy_check.py --stdin0`) on both commits: **3 staged paths then 5, no lens content, no
+artifact id, exit 0** each time. The lens was built only in the session scratchpad and never entered
+the repo.
+
+**Both hooks clean.** The Artifact hook is clean for its **Nth consecutive unattended run**:
+`action:"list"`, `action:"read"` with `path` (2.6 MB), the plain `action:"read"` a republish
+requires, and the edition-152 publish all ran with **zero prompts**. No Bash compound parked, and the
+"never start a compound with `VAR=`" rule was held throughout.
