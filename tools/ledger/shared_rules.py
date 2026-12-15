@@ -83,6 +83,34 @@ def render_block(obligations, today, flag_bar=14):
     return "\n".join(lines)
 
 
+def header(today, *, window_days=30):
+    """The file's OWN header lines, generated.
+
+    WHY (2026-12-15, edition 154): `render_block` has generated the countdown BLOCK
+    since 2026-11-08, but SHARED_RULES.md's first lines -- "TODAY IS **<date>**
+    (Eastern). Treat <date> as today. Window = the past **30 days** (<a> .. <b>)" --
+    were still typed by hand.  On 2026-12-15 they said 2026-12-14 while the generated
+    block in the same file said "computed from 2026-12-15", and FOUR research lanes
+    independently caught the contradiction and spent a correction each on it
+    (aidaily, databricks, redshift, fabric).  Nothing downstream broke, because the
+    rules also tell every lane to verify dates against the vendor -- but a wrong
+    premise in the one file all 19 lanes read costs 19 readers, not one writer.
+
+    The 11-08 lesson was "compute the arithmetic".  This is the same lesson applied
+    to the sentence that states the arithmetic's premise.
+    """
+    t = _d(today)
+    start, end = window(t, window_days)
+    return (
+        "# SHARED RULES — daily-briefings research agents (run %s)\n"
+        "\n"
+        "TODAY IS **%s** (Eastern). Treat %s as \"today\". Window = the past\n"
+        "**%d days** (%s .. %s) unless your topic says otherwise (AI Daily:\n"
+        "past 24-48 HOURS). Countdowns (\"N days out\") are relative to %s."
+        % (t.isoformat(), t.isoformat(), t.isoformat(), window_days, start, end,
+           t.isoformat()))
+
+
 def _d(v):
     if isinstance(v, datetime.date):
         return v
@@ -112,6 +140,12 @@ def _selftest():
     chk(window("2026-11-09", 30), ("2026-10-10", "2026-11-09"), "window 30")
     # dates accept datetime.date as well as strings
     chk(out(datetime.date(2026, 11, 10), datetime.date(2026, 11, 9))[0], 1, "date objects")
+    # header(): the 2026-12-15 defect -- the header must agree with the block
+    h = header(T)
+    chk("TODAY IS **2026-11-09**" in h, True, "header states today")
+    chk("2026-10-10 .. 2026-11-09" in h, True, "header window arithmetic")
+    chk("2026-11-08" in h, False, "header carries no neighbouring date")
+    chk(header("2026-12-15").splitlines()[0].endswith("(run 2026-12-15)"), True, "header run date")
     blk = render_block([("2026-11-12", "PostgreSQL 14 final release"),
                         ("2026-11-10", "Brotli KEV due"),
                         ("2026-11-09", "GHA brownout, runs FAIL"),
