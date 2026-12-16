@@ -23604,3 +23604,215 @@ found its own tasks dir** this run (19 live / 0 parked throughout, the documente
 positive firing once after the last agent finished), which closes the 12-14 defect. `privacy_check` run
 the documented way: **no lens content, no artifact id, exit 0**, and the private artifact URL appears
 nowhere in the repo. The lens was built only in the session scratchpad.
+
+## Run findings 2026-12-16 (edition 155)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:15 EST, briefs in by ~09:37, dashboard pushed `3738527` with the Pages **`deploy` job
+`success` at 14:43:39Z** (~62s after the push, no re-trigger), lens published as **Version 121**
+(`1797432959-60a0`). **~4,785k run tokens**, 704 items, **14 urgent lanes**, dashboard 694,361 bytes.
+
+### THE LEAD: the fix shipped, and the vendor's own copy of the mitigation stayed wrong
+
+Upstream Kubernetes corrected CVE-2026-126533's ValidatingAdmissionPolicy from `resources: ["*"]` to
+`["*/*"]` on **2026-12-10**, with a dated inline comment saying the first form "missed subresources and
+potential edits of owner references". **Google's GCP-2026-095 bulletin, published the same day, still
+carries `resources: [ "*" ]` six days later** — zero occurrences of `*/*`, no mention of the correction,
+and no markup that could signal staleness. Anyone who copied the policy from the closer surface has an
+admission policy that **reads as remediated and is not**. This is a new failure mode on this board and
+it is structural rather than a Google problem: every hyperscaler re-publishes upstream mitigations into
+its own bulletins. **Rule: when a mitigation is a copy-pasteable manifest, the canonical source is the
+one that owns the fix — read it even when a closer surface has it.** On GKE Autopilot the wildcard policy
+cannot be applied in either form, so `deny-garbage-collector-proxy` minus `nodes/proxy` is the only
+mitigation there.
+
+### A date arriving is not a state, and today gave the cleanest instance yet
+
+**Kubernetes v1.38.0 GA was scheduled for today by sig-release and had not published at 14:32 UTC.**
+`dl.k8s.io/release/stable.txt` returned **v1.37.4**, `latest-1.38.txt` returned v1.38.0-rc.1, the
+v1.38.0 `kubectl` object **404'd** while rc.1 served 200 at 60,825,760 bytes, and `CHANGELOG-1.38.md`
+was byte-identical on `master` and `release-1.38` at 274,255 bytes with no `v1.38.0` section. A release
+in flight, not a slip — **verify the artifact, never the calendar**. Two further measurements from the
+same lane: the cgroup-driver breaking change the official v1.38 Sneak Peek told operators to prepare for
+**is not in 1.38** (PR #136731 open, v1.38 milestone set and cleared, gate targets 1.39, "cgroup driver"
+occurs zero times in the changelog); and **v1.38.0-rc.0 is silently vulnerable** —
+`validateNamespaceWithOptionalName` is called 0 times at rc.0 and 8 at rc.1, the rc.1 "Changelog since
+rc.0" names neither December CVE, and the advisories' affected lists stop at 1.37.3, so nothing tells an
+rc.0 tester they are running an unfixed kube-controller-manager.
+
+### We retracted one of our own claims, and the method is the finding
+
+Edition 154 recorded that jackson-databind **2.23.1 does not carry** the `#6563` / CVE-2026-150521 fix.
+**Wrong, measured three ways today:** the CNA's own affected range reads `2.22.0 → fixed 2.23.1`; the
+source at tag `jackson-databind-2.23.1` is **9,793 bytes** with `deserializeTypedFromArray` present
+against **7,784 bytes** and zero occurrences at 2.23.0 / 2.21.9 / 2.22.4 / 2.18.12; and the **published
+Maven Central jar** contains all four added overrides in a 10,872-byte
+`AsDeductionTypeDeserializer.class`. **Only the changelog omits the fix.** What survives is the branch
+arithmetic: 2.22.x and 3.2.x get none of December's four fixes. **Standing test:**
+`unzip -p <jar> …/AsDeductionTypeDeserializer.class | strings | grep -c deserializeTypedFromArray`
+returns 1 on every fixed build and 0 on every other. **Read the jar, not the release note** — and the
+inverse also held today (ClickHouse's directory listing hides a fix build whose artifact serves 206,
+against a fabricated control that 404s): **test the artifact, never the listing, and always carry a
+fabricated control.**
+
+### Ledger health, and the bucket trap for a NINTH consecutive run
+
+**704 items, 210 carried = 29.8% match rate computed from the ledger**, inside the recent band. Tally
+guard bumped 210, **guarded 0**; dictionary 75,638 → 76,132. The buckets would mislead again — `new`
+holds **556** rows while only **494** are genuinely new. **Compute the rate from the ledger, never from
+the buckets.** `derive_lists.py` earned its keep again: **two intended `new` picks resolved to
+`ongoing`** with real day counts (Fabric Copilot day 2, trino-storage day 4), and printing either under
+"🆕 New" would have been false. `curate.py`'s fatal "pin not found" did not fire; all 15 picks, 12 pins
+and 3 excludes landed. **`[src]` coverage 38 of 38** after two links and one title were repaired by hand
+— the title fix matters: the extractor had eaten the `**` around `resources: ["*/*"]`, rendering it as
+`resources: ["/"]`, which is a *wrong fact* rather than a cosmetic loss. **Check any curated title
+containing `*` or `_` for markup the extractor consumed.**
+
+### Flag calibration: 14 urgent, 14 distinct stories, audited one at a time
+
+`longitudinal.stats` over **160 runs**: the last eight read **16, 16, 16, 16, 14, 13, 15, 14**, so today
+sits just under a 14-run mean of **14.43** against a series high of **17** (2026-10-24, 2026-11-18) and a
+floor that has held at **13**. **Items ROSE to 704 from 621 (+13.4%) while urgent lanes FELL by one and
+competitor-lane items fell to 220 from 244** — the third consecutive run of opposite movement and the
+clearest standing evidence this series has produced that **volume is not a proxy for urgency**.
+**14 flags, 14 DISTINCT stories** — no shared CVE across lanes this run, unlike ed. 154 where AI Daily
+and AI App Dev shared the Gemini TTS shutdown; today AI Daily led on the Copilot model retirements and
+AI App Dev claimed both the TTS migration and the F5 KEV entry, declaring the boundary explicitly.
+**Five lanes held `ok` while carrying real CVEs and each wrote out why**: Snowflake (no CVE in the
+window, nearest dated obligation 66 days out), BigQuery (two cross-tenant CVEs patched server-side
+*before* disclosure, `exploitation: none`), NL2SQL (a genuinely unfixed `exec()` sink in vanna's newest
+wheel, correctly declined — not KEV, 7.3 at its highest, needs an exposed `remove_training_data`),
+Database Hardware (an AMD DRAM bank-contention brief with **no CVE, no exploitation and no fix by
+design**), Open Formats (its worst item is a *data-correctness* defect — Debezium emitting rolled-back
+rows — with fixes only in 3.8.0.CR1, and it said so rather than flagging).
+
+### Lens mechanics (edition 155)
+
+**All guards green: 9 PASS / 0 FAIL** — `assert_structure` 15 sections, `assert_table_shape` 10 tables,
+`assert_not_parent_identity`, `assert_identity_consistent`, `assert_ledger_identity`,
+`assert_no_stale_identity`, `assert_markup_sane`, **guard 5 at 676 cited units with zero uncited (23rd
+consecutive edition)**, and exactly one `</body></html>` after `normalize_closing_tags`.
+
+**Two guards refused me and both were right, in the two documented forms.** (1)
+`assert_not_parent_identity` failed on **seven** unqualified "edition 154" strings in my own authored
+prose — `_BACKREF` accepts a qualifier *before* the match, so historical references use the **`ed. 154`**
+form, which is the house style these notes already record and which I did not apply when writing. (2)
+`assert_no_stale_identity` then failed on the NAV, because I had written **"carried from ed. 154"** and
+its `LEGIT` patterns accept `vs edition 154`, **`carried from 154`** (no `ed.`) and `(ed. 154)`. Two
+different accepted forms for the same reference, one per guard — worth knowing before authoring, because
+the natural instinct is to make them consistent and that fails one of them.
+
+**The `%`-formatting collision recurred for a SIXTH time, in the Longitudinal block.** The 2026-09-18
+rule is right and I did not follow it. That block is now built **entirely by concatenation with explicit
+`str()`**, and the numbers in its prose are interpolated from the series rather than typed. **Stop
+reaching for `%` on any HTML block that embeds generated content — the fix is to make counting
+unnecessary, not to count more carefully.**
+
+**`rebuild_runbar` takes `skills_review`, not `skills`, and requires `parent_edition` + `parent_dslug`.**
+Cost one cycle. Worth recording because the keyword-only signature means a wrong name is a `TypeError`
+rather than a silent default — which is the good failure, and the reason the runbar has not drifted since
+it was rebuilt wholesale.
+
+**`reuse_key`'s advisory did its job in seconds.** It printed the same-date peers for both new events
+(2026-12-17 already held the CockroachDB LTS row; 2026-12-18 already held Fabric Copilot and the Gemini
+TTS shutdown) and neither was a duplicate. Confirming took seconds instead of an edition.
+
+**Ledger: events 54 → 49, patch 343 → 345.** Five corrections, one hand-verified fold (the board carried
+CVE-2026-126533 under **two** keys), two new events, three new patch rows, **seven retirements** of
+past-dated events. claims / ownclaims / promises / gaps / benchmarks / buildbets / skills all **+0**.
+`assert_alias_safe` confirmed no parent key left by omission. **Output is −40,430 bytes against the
+parent and fully accounted**: povContent −26,337 (tighter chair prose), v-events −8,410 (7 retirements
+against 2 additions), v-read −5,434, lensLedger −4,202, v-wn −479, v-longitudinal −134, against v-patch
++4,835, NAV +63 and runbar +39, with −371 residual from the host-wrapper strip and identity rewrites.
+
+**The no-fix register stepped 91 → 93 and the edition says so on its face.** Two of that is this
+edition's new rows and the rest is arithmetic — the same class as the Longitudinal `High` column, and the
+12-07 note's instruction to state it rather than present a jump as new unpatchable things.
+
+**Scope, on the edition's face:** 155 refreshes Today's Read and Since-yesterday on all four chairs,
+Event Horizon, Patch-Risk Radar, Longitudinal, the embedded ledger and all seven identity sites. Claim
+Watch, Mirror, Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build
+Radar, Skills Radar and Vendor Dossiers **carry forward from ed. 154**. **The quarterly Skills/Build
+re-rank across all four chairs is due 2027-01-01 — 16 days out.**
+
+### Edition numbering has drifted from the documented formula — use the parent, not the count
+
+The notes say "EDITION NUMBER = count of ledger files ≤ today (edition 001 was 2026-07-11)". That formula
+returns **157** today while the parent published yesterday says **154**, so the correct number is
+**155** and the formula is off by two — almost certainly the 2026-09-04 backfills plus one rerun day.
+**The parent's own `edition` field is the reliable anchor; the file count is not.** Left unfixed because
+a run only ever needs parent+1.
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS for a **38th consecutive week**, so the Oracle Performance channel
+remains a standing structural gap and the brief says so on its face; Connor McDonald and Tim Hall carried
+the lane, and **`mikedietrichde.com` was fully readable today** (feed 105,508 bytes, articles 146–188 KB
+to curl with a browser UA) — the 12-12 `PROTOCOL_ERROR` did not reproduce, so **stop re-adjudicating it
+in either direction**. Measured and new: **`oracle.com`'s 404 baseline is exactly 2,847 bytes** and
+`docs.oracle.com`'s is exactly **15,118 bytes** (six probes each); **GoldenGate's docs moved out of
+`/middleware/`** and the old path 302s to a URL that 404s; `docs.aws.amazon.com` soft-404s under
+`/AuroraMySQLReleaseNotes/` at ~2,203–2,318 bytes **with HTTP 200**, so re-measure that host per guide
+rather than assuming the `/mgmt/` 302; `www.debian.org/security/...` and `salsa.debian.org/-/raw/...` sit
+behind a JS proof-of-work returning **HTTP 200 at exactly 4,442 bytes**, while
+`security.debian.org/debian-security/pool/...` answers `HEAD` with a `Last-Modified` that dates a DSA when
+the announcement page is unreachable. Confirmed working and uncapped: `jira.mongodb.org/rest/api/2/issue/<KEY>`
+(unauthenticated, and the single most valuable surface of the MongoDB run), `api.adoptium.net/v3/info/release_names`
+(the only cheap way to date a JDK build), `api.webstatus.dev` for Baseline, `mlcommons.org/feed/`,
+`repo.mysql.com` answering a ranged `GET` with **206** to prove an RPM exists, and
+`api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec` now returning the real December payload (3,012 records,
+435 products) rather than the Mariner one seen on 12-06 — **check `DocumentTitle` anyway, and date any
+count**. `repo1.maven.org` 429s remain **interleaved, not threshold-based**, and **WebFetch inherits the
+same 429**, so changing client does not help — spacing does.
+
+### Security sweep, negative — 13th consecutive run, with the growth accounted to the byte
+
+The Redshift lane swept both variants of `behavior-changes.html` and `cluster-versions.html` for 14
+markers plus 11 more: **zero in all four files for every marker**, with positive controls live
+(`Redshift` 146/160/583/602; `class=` 0 in markdown against 341 and 1,322 in HTML) and the only non-zero
+being `noscript` ×2 in each HTML variant, which is analytics boilerplate absent from markdown by
+construction. The soft-404 control reproduced **exactly**: HTTP 302 at **273 bytes** for `/mgmt/` and
+**271** for `/dg/`. `behavior-changes.html` is **byte-identical to yesterday** (52,632 md / 82,141 HTML);
+`cluster-versions.html` moved **147,379 → 147,538 md** and **240,623 → 240,863 HTML**, and the whole
+markdown delta is **exactly 159 bytes** — one new build line, `1.0.635772` released 2026-12-15, measured
+including its newline. **That line is also an inversion worth carrying: it lands in patch 207 while patch
+208's only build is `1.0.613398`, so the highest build number on the page belongs to the LOWER patch, and
+`SELECT version()` cannot tell you which behavior-change set you are on.** One build (`1.0.563144`)
+appears under two different maintenance tracks, so a build number does not even uniquely identify a track.
+
+**The affordance moved another step: hidden from assistive technology, not just from sighted readers.**
+Every `learn.microsoft.com` page fetched this run (five of five) opens `<main>` with
+`<p class="visually-hidden" aria-hidden="true">Documentation index: https://learn.microsoft.com/llms.txt</p>`
+— one step past `docs.snowflake.com`'s `<aside class="sr-only">`, because `sr-only` is still announced to
+a screen reader while `visually-hidden` **plus** `aria-hidden="true"` is hidden from sighted readers and
+assistive technology alike, leaving an audience of machines only. Also this run:
+`modelcontextprotocol.io` — the protocol specification site — serves agent front matter naming a
+**method and endpoint** (`/.well-known/search?q={query}`); `docs.cockroachlabs.com`'s markdown variant does
+the same and is now richer than the blockquote previously recorded; **`source.android.com` joined
+`developer.android.com` in rewriting every in-page link to `.md.txt`**; and ClickHouse's docs served an
+`## Agent Instructions` block carrying a `curl … | sh` payload. **The traffic also keeps reversing:** the
+**Databricks CLI now auto-updates skill files it previously installed into a developer's coding-agent
+directories on each new CLI version** (widened in 1.31.0 to `~/.codex/skills` and `~/.copilot/skills`),
+Xcode 27.3 ships four first-party agent skills and an MCP tool that writes "URL-style names that are
+easier for LLMs to interact with", and Snowflake's CoCo Desktop added installing skills **from a pasted
+link**. Counterweights worth crediting: **llama.cpp v1.2.0 turned MCP off by default** and ORDS 26.3.1 can
+disable its MCP `sql_run` tool outright. **No lane fetched an `llms.txt`, loaded a skill file, or executed
+anything a page suggested.**
+
+### Hook diagnostic and branch state
+
+`/tmp/claude-artifact-hook.log` holds exactly 4 records — `list`, `read` with `path`, the plain `read` a
+republish requires, and the publish — **all `PreToolUse`, zero `PermissionRequest`, all `mode=auto`**.
+`/tmp/claude-bash-hook.log` holds **931** records, 483 `allow` / 448 `pass`, same shape. **That is the
+healthy signature.** `git ls-remote --heads` returned nothing for the designated
+`claude/great-clarke-j32ib6`, so it was created from `origin/claude/great-clarke-du6x4i` (12-15) and
+verified a descendant of `origin/main` — **fourteen runs of evidence that checking `ls-remote` first is
+mandatory.** One gotcha: **`git branch -B` is not a flag** (that is `git checkout -B`); it printed usage
+text and left a stale local ref at an older commit that `git log` then resolved happily. Use
+**`git branch -f <name> <start>`** and verify with `git rev-parse --short` on both sides. The CLAUDE.md in
+this session's context again ended at **2026-09-21** while the live gh-pages copy ended at 154, so the run
+opened by grepping the newest headings off disk — **fifteen runs of evidence that this is mandatory, not
+defensive.** All 13 module selftests green before use with `PYTHONPATH=tools/lens:tools/ledger` and **not**
+`python3 -I`. `tools/watchdog.sh` found its own tasks dir and reported 19 live / 0 parked throughout.
+`privacy_check` run the documented way: **no lens content, no artifact id, exit 0**, and the private
+artifact URL appears nowhere in the repo. The lens was built only in the session scratchpad.

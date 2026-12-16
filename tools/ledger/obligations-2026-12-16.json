@@ -1,0 +1,70 @@
+[
+ [
+  "2026-11-01",
+  "GitLab CVE-2026-97229 (CVSS 10.0) KEV date EXPIRED \u2014 a passed KEV date converts to a TRIAGE obligation, not a discharged one."
+ ],
+ [
+  "2026-11-10",
+  "Brotli CVE-2026-111497 KEV date EXPIRED \u2014 runtime-wide, scanner-blind (vendored copies do not appear in a lockfile)."
+ ],
+ [
+  "2026-11-12",
+  "GPUStack CVE-2026-102895 KEV (exploited, unauth admin on GPU clusters) EXPIRED \u2014 real clean floor 2.3.1; OSV says fixed 2.2.0, and pip on Py3.10 lands 2.3.0."
+ ],
+ [
+  "2026-11-21",
+  "Apache Axis CVE-2026-90436 KEV EXPIRED \u2014 project retired, NO FIX WILL EVER EXIST; remediation is removal."
+ ],
+ [
+  "2026-11-30",
+  "Oracle Secure Backup PHP2Shell pair \u2014 two KEV RCEs, no 18.1 fix; ~47 days past due as of this run."
+ ],
+ [
+  "2026-12-07",
+  "Azure API Management CVE-2026-139934 KEV EXPIRED \u2014 Microsoft fixed the platform 2026-11-19 and states the fix does NOT invalidate previously exposed credentials: rotate."
+ ],
+ [
+  "2026-12-12",
+  ".NET Framework CVE-2026-142748 KEV (unauthenticated RCE, ransomware-linked) EXPIRED."
+ ],
+ [
+  "2026-12-13",
+  "TeamCity CVE-2026-136858 KEV EXPIRED \u2014 remediation is rotating every secret passed to affected builds and treating their artifacts as untrusted."
+ ],
+ [
+  "2026-12-14",
+  "Vite CVE-2026-140097 KEV EXPIRED \u2014 NVD now Analyzed, primary CVSS 3.1 9.8. The fix is in rolldown, NOT in vite's own dist: `npm ls rolldown` is the discriminator."
+ ],
+ [
+  "2026-12-16",
+  "Kubernetes 1.38 GA (confirmed from the release branch)."
+ ],
+ [
+  "2026-12-17",
+  "CockroachDB v25.2 LTS leaves maintenance support."
+ ],
+ [
+  "2026-12-18",
+  "Microsoft Fabric: Copilot ON BY DEFAULT tenant-wide (settled from the Power BI blog RSS; the markup splits the date across tags, so strip tags before grepping)."
+ ],
+ [
+  "2026-12-18",
+  "Google Gemini TTS trio shutdown \u2014 a caller-side change is required, not just a model swap."
+ ],
+ [
+  "2026-12-23",
+  "F5 AI Guardrails CVE-2026-144435 KEV due."
+ ],
+ [
+  "2026-12-23",
+  "ClickHouse Cloud freezes all rollouts 2026-12-23 .. 2027-01-03."
+ ],
+ [
+  "2026-12-31",
+  "Redshift ODBC 1.x end of support."
+ ],
+ [
+  "2026-12-31",
+  "Gemini 3.8 Flash introductory pricing ends."
+ ]
+]

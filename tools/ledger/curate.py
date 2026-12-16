@@ -27,21 +27,21 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "Azure API Management CVE-2026-139934 is in CISA KEV with a 2026-12-07 due date, and the remediation is credential rota",
-    "Databricks creates a managed ABAC policy granting account users EXECUTE on Databricks-provided MCPs in the system cata",
-    "React Native 0.89's scheduled release date is 2026-12-07 and it was at 0.89.0-rc.5 as of 2026-12-03",
-    "Google Play's Japan payment-collection authorization was due 2026-12-01 and the penalty is a global disbursement block",
-    "EXECUTE DATA METRIC FUNCTION is granted to the SNOWFLAKE.PUBLIC application role in the 10.44 release",
-    "YugabyteDB v2024.2 (LTS) end of maintenance is 2026-12-09; the last v2024.2 build shipped 2026-08-25",
-    "AKS stops producing node images and shipping security patches for Azure Linux with OS Guard on 2026-12-10",
-    "Four Delta write behaviour changes start rejecting writes on December 10, on DBR 19+ and serverless",
-    "gpt-5 \u2192 gpt-6.2-sol, gpt-5-mini \u2192 gpt-6.1-terra, gpt-5-nano \u2192 gpt-6-luna on 2026-12-11",
-    "Next.js December security release is scheduled for Tuesday 2026-12-15: eight High, one Medium, one Low",
-    "CVE-2026-141540: the community trino-storage connector gives any SQL user arbitrary host file reads and in-band SSRF",
-    "CockroachDB C20261118-2: a committed transaction can lose writes on contended READ COMMITTED",
-    "The MongoDB Node driver 6.x line has NO FIX for four of its five current CVEs",
-    "Argo CD 3.6.3 (2026-11-24) fixes seven advisories with no CVE ids, and the worst is an unauthenticated API-server cras",
-    "Iceberg's name-mapping fallback is now per-file",
+    "silently drops documents from $or queries",
+    "CVSS 9.9 Oracle Text flaw reachable",
+    "unauthenticated XML Database RCE at CVSS 9.8",
+    "Idunno.AntiCsrf",
+    "savepoint rollback can commit a transaction while dropping writes",
+    "MinLZ compression can silently corrupt blocks on non-amd64",
+    "Cloud SQL for PostgreSQL's newest published minors",
+    "PGDG apt still ships TimescaleDB 2.32.0",
+    "advisory version bounds are drawn from a numbering space",
+    "Mongoose 8 cannot reach any of their fixes",
+    "deny all API access from 2026-12-17",
+    "PAT or OAuth secret created without a lifetime expires after 14 days",
+    "had not published at 14:32 UTC on its own GA day",
+    "December Next.js advisories 404 in OSV",
+    "Cortex Agent request gets a sandbox",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -56,30 +56,13 @@ PICKS = [
 # 2026-10-23, when 3 of 7 `changed` rows were of this shape. Substring match,
 # same convention as EXCLUDE_ONGOING; resolve fragments with derive_lists.py.
 EXCLUDE_CHANGED = [
-    # One story, two rows: keep the substantive Tomcat row, drop its Heads-up twin.
-    "No fix at all, no deadline: Tomcat CVE-2026-133325",
-    # Pinned in `ongoing` instead -- carrying it in both is the 09-18 one-story-twice shape.
-    "Iceberg 1.13.0 (Java) freezes its milestone on 2026-12-15",
-    # Sev-heuristic artefacts: the headline was reworded, the underlying fact did not move.
-    "PgBouncer's SCRAM authentication bypass (CVE-2026-107350",
-    "CVE-2026-96433 (CVSS 3.1 8.7 High, published 2026-12-03) is an incomplete-fix bypass",
-    "CVE-2026-123859 (CVSS 3.1 8.1 High, published 2026-11-06) is a SQL injection in write_pa",
-    "January 2027 (month only) \u2014 bundle 2026_07 expected to go Generally Enabled",
-    "CREATE OR REPLACE: Grants on the replaced object are copied by default was removed from",
-    "Fabric Spark returns local times an hour wrong for British Columbia",
-    "2026-12-18 (13 days) \u2014 gemini-3.1-flash-tts-preview",
+
 ]
 
 EXCLUDE_ONGOING = [
-    "2026-12-09 (4 days): YugabyteDB v2024.2 (LTS) end of maintenance.",
-    "2026-12-08 (3 days) \u2014 EXECUTE DATA METRIC FUNCTION granted to SNOWFLAKE.PUBLIC in the 10.44 release.",
-    "Week of 2026-12-07 (2 days) \u2014 managed ABAC policy grants account users EXECUTE on Databricks-provided MCPs",
-    "2026-12-10 (5 days) \u2014 four Delta write behaviour changes on DBR 19+ and serverless",
-    "2026-12-11 (6 days) \u2014 system.ai.gpt-5 \u2192 system.ai.gpt-6-1-sol",
-    "2026-12-11 (6 days) \u2014 OpenAI retires gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, o3-pro",
-    "2026-12-01 (4 days past, in force) \u2014 Google Play Japan PSA payment-collection authorization.",
-    "Already past due, still open: Apache Axis CVE-2026-90436 (14 days, no fix exists or will)",
-    "2026-12-08 (3 days) \u2014 GitHub-hosted runners stop native AArch32 user-space execution on Linux and Windows.",
+    "2026-12-18 (2 days): gemini-3.1-flash-tts-preview",
+    "GPUStack CVE-2026-102895 KEV date expired 2026-11-12",
+    "2026-12-13 (3 days PAST) — CISA KEV due date for TeamCity",
 ]
 
 
@@ -91,12 +74,18 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "GitHub-hosted runners stop native AArch32 user-space execution by 2026-12-08, and self-hosted ARM32 has been unsupport",
-    "2026-12-08 (3 days) \u2014 Dependabot alerts turned off on repos with no push in the past year.",
-    "Apache Axis org.apache.axis:axis holds exactly one version \u2014 1.4, last updated 2006-04-23",
-    "Apache Roller 6.1.8 shipped 2026-12-02 and is the real floor",
-    "2026-12-15 \u2014 Apache Iceberg 1.13.0 (Java) milestone freeze.",
-    "Amazon Redshift JDBC Driver 2.3.0 fixes CVE-2026-119084",
+    "Microsoft Copilot in Power BI and Fabric becomes on by default",
+    "trino-storage connector has no fix and never will",
+    "GPUStack 2.3.1 remains the only clean build",
+    "Vite CVE-2026-140097 is now NVD-Analyzed",
+    "TeamCity CVE-2026-136858's CISA KEV date expired",
+    "PAST, 48 days: CISA KEV remediation for CVE-2026-109618",
+    "DuckDB 2.0.1 LTS (2026-11-20) carries the Brotli KEV fix",
+    "Three Gemini TTS preview models shut down 2026-12-18",
+    ".NET Framework CVE-2026-142748 is fixed in the December 2026 updates",
+    "react-native-webview CVE-2026-130590 has no fix in any published release",
+    "Helm resolves $ref in a chart's",
+    "CVE-2026-124275: a CRD whose",
 ]
 
 
