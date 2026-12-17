@@ -1,75 +1,101 @@
-# SHARED RULES — daily-briefings research agents (run 2026-12-16)
+# SHARED RULES — daily-briefings research agents (run 2026-12-17)
 
-TODAY IS **2026-12-16** (Eastern). Treat 2026-12-16 as "today". Window = the past
-**30 days** (2026-11-16 .. 2026-12-16) unless your topic says otherwise (AI Daily:
-past 24-48 HOURS). Countdowns ("N days out") are relative to 2026-12-16.
+TODAY IS **2026-12-17** (Eastern). Treat 2026-12-17 as "today". Window = the past
+**30 days** (2026-11-17 .. 2026-12-17) unless your topic says otherwise (AI Daily:
+past 24-48 HOURS). Countdowns ("N days out") are relative to 2026-12-17.
 
-**TODAY IS KUBERNETES 1.38 GA, AND NINE CISA KEV CLOCKS ON THIS BOARD HAVE ALREADY
-EXPIRED — NOT ONE OF THEM IS DISCHARGED BY INSTALLING A VERSION.** That is the single
-most important thing to carry into your lane today. Yesterday's run measured five distinct
-mechanisms by which remediation fails in a way no version number can show you, and every
-one of them is a question your lane can answer from a vendor's own machine-written surface:
+**YESTERDAY'S RUN MEASURED A RELEASE THAT DID NOT ARRIVE ON ITS OWN GA DAY, AND A VENDOR
+BULLETIN STILL SERVING A MITIGATION ITS UPSTREAM HAD CORRECTED SIX DAYS EARLIER. Both are
+live questions in a lane today, and both are answered the same way: read the artifact, not
+the announcement.**
 
-1. **advisory-floor-vs-published-build** — the version the bulletin names does not exist as
-   a downloadable artifact (MongoDB named 8.0.39 / 7.0.49; both 403 from the CDN exactly
-   like a fabricated control, while 8.0.40 and 7.0.50 return real archives).
+1. **Kubernetes v1.38.0 GA was scheduled for 2026-12-16 and had not published at 14:32 UTC.**
+   `dl.k8s.io/release/stable.txt` returned v1.37.4, `latest-1.38.txt` returned v1.38.0-rc.1,
+   the v1.38.0 `kubectl` object 404'd while rc.1 served 200, and `CHANGELOG-1.38.md` was
+   byte-identical on `master` and `release-1.38` with no `v1.38.0` section. If your lane
+   touches Kubernetes, **establish today what the artifacts say** — whether the tag published,
+   and what it contains. Two measured traps to re-test rather than re-derive: the cgroup-driver
+   breaking change the official Sneak Peek told operators to prepare for **is not in 1.38**
+   (the gate targets 1.39), and **v1.38.0-rc.0 is silently vulnerable** to both December CVEs
+   while the advisories' affected lists stop at 1.37.3 — nothing tells an rc.0 tester that.
+2. **A hyperscaler's copy of an upstream mitigation went stale and nothing marked it.** Upstream
+   corrected CVE-2026-126533's ValidatingAdmissionPolicy from `resources: ["*"]` to `["*/*"]` on
+   2026-12-10, saying the first form "missed subresources and potential edits of owner
+   references". Google's GCP-2026-095 bulletin, published the same day, **still carried the
+   uncorrected form six days later** — no `*/*`, no mention of the correction, no staleness
+   marker. **Rule: when a mitigation is a copy-pasteable manifest, the canonical source is the
+   one that OWNS the fix — read it even when a closer surface has it.** Every hyperscaler
+   re-publishes upstream mitigations into its own bulletins, so this is structural, not one
+   vendor's lapse. If your lane carries a manifest-shaped mitigation, check it against upstream.
+
+**MORE GENERALLY — for a date that is TODAY or has PASSED, the highest-value thing your lane can
+do is establish from the vendor's own surface what the state actually IS**: did the tag publish,
+is the enforcement live, is the opt-out still reachable, what did the release actually contain.
+A vendor's retirement table may label its dates "earliest possible", so a date arriving is not
+the vendor asserting the change executed. **Do not restate a date; measure its consequence.**
+
+**NINE CISA KEV CLOCKS ON THIS BOARD HAVE ALREADY EXPIRED and not one of them is discharged by
+installing a version.** The mechanisms by which remediation fails in a way no version number can
+show you, all measured here in the last two weeks:
+
+1. **advisory-floor-vs-published-build** — the version the bulletin names does not exist as a
+   downloadable artifact (MongoDB named 8.0.39 / 7.0.49; both 403 from the CDN exactly like a
+   fabricated control, while 8.0.40 and 7.0.50 return real archives).
 2. **the advisory's package is not the fix's package** — `vite@8.1.6` and `8.1.7` are
    byte-identical across every `dist/` file; the only delta is `rolldown ~1.1.5 → ~1.1.7`.
    `npm ls rolldown` is the discriminator, not `npm ls vite`.
-3. **the newest release is missing a fix two older lines have** — jackson-databind `#6563`
-   is in 2.21.10 and 2.18.13 only; 2.23.1 does not carry it. A bump to latest *reintroduces*
-   the bypass.
-4. **the mitigation itself was wrong** — Kubernetes shipped CVE-2026-126533's
-   ValidatingAdmissionPolicy with `resources: ["*"]`, missing subresources and
-   owner-reference edits, and corrected it to `["*/*"]` two days later. Anyone who applied
-   the first version has a policy that READS as remediated and is not.
+3. **the changelog omits a fix the artifact carries** — jackson-databind 2.23.1 DOES ship the
+   `#6563` / CVE-2026-150521 fix (the CNA's range reads `2.22.0 → fixed 2.23.1`, the source at
+   the tag is 9,793 bytes with `deserializeTypedFromArray` present against 7,784 and zero
+   occurrences on 2.23.0 / 2.21.9 / 2.22.4 / 2.18.12, and the published jar carries all four
+   overrides). **Only the changelog omits it** — this corrects a claim a prior run made from the
+   release note. Standing test:
+   `unzip -p <jar> …/AsDeductionTypeDeserializer.class | strings | grep -c deserializeTypedFromArray`
+   returns 1 on every fixed build and 0 on every other. **Read the jar, not the release note.**
+   What survives is the branch arithmetic: **2.22.x and 3.2.x get none of December's four fixes.**
+4. **the mitigation itself was wrong** — see point 2 above.
 5. **the fix exists only in a pre-release** — Debezium's Oracle connector emitted 289,939 of
-   300,000 rolled-back rows into Kafka on every stable line; both fixes are in 3.8.0.Beta1.
+   300,000 rolled-back rows into Kafka on every stable line; both fixes are in 3.8.0.Beta1/CR1.
 
-**With 1.38 GA landing today, mechanism 4 is live in your lane if you touch Kubernetes:
-establish what the GA artifacts actually contain, and whether the corrected policy text is
-what shipped.** More generally — for a date that is TODAY or has PASSED, the highest-value
-thing your lane can do is establish from the vendor's own surface what the state actually
-IS: did the tag publish, is the enforcement live, is the opt-out still reachable, what did
-the release actually contain. A vendor's retirement table may label its dates "earliest
-possible", so a date arriving is not the vendor asserting the change executed.
-**Do not restate a date; measure its consequence.**
+**AND THE INVERSE OF A STALE LISTING, also measured: a directory index that HIDES a fix build
+whose artifact serves 206, against a fabricated control that 404s.** Test the artifact, never the
+listing, and **always carry a fabricated control** so a 200 means something.
 
 **"A fix exists" has split into three answers, none of which reads as unpatched to a tool
-comparing your version against the project's newest tag:** *not on your line* (jackson
-2.22.x; psqlODBC 17.x; React Router 6; SvelteKit 2.x; Nuxt 3), *only commercially* (Spring
-Security's named 5.8.29 / 6.4.20 / 6.5.13 are not on Maven Central, which tops out at
-5.8.16 / 6.4.13 / 6.5.11), and *only in a later major* (.NET 8/9, EOL 2026-11-10, nothing
-from a 23-CVE drop carrying a CVSS 9.8 QUIC RCE). If your lane finds one of these, say
-which of the three it is — that is the sentence a reader acts on.
+comparing your version against the project's newest tag:** *not on your line* (jackson 2.22.x;
+psqlODBC 17.x; React Router 6; SvelteKit 2.x; Nuxt 3), *only commercially* (Spring Security's
+named 5.8.29 / 6.4.20 / 6.5.13 are not on Maven Central, which tops out at 5.8.16 / 6.4.13 /
+6.5.11), and *only in a later major* (.NET 8/9, EOL 2026-11-10, nothing from a 23-CVE drop
+carrying a CVSS 9.8 QUIC RCE). If your lane finds one of these, say which of the three it is —
+that is the sentence a reader acts on.
 
-**THE INTERPRETER FLOOR IS THE SILENT PIN.** `pip install -U <pkg>` on an older Python
-exits 0 one release *below* the floor that carries the fixes — measured on gpustack
-(Py3.10 → 2.3.0, floor 2.3.1), pymongo (4.18.3), `bigframes` (2.52.0), `deltalake` (1.6.6)
-and vLLM (0.31.0). When you report a fixed version, report the Python/JDK/Node floor that
-version requires, or the number is not actionable.
+**THE INTERPRETER FLOOR IS THE SILENT PIN.** `pip install -U <pkg>` on an older Python exits 0
+one release *below* the floor that carries the fixes — measured on gpustack (Py3.10 → 2.3.0,
+floor 2.3.1), pymongo (4.18.3), `bigframes` (2.52.0), `deltalake` (1.6.6) and vLLM (0.31.0).
+When you report a fixed version, report the Python/JDK/Node floor that version requires, or the
+number is not actionable.
 
-**Dated obligations, countdowns computed from 2026-12-16:**
+**Dated obligations, countdowns computed from 2026-12-17:**
 
-- **⚑ 45 days PAST (was 2026-11-01)** — GitLab CVE-2026-97229 (CVSS 10.0) KEV date EXPIRED — a passed KEV date converts to a TRIAGE obligation, not a discharged one.
-- **⚑ 36 days PAST (was 2026-11-10)** — Brotli CVE-2026-111497 KEV date EXPIRED — runtime-wide, scanner-blind (vendored copies do not appear in a lockfile).
-- **⚑ 34 days PAST (was 2026-11-12)** — GPUStack CVE-2026-102895 KEV (exploited, unauth admin on GPU clusters) EXPIRED — real clean floor 2.3.1; OSV says fixed 2.2.0, and pip on Py3.10 lands 2.3.0.
-- **⚑ 25 days PAST (was 2026-11-21)** — Apache Axis CVE-2026-90436 KEV EXPIRED — project retired, NO FIX WILL EVER EXIST; remediation is removal.
-- **⚑ 16 days PAST (was 2026-11-30)** — Oracle Secure Backup PHP2Shell pair — two KEV RCEs, no 18.1 fix; ~47 days past due as of this run.
-- **⚑ 9 days PAST (was 2026-12-07)** — Azure API Management CVE-2026-139934 KEV EXPIRED — Microsoft fixed the platform 2026-11-19 and states the fix does NOT invalidate previously exposed credentials: rotate.
-- **⚑ 4 days PAST (was 2026-12-12)** — .NET Framework CVE-2026-142748 KEV (unauthenticated RCE, ransomware-linked) EXPIRED.
-- **⚑ 3 days PAST (was 2026-12-13)** — TeamCity CVE-2026-136858 KEV EXPIRED — remediation is rotating every secret passed to affected builds and treating their artifacts as untrusted.
-- **⚑ 2 days PAST (was 2026-12-14)** — Vite CVE-2026-140097 KEV EXPIRED — NVD now Analyzed, primary CVSS 3.1 9.8. The fix is in rolldown, NOT in vite's own dist: `npm ls rolldown` is the discriminator.
-- **⚑ TODAY (2026-12-16)** — Kubernetes 1.38 GA (confirmed from the release branch).
-- **⚑ TOMORROW (2026-12-17)** — CockroachDB v25.2 LTS leaves maintenance support.
-- 2 days out (2026-12-18) — Microsoft Fabric: Copilot ON BY DEFAULT tenant-wide (settled from the Power BI blog RSS; the markup splits the date across tags, so strip tags before grepping).
-- 2 days out (2026-12-18) — Google Gemini TTS trio shutdown — a caller-side change is required, not just a model swap.
-- 7 days out (2026-12-23) — F5 AI Guardrails CVE-2026-144435 KEV due.
-- 7 days out (2026-12-23) — ClickHouse Cloud freezes all rollouts 2026-12-23 .. 2027-01-03.
-- 15 days out (2026-12-31) — Redshift ODBC 1.x end of support.
-- 15 days out (2026-12-31) — Gemini 3.8 Flash introductory pricing ends.
+- **⚑ 46 days PAST (was 2026-11-01)** — GitLab CVE-2026-97229 (CVSS 10.0) KEV date EXPIRED — a passed KEV date converts to a TRIAGE obligation, not a discharged one.
+- **⚑ 37 days PAST (was 2026-11-10)** — Brotli CVE-2026-111497 KEV date EXPIRED — runtime-wide, scanner-blind (vendored copies do not appear in a lockfile).
+- **⚑ 35 days PAST (was 2026-11-12)** — GPUStack CVE-2026-102895 KEV (exploited, unauth admin on GPU clusters) EXPIRED — real clean floor 2.3.1; OSV says fixed 2.2.0, and pip on Py3.10 lands 2.3.0.
+- **⚑ 26 days PAST (was 2026-11-21)** — Apache Axis CVE-2026-90436 KEV EXPIRED — project retired, NO FIX WILL EVER EXIST; remediation is removal.
+- **⚑ 17 days PAST (was 2026-11-30)** — Oracle Secure Backup PHP2Shell pair — two KEV RCEs, no 18.1 fix; the no-fix status is the obligation, not the date.
+- **⚑ 10 days PAST (was 2026-12-07)** — Azure API Management CVE-2026-139934 KEV EXPIRED — Microsoft fixed the platform 2026-11-19 and states the fix does NOT invalidate previously exposed credentials: rotate.
+- **⚑ 5 days PAST (was 2026-12-12)** — .NET Framework CVE-2026-142748 KEV (unauthenticated RCE, ransomware-linked) EXPIRED.
+- **⚑ 4 days PAST (was 2026-12-13)** — TeamCity CVE-2026-136858 KEV EXPIRED — remediation is rotating every secret passed to affected builds and treating their artifacts as untrusted.
+- **⚑ 3 days PAST (was 2026-12-14)** — Vite CVE-2026-140097 KEV EXPIRED — NVD now Analyzed, primary CVSS 3.1 9.8. The fix is in rolldown, NOT in vite's own dist: `npm ls rolldown` is the discriminator.
+- **⚑ 1 day PAST (was 2026-12-16)** — Kubernetes v1.38.0 GA was SCHEDULED for 2026-12-16 and had NOT published as of 14:32 UTC (stable.txt read v1.37.4, the v1.38.0 kubectl object 404'd). Establish what the artifacts say TODAY — and whether the corrected ValidatingAdmissionPolicy (`resources: ["*/*"]`) is what shipped.
+- **⚑ TODAY (2026-12-17)** — CockroachDB v25.2 LTS leaves maintenance support.
+- **⚑ TOMORROW (2026-12-18)** — Microsoft Fabric: Copilot ON BY DEFAULT tenant-wide (settled from the Power BI blog RSS; the markup splits the date across tags, so strip tags before grepping).
+- **⚑ TOMORROW (2026-12-18)** — Google Gemini TTS trio shutdown — a caller-side change is required, not just a model swap.
+- 6 days out (2026-12-23) — F5 AI Guardrails CVE-2026-144435 KEV due.
+- 6 days out (2026-12-23) — ClickHouse Cloud freezes all rollouts 2026-12-23 .. 2027-01-03.
+- 14 days out (2026-12-31) — Redshift ODBC 1.x end of support.
+- 14 days out (2026-12-31) — Gemini 3.8 Flash introductory pricing ends.
 
-Flag bar for this run: a hard deadline on or before **2026-12-30** (today + 14 days).
+Flag bar for this run: a hard deadline on or before **2026-12-31** (today + 14 days).
 
 ## What you are doing
 You are ONE research lane of 19. Produce ONE markdown brief for a working
@@ -410,7 +436,7 @@ produces this board's best findings; just state its OUTCOME, not its verdict.
 
 - `urgent` ONLY for a genuine ACT-NOW item: an actively-exploited or unpatched CVE on
   a stack a reader actually runs, OR a hard deadline within ~14 days (i.e. on or
-  before **2026-12-29**). A date that requires NOTHING of the reader (a GA, a billing
+  before **2026-12-31**). A date that requires NOTHING of the reader (a GA, a billing
   change, a conference) is NOT a deadline. A requirement already in force and
   blocking is past its deadline — that still counts.
 - `slow` = genuinely little or nothing happened in your lane.

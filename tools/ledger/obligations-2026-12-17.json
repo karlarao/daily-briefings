@@ -1,0 +1,78 @@
+[
+ [
+  "2026-11-01",
+  "GitLab CVE-2026-97229 (CVSS 10.0) KEV date EXPIRED — a passed KEV date converts to a TRIAGE obligation, not a discharged one."
+ ],
+ [
+  "2026-11-10",
+  "Brotli CVE-2026-111497 KEV date EXPIRED — runtime-wide, scanner-blind (vendored copies do not appear in a lockfile)."
+ ],
+ [
+  "2026-11-12",
+  "GPUStack CVE-2026-102895 KEV (exploited, unauth admin on GPU clusters) EXPIRED — real clean floor 2.3.1; OSV says fixed 2.2.0, and pip on Py3.10 lands 2.3.0."
+ ],
+ [
+  "2026-11-21",
+  "Apache Axis CVE-2026-90436 KEV EXPIRED — project retired, NO FIX WILL EVER EXIST; remediation is removal."
+ ],
+ [
+  "2026-11-30",
+  "Oracle Secure Backup PHP2Shell pair — two KEV RCEs, no 18.1 fix; the no-fix status is the obligation, not the date."
+ ],
+ [
+  "2026-12-07",
+  "Azure API Management CVE-2026-139934 KEV EXPIRED — Microsoft fixed the platform 2026-11-19 and states the fix does NOT invalidate previously exposed credentials: rotate."
+ ],
+ [
+  "2026-12-12",
+  ".NET Framework CVE-2026-142748 KEV (unauthenticated RCE, ransomware-linked) EXPIRED."
+ ],
+ [
+  "2026-12-13",
+  "TeamCity CVE-2026-136858 KEV EXPIRED — remediation is rotating every secret passed to affected builds and treating their artifacts as untrusted."
+ ],
+ [
+  "2026-12-14",
+  "Vite CVE-2026-140097 KEV EXPIRED — NVD now Analyzed, primary CVSS 3.1 9.8. The fix is in rolldown, NOT in vite's own dist: `npm ls rolldown` is the discriminator."
+ ],
+ [
+  "2026-12-16",
+  "Kubernetes v1.38.0 GA was SCHEDULED for 2026-12-16 and had NOT published as of 14:32 UTC (stable.txt read v1.37.4, the v1.38.0 kubectl object 404'd). Establish what the artifacts say TODAY — and whether the corrected ValidatingAdmissionPolicy (`resources: [\"*/*\"]`) is what shipped."
+ ],
+ [
+  "2026-12-17",
+  "CockroachDB v25.2 LTS leaves maintenance support."
+ ],
+ [
+  "2026-12-17",
+  "Databricks: accounts created on/after today on Enterprise tier (Premium on Azure) DENY every API request — users, service principals, Terraform, CI — until an admin adds context-based-ingress / IP-access-list / front-end private-connectivity rules (UI out of scope); and PAT/OAuth secrets created without an explicit lifetime now expire in 14 days. Existing accounts: 2027-03-15. Dry-run policy generation from 90 days of traffic starts today, and the vendor says a clean dry run does NOT guarantee the policies are complete."
+ ],
+ [
+  "2026-12-18",
+  "Microsoft Fabric: Copilot ON BY DEFAULT tenant-wide (settled from the Power BI blog RSS; the markup splits the date across tags, so strip tags before grepping)."
+ ],
+ [
+  "2026-12-18",
+  "Google Gemini TTS trio shutdown — a caller-side change is required, not just a model swap."
+ ],
+ [
+  "2026-12-18",
+  "vCenter CVE-2026-123903 KEV due — unauthenticated vmdir authentication bypass, catalogued 2026-12-15 with forensicTriage: Yes (a three-day clock). Falls BETWEEN lanes rather than inside one; do not let it drop through a dedup boundary."
+ ],
+ [
+  "2026-12-23",
+  "F5 AI Guardrails CVE-2026-144435 KEV due."
+ ],
+ [
+  "2026-12-23",
+  "ClickHouse Cloud freezes all rollouts 2026-12-23 .. 2027-01-03."
+ ],
+ [
+  "2026-12-31",
+  "Redshift ODBC 1.x end of support."
+ ],
+ [
+  "2026-12-31",
+  "Gemini 3.8 Flash introductory pricing ends."
+ ]
+]

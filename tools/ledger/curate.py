@@ -27,21 +27,22 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "silently drops documents from $or queries",
-    "CVSS 9.9 Oracle Text flaw reachable",
-    "unauthenticated XML Database RCE at CVSS 9.8",
-    "Idunno.AntiCsrf",
-    "savepoint rollback can commit a transaction while dropping writes",
-    "MinLZ compression can silently corrupt blocks on non-amd64",
-    "Cloud SQL for PostgreSQL's newest published minors",
-    "PGDG apt still ships TimescaleDB 2.32.0",
-    "advisory version bounds are drawn from a numbering space",
-    "Mongoose 8 cannot reach any of their fixes",
-    "deny all API access from 2026-12-17",
-    "PAT or OAuth secret created without a lifetime expires after 14 days",
-    "had not published at 14:32 UTC on its own GA day",
-    "December Next.js advisories 404 in OSV",
-    "Cortex Agent request gets a sandbox",
+    "PgBouncer 1.26.2 fixes ten CVEs",
+    "Debian carries no fix for any of the ten PgBouncer",
+    "An OSV query for pgbouncer on Ubuntu 24.04 LTS returns zero records",
+    "Apache Tomcat CVE-2023-45648 entered CISA KEV on 2026-12-16",
+    "CISA added Next.js CVE-2025-29927 to KEV",
+    "Next.js 14.x is terminal",
+    "Argo CD 3.6.7, 3.5.13 and 3.4.19 fix a CVSS 9.9",
+    "deny all API access until an admin adds allow rules",
+    "MLflow 3.13.1 shipped today",
+    "A Mongoose 8 application cannot reach any fix",
+    "Oracle Secure Backup's PHP2Shell patch covers only",
+    "DuckDB 1.5.6, the newest build on the supported 1.5 line",
+    "GCP-2026-095 still carries the superseded",
+    "Kubernetes v1.38.0",
+    "Microsoft's Learn documentation dates the same flip",
+    "jackson-databind's December fix skipped the middle maintenance branches",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -60,9 +61,7 @@ EXCLUDE_CHANGED = [
 ]
 
 EXCLUDE_ONGOING = [
-    "2026-12-18 (2 days): gemini-3.1-flash-tts-preview",
-    "GPUStack CVE-2026-102895 KEV date expired 2026-11-12",
-    "2026-12-13 (3 days PAST) — CISA KEV due date for TeamCity",
+
 ]
 
 
@@ -74,18 +73,18 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "Microsoft Copilot in Power BI and Fabric becomes on by default",
-    "trino-storage connector has no fix and never will",
-    "GPUStack 2.3.1 remains the only clean build",
-    "Vite CVE-2026-140097 is now NVD-Analyzed",
-    "TeamCity CVE-2026-136858's CISA KEV date expired",
-    "PAST, 48 days: CISA KEV remediation for CVE-2026-109618",
-    "DuckDB 2.0.1 LTS (2026-11-20) carries the Brotli KEV fix",
-    "Three Gemini TTS preview models shut down 2026-12-18",
-    ".NET Framework CVE-2026-142748 is fixed in the December 2026 updates",
-    "react-native-webview CVE-2026-130590 has no fix in any published release",
-    "Helm resolves $ref in a chart's",
-    "CVE-2026-124275: a CRD whose",
+    "Three Gemini TTS preview models stop serving",
+    "Microsoft Copilot in Power BI and Fabric switches on by default",
+    "Opening a Snowflake App Runtime app now requires USAGE",
+    "Redshift locks a database user after 5 consecutive failed",
+    "CVE-2026-127506 (CVSS 9.9, Oracle Text)",
+    "GPUStack 2.3.1 on Python 3.11-3.12 is the only clean build",
+    "Google Play holds earnings globally",
+    "Vite CVE-2026-140097's fix ships inside rolldown",
+    "CVE-2026-64849, an unauthenticated full-read SSRF in MLflow",
+    "AMD will never fix CVE-2026-74127",
+    ".NET Framework CVE-2026-142748 is a CVSS 9.8",
+    "TeamCity CVE-2026-136858 lets an unauthenticated attacker",
 ]
 
 
