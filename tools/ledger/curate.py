@@ -27,22 +27,23 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
+    "Next.js CVE-2025-29927 KEV clock expires 2026-12-19 with forensic triage required",
+    "Argo CD CVE-2024-37152 KEV clock expires 2026-12-19",
+    "Apache httpd CVE-2024-38474 KEV clock expires 2026-12-19",
     "PgBouncer 1.26.2 fixes ten CVEs",
-    "Debian carries no fix for any of the ten PgBouncer",
-    "An OSV query for pgbouncer on Ubuntu 24.04 LTS returns zero records",
-    "Apache Tomcat CVE-2023-45648 entered CISA KEV on 2026-12-16",
-    "CISA added Next.js CVE-2025-29927 to KEV",
-    "Next.js 14.x is terminal",
-    "Argo CD 3.6.7, 3.5.13 and 3.4.19 fix a CVSS 9.9",
-    "deny all API access until an admin adds allow rules",
-    "MLflow 3.13.1 shipped today",
-    "A Mongoose 8 application cannot reach any fix",
-    "Oracle Secure Backup's PHP2Shell patch covers only",
-    "DuckDB 1.5.6, the newest build on the supported 1.5 line",
-    "GCP-2026-095 still carries the superseded",
-    "Kubernetes v1.38.0",
-    "Microsoft's Learn documentation dates the same flip",
-    "jackson-databind's December fix skipped the middle maintenance branches",
+    "The fix for the three unauthenticated 8.7s is 8.0.40 / 7.0.50",
+    "Apache Polaris discloses six authorization and validation CVEs",
+    "Debezium's Oracle connector emitted the rows of a multi-row INSERT that was rolled back",
+    "vLLM's --root-path prefix match bypassed",
+    "GPUStack's clean floor is 2.3.1",
+    "Network access controls are now required for all API access",
+    "jackson-databind 2.22.4 is above the patched 2.21.10",
+    "Google's deprecations table dates all three preview Gemini TTS models",
+    "Kubernetes v1.38.0 is published",
+    "Safari 27.3 shipped 2026-12-14 and flipped 24 web platform features",
+    "Chrome stable 159.0.8154.107 shipped 236 security fixes",
+    "A 32 GB DDR5-4800/5600 RDIMM is quoted at $1,365",
+    "p7-verarubin.88xlarge has 600 Gbps of network and no EFA",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -57,11 +58,22 @@ PICKS = [
 # 2026-10-23, when 3 of 7 `changed` rows were of this shape. Substring match,
 # same convention as EXCLUDE_ONGOING; resolve fragments with derive_lists.py.
 EXCLUDE_CHANGED = [
-
+    "Vite CVE-2026-140097 KEV expired.",
 ]
 
 EXCLUDE_ONGOING = [
-
+    "Redshift patch 208 released 2026-12-14, cluster version 1.0.613398",
+    "SHOW TABLES reports Glue Iceberg tables as ICEBERG TABLE",
+    "Rolling out now (patch 208) — 16 Text/OpenCSV external-table scan changes",
+    "Ten of GPUStack 2.3.1's eleven security fixes are invisible",
+    "CVE-2026-102895 (GPUStack, CVSS 9.8, CISA KEV, exploited",
+    "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances went GA",
+    "four CISA KEV remediation dates in this lane expire",
+    "Tomcat's own advisory still tells you to switch to TLS 1.2",
+    "The fix for both Apple KEV entries shipped in iOS 15.5",
+    "TODAY (2026-12-18) — vCenter CVE-2026-123903 KEV due; fixed in 9.1.2 / 9.0.2.0300",
+    "The KEV entry's requiredAction cites BOD 22-01",
+    "Apache Druid 39.0.0 requires Java 25",
 ]
 
 
@@ -73,18 +85,13 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "Three Gemini TTS preview models stop serving",
-    "Microsoft Copilot in Power BI and Fabric switches on by default",
-    "Opening a Snowflake App Runtime app now requires USAGE",
-    "Redshift locks a database user after 5 consecutive failed",
-    "CVE-2026-127506 (CVSS 9.9, Oracle Text)",
-    "GPUStack 2.3.1 on Python 3.11-3.12 is the only clean build",
-    "Google Play holds earnings globally",
-    "Vite CVE-2026-140097's fix ships inside rolldown",
-    "CVE-2026-64849, an unauthenticated full-read SSRF in MLflow",
-    "AMD will never fix CVE-2026-74127",
-    ".NET Framework CVE-2026-142748 is a CVSS 9.8",
-    "TeamCity CVE-2026-136858 lets an unauthenticated attacker",
+    "Oracle Text CVE-2026-127506 (CVSS 9.9)",
+    "Patch 208 locks a database user automatically after 5 consecutive failed password logins",
+    "ClickHouse Cloud freezes all rollouts through 2027-01-03 inclusive",
+    "Apache Tomcat CVE-2023-45648 KEV clock expires 2026-12-19",
+    "CVE-2022-26771 and CVE-2022-32793 are in CISA KEV with a remediation date of 2026-12-19",
+    "Microsoft Copilot in Power BI and Fabric flips on by default tenant-wide",
+    "vCenter CVE-2026-123903 KEV is due TODAY (2026-12-18) and is fixed in 9.1.2",
 ]
 
 
