@@ -27,23 +27,24 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "Next.js CVE-2025-29927 KEV clock expires 2026-12-19 with forensic triage required",
-    "Argo CD CVE-2024-37152 KEV clock expires 2026-12-19",
-    "Apache httpd CVE-2024-38474 KEV clock expires 2026-12-19",
-    "PgBouncer 1.26.2 fixes ten CVEs",
-    "The fix for the three unauthenticated 8.7s is 8.0.40 / 7.0.50",
-    "Apache Polaris discloses six authorization and validation CVEs",
-    "Debezium's Oracle connector emitted the rows of a multi-row INSERT that was rolled back",
-    "vLLM's --root-path prefix match bypassed",
-    "GPUStack's clean floor is 2.3.1",
-    "Network access controls are now required for all API access",
-    "jackson-databind 2.22.4 is above the patched 2.21.10",
-    "Google's deprecations table dates all three preview Gemini TTS models",
-    "Kubernetes v1.38.0 is published",
-    "Safari 27.3 shipped 2026-12-14 and flipped 24 web platform features",
-    "Chrome stable 159.0.8154.107 shipped 236 security fixes",
-    "A 32 GB DDR5-4800/5600 RDIMM is quoted at $1,365",
-    "p7-verarubin.88xlarge has 600 Gbps of network and no EFA",
+    "TODAY, 2026-12-19: Next.js CVE-2025-29927 CISA KEV deadline",
+    "Node.js 26.15.1 fixes CVE-2026-143945",
+    "Eighteen KEV entries carry today's due date",
+    "Fifteen of the 22 CVEs CISA added on 16 Dec",
+    "Cluster API Provider Azure published four multi-tenant credential-theft CVEs",
+    "Debezium's MySQL connector forwards arbitrary database",
+    "Network access controls are now required for all Databricks API access",
+    "DuckDB 1.5.6 still ships the unpatched Brotli decoder",
+    "MongoDB 8.0.40 and 7.0.50 carry the three unauthenticated CVSS 8.7 fixes",
+    "Oracle builds MRPs and CSPUs only for the current Release Update and RU-1",
+    "Universal Core drivers do not implement OCSP",
+    "runc 1.6.1 fixes CVE-2026-151720",
+    "LangChain's PIIMiddleware wrote unredacted PII into checkpoints",
+    "Vite 8.1.6 and 8.1.7 ship byte-identical dist",
+    "Patroni 5.0.0 may drop logical replication slots",
+    "Redis shipped four security fixes on 8 Dec with zero CVE ids",
+    "Micron is sold out of HBM for all of calendar 2027",
+    "Fabric on-demand billing ships in preview with an F0 zero-provisioned SKU",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -62,18 +63,7 @@ EXCLUDE_CHANGED = [
 ]
 
 EXCLUDE_ONGOING = [
-    "Redshift patch 208 released 2026-12-14, cluster version 1.0.613398",
-    "SHOW TABLES reports Glue Iceberg tables as ICEBERG TABLE",
-    "Rolling out now (patch 208) — 16 Text/OpenCSV external-table scan changes",
-    "Ten of GPUStack 2.3.1's eleven security fixes are invisible",
-    "CVE-2026-102895 (GPUStack, CVSS 9.8, CISA KEV, exploited",
-    "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances went GA",
-    "four CISA KEV remediation dates in this lane expire",
-    "Tomcat's own advisory still tells you to switch to TLS 1.2",
-    "The fix for both Apple KEV entries shipped in iOS 15.5",
-    "TODAY (2026-12-18) — vCenter CVE-2026-123903 KEV due; fixed in 9.1.2 / 9.0.2.0300",
-    "The KEV entry's requiredAction cites BOD 22-01",
-    "Apache Druid 39.0.0 requires Java 25",
+
 ]
 
 
@@ -85,13 +75,19 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "Oracle Text CVE-2026-127506 (CVSS 9.9)",
-    "Patch 208 locks a database user automatically after 5 consecutive failed password logins",
-    "ClickHouse Cloud freezes all rollouts through 2027-01-03 inclusive",
-    "Apache Tomcat CVE-2023-45648 KEV clock expires 2026-12-19",
-    "CVE-2022-26771 and CVE-2022-32793 are in CISA KEV with a remediation date of 2026-12-19",
-    "Microsoft Copilot in Power BI and Fabric flips on by default tenant-wide",
-    "vCenter CVE-2026-123903 KEV is due TODAY (2026-12-18) and is fixed in 9.1.2",
+    "Argo CD CVE-2024-37152 KEV remediation is due today",
+    "Tomcat CVE-2023-45648 KEV deadline is today",
+    "Apache httpd CVE-2024-38474's KEV entry carries forensicTriage",
+    "The Apple KEV pair due today has two different fix builds",
+    "F5 AI Guardrails and Red Team SSRF CVE-2026-144435 is KEV'd",
+    "ClickHouse Cloud freezes all rollouts 2026-12-23 to 2027-01-03, inclusive",
+    "Redshift ODBC 1.x end of support lands 2026-12-31",
+    "Microsoft Copilot in Power BI and Fabric is on by default from 2026-12-18",
+    "CVE-2026-127507 takes over Oracle XML Database unauthenticated at CVSS 9.8",
+    "PgBouncer 1.26.2 fixes ten CVEs",
+    "GPUStack CVE-2026-102895 is 37 days past",
+    "parquet-rs writes bloom filters in plaintext",
+    "jackson-databind's polymorphic-deduction gadget path",
 ]
 
 
