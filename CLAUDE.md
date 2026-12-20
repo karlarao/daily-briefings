@@ -24713,8 +24713,15 @@ grepping the newest headings off disk — **nineteen runs of evidence that this 
 `privacy_check.py`): the live set is on `origin/claude/great-clarke-gs9z3g`, so **stage tooling from
 yesterday's branch, not from main** — and after staging, grep it for the thing yesterday's note claims
 is in it. All 13 module selftests green before use. `tools/watchdog.sh` found its own tasks dir and
-reported 19 live / 0 parked throughout. `privacy_check` run the documented way (from the staged copy —
-it is not on gh-pages): **no lens content, no artifact id, exit 0**. The lens was built only in the
+reported 19 live / 0 parked throughout. **`privacy_check.py` run BARE reports a clean bill over nothing** — it takes staged paths on
+stdin, and the documented invocation is
+`git diff --cached --name-only -z | python3 tools/privacy_check.py --stdin0`. Run without the
+pipe it prints `0 staged path(s), no lens content, no artifact id` and exits 0, which reads
+exactly like a pass. Caught today by noticing the path count was 0 against two files I had just
+staged. **Read the count in that line, not the exit code.** Run the documented way: **2 staged
+paths, no lens content, no artifact id, exit 0**; the staged diff was also grepped by hand for
+the artifact id and the lens markers (0 hits). It is not on gh-pages, so it runs from the staged
+copy. The lens was built only in the
 session scratchpad.
 
 **Scope, stated plainly:** 159 refreshes Today's Read on all four chairs, Since yesterday, Event
