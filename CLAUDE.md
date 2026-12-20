@@ -24518,3 +24518,208 @@ afterwards (one "parked" agent had completed twelve minutes earlier) — **do no
 age alone.** `privacy_check` run the documented way: **no lens content, no artifact id, exit 0**; the two
 `09c4a354` hits in the repo are prior notes quoting the grep string while reporting zero. The lens was
 built only in the session scratchpad.
+
+## Run findings 2026-12-20 (edition 159)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:17 EST, briefs in by ~10:35, dashboard pushed `968d704` with the Pages **`deploy` job
+`success` at 14:41:52Z** (~45s after the push, no re-trigger), lens published as **Version 126**
+(`1797778369-b3a7`). **~4,295k run tokens**, 673 items, **11 urgent lanes** (the 8-run low),
+dashboard 718,199 bytes.
+
+### THE LEAD: "are we patched?" came apart from every tool that answers it, three ways in one day
+
+Eleven lanes each measured their own instance, and the three mechanisms are distinct:
+- **The named fix and the installable fix are different objects.** PgBouncer patched ten CVEs
+  upstream in five days (CNA 9.1 / 9.8 / 9.9, two `automatable: yes`) while **Debian bookworm and
+  trixie list no fixed package and every Ubuntu LTS reads "Needs evaluation" at priority Medium** —
+  a six-point CNA-vs-distro spread on a component with no NVD primary score. MongoDB's December
+  advisory names **8.0.39 / 7.0.49**, which 403 *byte-identically to a fabricated control*, while
+  nineteen other CVEs in the same batch correctly name the installable 8.0.40. Spring Framework
+  CVE-2026-123897's fix is a commercial artifact on every line below 7.0 — `spring-core` 6.2.22
+  404s at exactly 554 bytes, identical to a fabricated 6.2.99.
+- **The advisory database does not have the advisory.** `next@15.5.29` and `next@16.5.1` return
+  **zero rows from npm's own bulk endpoint** — the one `npm audit` reads — five days after Vercel
+  named them affected by eight advisories. OSV holds none of the ten December LiteLLM advisories
+  against a package whose 85 older records are all present, and **zero records for the entire
+  `sigs.k8s.io/cluster-api*` family** behind a CVSS 9.9 credential-theft chain.
+- **The interpreter floor moved on a backport.** `pip install -U` exits 0 one release below the fix
+  on Python 3.10 for pymongo, `google-cloud-bigquery`, `snowflake-cli` and GPUStack — and
+  `snowflake-connector-python` **4.8.1, the 4.x build whose only purpose is carrying a security fix
+  to the old line, raised its own floor to 3.11**. A backport that moves the interpreter floor
+  defeats the only thing a backport is for.
+
+### The severity gate failed in BOTH directions on the same day
+
+A federal deadline three days out attaches to **WhatsApp CVE-2026-23871 at CVSS 3.5 Low** with no
+NVD primary score, so every gate in common use filters it out — while **.NET Framework
+CVE-2026-142748** (9.8, `knownRansomwareCampaignUse: Known`, 8 days past due) and **Oracle's 9.8 XML
+Database takeover** both carry *secondary-only* scores a `type=Primary` filter reads as unrated.
+Argo CD is NVD 7.5 *above* its CNA's 5.3; Grafana is NVD 6.1 *below* its CNA's 7.6. **The only
+triage input that survived contact everywhere is membership in KEV, which is a boolean.**
+
+### Five lanes re-measured one boolean and the board's reading held 4–1
+
+The 12-19 edition recorded Argo CD CVE-2024-37152's `forensicTriage` flag as `No`. Today Platform &
+DevOps, AI App Dev, Frontend and Cloud DW Challengers each read `No` (and `Yes` on the Next.js
+entry); **the Oracle lane read `Yes`**. The edition records the disagreement rather than dropping the
+outlier, because the entire point of that row is that a one-byte field decides whether a triage
+obligation exists. **Six independent reads of one boolean is the most corroboration any field on this
+board has carried** — and the lesson is that the way to get it is to put the claim in SHARED_RULES
+where 19 stateless lanes will each check it. Fifth consecutive run where a lane corrected or
+confirmed my own premise.
+
+### Corrections that were NOT needed — which is itself the finding
+
+I drafted five corrections and **four were already on the board**: Argo CD's NVD 7.5 primary (ed.
+158), DuckDB's vendored `version.h` reporting 1.1.0 on the patched build too (12-10, by symbol at
+four tags), the Gemini Flash-line repricing framing (12-04), and the Databricks credential wall's
+scope as *accounts created on or after 2026-12-17* (12-19). The Grafana row's prose already carried
+the correct **CVE-2025-4123**; only the key slug reads `grafana-4123-…`. **Check the board before
+drafting a correction** — the 09-17 rule, now holding for the third consecutive run. The one genuine
+correction was a **count**: the Node December row said *three* incomplete fixes and named three; App
+Dev measured **eight**, plus a ninth existing *because of* a prior hardening change, with eleven of
+the seventeen in TLS/mTLS identity.
+
+### Lens mechanics (edition 159) — four module-API traps, all new
+
+**All 21 guards green: 21 PASS / 0 FAIL**, guard 5 at **698 cited units with zero uncited (27th
+consecutive edition)**, `assert_table_shape` 10 tables, `assert_ledger_markup` 0 defects, exactly one
+`</body></html>`. Four traps cost a cycle each and none is in the 12-19 list:
+1. **`merge_parent` returns `(carried, dropped, keys)` — a REPORT, not a ledger.** It mutates the
+   ledger in place. `L = G.merge_parent(...)` silently replaces the ledger with a tuple.
+2. **`merge_parent` undoes an event retirement unless you pass `drop_events_before`.** It faithfully
+   carries every parent key forward, including rows you just retired for a passed date. Caught by
+   `events_table.facts` reporting `past: 4` — the retirement had been silently reverted. The guard
+   that actually detects this is reading `facts`, not the row count.
+3. **`rewrite_pov_meta` holds ONLY the eight chair-flipped viewids** and raises on anything else.
+   Passing the full 15-entry `nav_meta` is an error, and the raise is the guard behaving correctly —
+   compare the 09-20 defect, where a check written against the wrong shape matched nothing and
+   passed.
+4. **`events_table.render` returns `(html, shown_count)`** — one of two functions in the toolkit that
+   returns a pair (`assert_page_link_coverage` is the other); everything else takes a value and
+   returns one.
+
+**`retired_events` holds FULL ROW DICTS on this board (190 of them), not bare keys.** Appending
+strings broke the shape and would have lost the retired rows' prose, which a later edition needs to
+resolve a prior-edition diff. **And `assert_alias_safe` correctly flagged the four retirements as
+"parent keys vanished"** — a row retired for a passed date leaves by an explicit rule rather than by
+omission, so the fix is to scope the parent set to exclude keys recorded in `retired_events`, never
+to drop the check for `events`.
+
+**A self-written assertion was the wrong assertion, not the wrong content.** My first povContent
+check rejected `vs edition 158`, which is a correct and intended backward reference — the same class
+the `_BACKREF` whitelist exists for. Narrowed to the self-identity chip shape
+(`edition 158 &middot; 2026-12-19`) plus a bare parent-date check.
+
+**Ledger: events 55 → 53 (+2 new, −4 retired), patch 357 → 361 (+4 new), retired_events 190 → 194,
+no-fix register 98 → 101.** All four new patch rows are no-fix for some population: PgBouncer (no
+distro package), Spring Framework (commercial artifact), httpd's standalone `mod_http2` (newest tag
+v2.0.42 is itself named affected) and **65 reproduced `iceberg-core` defects, 29 of them data- or
+state-safety, with no CVE id and no fix**. claims / ownclaims / promises / gaps / benchmarks /
+buildbets / skills all **+0** — no competitor shipped a perf or price claim; the day was patch
+reachability end to end, and the edition says so on its face.
+
+**Output is 9,600 characters SMALLER than the parent, fully accounted:** v-wn −4,275 (ed. 158's
+Since-yesterday covered 11 corrections, this one covers 1 + 7 enrichments), v-events −3,655 (four
+large rows retired against two added), v-patch −6,316 (radar capped at 28 and today's 28 are
+different rows), povContent −15,469 (shorter chair bodies), against embedded ledger +19,645 and
+v-longitudinal +501.
+
+### Ledger, card and flags
+
+**673 items, 214 carried = 31.8% match rate**, tally guard bumped 214 and **guarded 0**, dictionary
+77,647 → 78,106. `apply_harness_tokens` was not needed: **the extractor's per-lane figures matched
+the harness exactly for all 19 lanes (4,295,644)**, fourth consecutive run. `curate.py`'s fatal "pin
+not found" did not fire; all 18 picks and all 13 pins landed. Final card: **18 new (+374 more), 12
+changed, 14 ongoing**, `[src]` **44 of 44** after six hand-attached links, each reused from a URL the
+same brief already cited.
+
+**`derive_lists.py` again earned its place: nine intended "new" picks resolved to CARRIED rows** —
+PgBouncer, GPUStack, DuckDB 1.5, the ClickHouse freeze, Redshift patch 208, WhatsApp, Chrome, Node
+and Fabric on-demand were all `ongoing`, and printing any of them under "🆕 New" would have been
+false. **One editorial dedupe needed a hand:** the F5 CVE-2026-144435 KEV deadline rendered twice
+(AI App Dev and Platform & DevOps both claimed it, the 061-style overlap), and **substring exclusion
+cannot separate them because the short row is a prefix of the long one** — so the duplicate was
+dropped by hand rather than via `EXCLUDE_ONGOING`, keeping the wording that names the fix build.
+
+**Flag calibration: 11 urgent, 11 distinct stories** — the lowest of the last eight runs against a
+14-run mean of 14.5 (series: 14, 13, 15, 14, 15, 14, 13, 11). Audited one at a time; all 11 pass.
+**Eight lanes held `ok` while carrying real CVEs and each wrote out why**: Oracle (a 9.8 CSPU CVE
+with `exploitation: none` and a five-day-old patch), BigQuery (both CVEs patched platform-side in
+October, no customer action), Snowflake (zero KEV entries, both CNA CVEs with published fixes),
+Fabric (one Synapse XSS with `Customer Action Required: No`), Open Formats (65 reproduced defects but
+no exploitation and documented mitigations), Database Hardware (no hardware CVE touching a DB server
+in the window), AI Daily (no CVE at all in 48h), NL2SQL (one unfixed `vanna` SQLi, not in KEV,
+remediation is access control). **A quieter day by volume that is not quieter by consequence.**
+
+### Security sweep: negative for a 17th consecutive run, with the baseline byte-exact
+
+The Redshift lane reproduced the full matrix — `behavior-changes.html` at **52,632 md / 82,141 HTML**
+and `cluster-versions.html` at **147,808 / 241,295**, byte-identical to the 12-19 figures on all four
+— with five markers × four files = **20 zeros**, a live positive control (clickhouse.com: `llms.txt`
+×5, `SKILL.md` ×1, `data-agent-docs-index` ×1) and a **fabricated-marker control returning zero
+across all five files**. One refinement to the standing note: **the literal string `## Agent
+Instructions` returned ZERO on `clickhouse.com/docs/cloud/release-status` today** while the hidden
+documentation-index half (`data-agent-docs-index` inside `sr-only`) was present — the imperative
+payload rides in the generator-config JSON array whether or not the heading renders, **so grepping
+for the heading alone will miss it**. Also re-measured: `docs.aws.amazon.com`'s soft-404 is **HTTP
+302 at 273 bytes** without `-L` and **HTTP 200 at 2,319 bytes** with it — the standing note and its
+"obsolete" successor describe the same negative, differing only in whether redirects are followed.
+
+**The hidden-directive pattern is a docs-platform default measured on eight hosts**, and
+`learn.microsoft.com` inverts it: the `llms.txt` pointer sits in `visually-hidden` + `aria-hidden`
+markup **only in the HTML a human loads and is absent from the markdown served to agents** (72,573 B
+with the pointer ×1 vs 21,505 B with zero). `mongodb.com/docs` ships `hiddenDirective` hidden from a
+sighted reader but **exposed to assistive technology**; `docs.snowflake.com` promotes an `sr-only`
+aside into a **visible blockquote in the markdown variant**, present in 16 of 19 `.md` pages;
+`developer.android.com` serves it only in `.md.txt` and **per-section rather than host-wide**.
+**No lane fetched an `llms.txt`, loaded a skill file, contacted an MCP server, or ran anything a page
+suggested.**
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS for a **41st consecutive week** (re-probed three paths, all
+403 at exactly 1,450 bytes), so the Oracle Performance channel remains a structural gap and the brief
+says so on its face; Connor McDonald carried the lane via WebFetch (429s to curl, the documented
+inversion). **`mikedietrichde.com` failed all three ways today** — curl HTTP/2 `PROTOCOL_ERROR`,
+`--http1.1` empty reply, WebFetch empty body. New and useful: **Android security-bulletin URLs gained
+a year directory in 2026** (`/bulletin/2026/2026-12-01` serves; the flat 2025-style form is a hard
+404 at 110,304 bytes), and the `.md.txt` variant on that host is an honest 404 rather than the
+documented soft-404. **A patch-level string no longer identifies which bulletin you have:** the
+December ASB (2026-12-05, 21 CVEs) and the Android 17 QPR2 notes (2026-12-01, 85 CVEs) share **zero**
+CVEs, so a device reading `2026-12-01` is fully patched against one set and entirely unpatched
+against the other. `repo1.maven.org` 429s are **interleaved rather than threshold-based** — a 404
+from that host is trustworthy, a 429 is not. `api.spring.io/projects/<p>/generations` is the only
+readable source for Spring OSS-vs-enterprise support dates; the human-facing page returns "No
+generations data available" to an automated client.
+
+### Hook diagnostic and branch state
+
+`/tmp/claude-artifact-hook.log` holds exactly **4 records** — `list`, `read` with `path`, the plain
+`read` a republish requires, and the publish — **all `PreToolUse`, zero `PermissionRequest`, all
+`mode=auto`**. `/tmp/claude-bash-hook.log` holds **796** records, 406 `allow` / 390 `pass`, same
+shape. **Artifact hook clean for the 16th consecutive unattended run.** The 09-16 republish sequence
+held again: **`read` with `path` to stage and build → plain `read` on the URL → publish**, and the
+plain read returned version id `1797692217-1cab`, the same version the staged copy came from, which
+is the cheap proof nobody published underneath the build. `git ls-remote --heads` returned nothing
+for the designated `claude/great-clarke-320n4l`, so it was created from
+`origin/claude/great-clarke-gs9z3g` (12-19) and verified a descendant of `origin/main` — **eighteen
+runs of evidence that checking `ls-remote` first is mandatory.** The CLAUDE.md in this session's
+context again ended at **2026-09-21** while the live gh-pages copy ended at 158, so the run opened by
+grepping the newest headings off disk — **nineteen runs of evidence that this is mandatory.**
+**`tools/ledger/` and `tools/lens/` on `origin/main` are STALE again** (main has no `SHARED_RULES.md`,
+`derive_lists.py`, `countdowns.py`, `events_table.py`, `patch_radar.py`, `probe_board.py` or
+`privacy_check.py`): the live set is on `origin/claude/great-clarke-gs9z3g`, so **stage tooling from
+yesterday's branch, not from main** — and after staging, grep it for the thing yesterday's note claims
+is in it. All 13 module selftests green before use. `tools/watchdog.sh` found its own tasks dir and
+reported 19 live / 0 parked throughout. `privacy_check` run the documented way (from the staged copy —
+it is not on gh-pages): **no lens content, no artifact id, exit 0**. The lens was built only in the
+session scratchpad.
+
+**Scope, stated plainly:** 159 refreshes Today's Read on all four chairs, Since yesterday, Event
+Horizon, Patch-Risk Radar, Longitudinal, the embedded ledger and all seven identity sites. Claim
+Watch, Mirror, Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker,
+Build Radar, Skills Radar and Vendor Dossiers **carry forward from ed. 158** — `claims[]` did not grow
+at all. **The quarterly Skills/Build re-rank across all four chairs is due 2027-01-01 — 12 days out,
+and the next run can do it in the same pass.**
