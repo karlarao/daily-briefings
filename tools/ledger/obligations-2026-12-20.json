@@ -1,0 +1,178 @@
+[
+ [
+  "2026-11-01",
+  "GitLab CVE-2026-97229 (CVSS 10.0) KEV date EXPIRED — a passed KEV date converts to a TRIAGE obligation, not a discharged one."
+ ],
+ [
+  "2026-11-04",
+  "React Native WebView CVE-2026-130590 — a no-reachable-fix whose boundary is that the project's NEWEST release is still the last affected one."
+ ],
+ [
+  "2026-11-10",
+  "Brotli CVE-2026-111497 KEV EXPIRED — runtime-wide and scanner-blind: vendored copies never appear in a lockfile."
+ ],
+ [
+  "2026-11-11",
+  "Node CVE-2026-123864 heap leak of TLS private keys — remediation is ROTATE, not upgrade; an upgrade does not un-leak a key."
+ ],
+ [
+  "2026-11-12",
+  "GPUStack CVE-2026-102895 KEV (exploited, unauth admin on GPU clusters) EXPIRED — real clean floor 2.3.1; OSV says 2.2.0 and pip on Py3.10 lands 2.3.0."
+ ],
+ [
+  "2026-11-17",
+  "Arrow Flight SQL JDBC driver silently dropped TLS for server certs on JDK17 — a behaviour change with NO CVE id."
+ ],
+ [
+  "2026-11-21",
+  "Apache Axis CVE-2026-90436 KEV EXPIRED — project retired, NO FIX WILL EVER EXIST; remediation is removal."
+ ],
+ [
+  "2026-11-23",
+  "Apache Roller CVE-2026-129448 KEV (unauth deserialization via XML-RPC) EXPIRED — the identifier defect is the part that bites a scanner."
+ ],
+ [
+  "2026-11-24",
+  "moby/sys/user CVE-2026-135844 is an INCOMPLETE FIX and scanner-invisible — the module path is not what a lockfile names."
+ ],
+ [
+  "2026-11-25",
+  "Airbyte platform + nine connector images tampered on Docker Hub (credential exfil) — remediation is rotation and image provenance, not a version bump."
+ ],
+ [
+  "2026-11-26",
+  "MONAI Label CVE-2026-133968 KEV (path traversal) EXPIRED — floor 0.8.8."
+ ],
+ [
+  "2026-11-27",
+  "iceberg-go 0.8.0 ships FOUR documented known issues including data loss, disclosed in the VOTE thread only — in no release note."
+ ],
+ [
+  "2026-11-30",
+  "Oracle Secure Backup PHP2Shell pair — two KEV RCEs, no 18.1 fix; the no-fix status is the obligation, not the date."
+ ],
+ [
+  "2026-11-30",
+  "Databricks Genie one-MCP beta EOL — a passed vendor EOL that no release note records; confirm whether it executed."
+ ],
+ [
+  "2026-12-01",
+  "Google Play Japan PSA authorization — an unanswered PSA holds GLOBAL earnings, not Japan's."
+ ],
+ [
+  "2026-12-02",
+  "Django CVE-2026-132092 ORM SQL injection — High, no GHSA, CVSS 4.0 only, so most gates do not see it."
+ ],
+ [
+  "2026-12-03",
+  "Tomcat CVE-2026-133325 pskProtocol/TLS1.3 default — the row's 'no published fix' clause was CORRECTED 12-18: the fix is now published on all three lines."
+ ],
+ [
+  "2026-12-07",
+  "Azure API Management CVE-2026-139934 KEV EXPIRED — Microsoft fixed the platform 2026-11-19 and states the fix does NOT invalidate previously exposed credentials: rotate."
+ ],
+ [
+  "2026-12-08",
+  "Redis fixed three security defects across six lines with ZERO CVE ids (incl. ACL revocation not ending a live session's reach). Nothing in a dependency gate moves."
+ ],
+ [
+  "2026-12-09",
+  "Node December drop: 17 / 16 / 15 CVEs across three supported lines; THREE are incomplete fixes for earlier Node CVEs. Node 20 is EOL — no fix on that line."
+ ],
+ [
+  "2026-12-10",
+  "Pgpool-II shipped five frontend-reachable memory-safety fixes across five branches with no CVE id between them, and the fixes are NOT uniform across branches."
+ ],
+ [
+  "2026-12-11",
+  "Vite GHSA-p4f5-… — two named fix versions 404; the fix lives in rolldown, so `npm ls rolldown` is the discriminator, not `npm ls vite`."
+ ],
+ [
+  "2026-12-12",
+  ".NET Framework CVE-2026-142748 KEV (unauthenticated RCE, ransomware-linked) EXPIRED."
+ ],
+ [
+  "2026-12-13",
+  "TeamCity CVE-2026-136858 KEV EXPIRED — remediation is rotating every secret passed to affected builds and treating their artifacts as untrusted."
+ ],
+ [
+  "2026-12-14",
+  "Vite CVE-2026-140097 KEV EXPIRED — the fix is in rolldown, NOT vite's own dist (8.1.6 and 8.1.7 are byte-identical across all 15 dist files)."
+ ],
+ [
+  "2026-12-14",
+  "MongoDB CVE-2026-118383 pre-auth UAF — NVD primary 10.0; backported to three post-EOL lines but NOT to 8.1 or 8.2, and 8.2 is absent from the CPE list (unpatchable AND invisible)."
+ ],
+ [
+  "2026-12-15",
+  "Next.js 12-15 drop: five High + three Moderate, fixed 16.5.2 / 15.5.31, NO fix for 14.x and no workaround. All eight 404 in OSV *and* return zero rows from npm's own bulk advisory endpoint."
+ ],
+ [
+  "2026-12-17",
+  "CockroachDB v25.2 LTS left maintenance support — a BUG-FIX cliff, not a security cliff (Assistance Support with critical security fixes runs to 2027-12-17)."
+ ],
+ [
+  "2026-12-17",
+  "Databricks credential wall HAS FIRED — new Enterprise accounts (Premium on Azure) have every API request DENIED until ingress rules exist, and PAT/OAuth secrets created without an explicit lifetime expire in 14 days (so the FIRST expiry wave lands 2026-12-31, below). Propagation takes up to 24h and should long since be complete. Existing accounts: 2027-03-15."
+ ],
+ [
+  "2026-12-18",
+  "Microsoft Fabric Copilot on-by-default tenant-wide — the flip was due on this date and NO public surface records it (Learn said December 8 in six places; the fabric-docs source carried 'December 18' zero times). Microsoft bills no Fabric CUs for it, so Capacity Metrics cannot detect it either: the only observable is the toggle in your own portal. VERIFY against the live Learn page — the board's row was retired from the Event Horizon in ed. 158 with the obligation re-hung on the 2027-01-15 standalone-Copilot retirement."
+ ],
+ [
+  "2026-12-18",
+  "vCenter CVE-2026-123903 KEV (unauthenticated vmdir auth bypass, forensicTriage: Yes) EXPIRED — it falls BETWEEN lanes; do not let it drop through a dedup boundary."
+ ],
+ [
+  "2026-12-19",
+  "**EIGHTEEN KEV CLOCKS EXPIRED YESTERDAY**, not five — all catalogued 2026-12-16 on three-day clocks, TWELVE of them with `forensicTriage: Yes`. This figure was MEASURED off the live catalog by four independent lanes on 12-19 (version 2026.12.18, 1,861 entries) after the previous run's shared rules named five; the five were a subset drawn from this board's lane coverage, and the remainder (SAP NetWeaver, Veeam x2, F5 BIG-IP, Cisco ASA/FTD, FortiWeb, Liferay x2, ADOdb, Claris FileMaker, Zyxel, Windows) sit outside these 19 lanes. RE-MEASURE against today's catalog rather than trusting this sentence. In-lane members: Next.js CVE-2025-29927 (21 months old, forensicTriage: Yes); Apache httpd CVE-2024-38474 (fixed in 2.4.60, whose fix DELIBERATELY BREAKS unsafe RewriteRules unless you set UnsafeAllow3F); Apache Tomcat CVE-2023-45648 (fixed in 9.0.81); the Apple pair CVE-2022-26771 / CVE-2022-32793 (fixed 2022-05-16 in iOS 15.5 — but with TWO different fix builds, so an audit written against 15.5 alone discharges only one); and Argo CD CVE-2024-37152. Most of these obligations are an AUDIT, not a patch."
+ ],
+ [
+  "2026-12-19",
+  "Two identifier defects on that wave, both corrected on 12-19 and worth re-verifying rather than re-asserting: (1) the BOD-directive mismatch — an entry whose requiredAction cites BOD 22-01 while its notes cite BOD 26-04 plus the Forensics Triage Requirements — is on the **Next.js** entry (CVE-2025-29927), the only one of 157 triage-flagged entries with that split; **Argo CD's action text cites BOD 26-04 and its triage flag reads No**. (2) **Argo CD CVE-2024-37152 is CVSS 7.5 High at NVD (primary); the 5.3 is the CNA's secondary score**, the 2.2-point gap being Confidentiality. The severity-gate argument survives; the number behind it did not."
+ ],
+ [
+  "2026-12-19",
+  "Argo CD 2.x separately has NO FIX for a CVSS 9.9 delete-hook escape (last_affected 2.14.21, nothing shipped on 2.x since 2025-11-04) — a 2.x operator holds a passed KEV clock and an unpatchable 9.9 on one binary."
+ ],
+ [
+  "2026-12-19",
+  "WHY that catalog wave happened, and the forward inference two lanes drew from it: fifteen of the twenty-two entries CISA added on 2026-12-16 trace to one Italian CSIRT bulletin (ACN BL01/261123/CSIRT-ITA) on LLM-orchestrated campaigns that CHAIN LOW-SEVERITY findings automatically — 81 CVEs listed, four tools named operationally, hosts compromised within hours, and explicit advice to patch low-severity findings. Eight of the 22 are pre-2025 ids. This re-prices every 'defer everything under 7.0' policy. The named next candidates: the five moderate/low access-control bypasses in httpd 2.4.72 and the three Low authentication bypasses in Tomcat 11.0.30."
+ ],
+ [
+  "2026-12-23",
+  "F5 AI Guardrails CVE-2026-144435 KEV due."
+ ],
+ [
+  "2026-12-23",
+  "ClickHouse Cloud freezes ALL rollouts 2026-12-23 .. 2027-01-03 (UTC, inclusive) — scheduled upgrade windows are ignored; only critical security and data-corruption fixes ship. The freeze window closes on the far edge of this run's flag bar."
+ ],
+ [
+  "2026-12-23",
+  "WhatsApp CVE-2026-23871 KEV due — improper input validation: a crafted Click-to-WhatsApp ad-reply message. Added to the board 12-18; it sits at the edge of these 19 lanes, so do not let it fall through a dedup boundary."
+ ],
+ [
+  "2026-12-30",
+  "Grafana CVE-2026-4123 KEV due — the fixed version is unusable as a version comparison: it ships as semver BUILD METADATA (11.6.1+security-01), which §10 mandates ignoring in precedence, and the container tag uses a hyphen where the advisory uses '+'."
+ ],
+ [
+  "2026-12-31",
+  "Databricks FIRST 14-day credential-expiry wave — PAT/OAuth secrets created without an explicit lifetime on or just after the 12-17 default flip die on this date. The obligation is an inventory of secrets minted in that window, not a config change."
+ ],
+ [
+  "2026-12-31",
+  "Redshift ODBC 1.x end of support."
+ ],
+ [
+  "2026-12-31",
+  "Gemini 3.8 Flash introductory pricing ends — and the companion trap measured 12-18: the RETIRING Gemini TTS preview model ($10.00/1M audio out) is CHEAPER than the replacement Google names for it until 2027-01-01, when gemini-3.8-flash-tts goes $9.00 → $18.00."
+ ],
+ [
+  "2027-01-01",
+  "Databricks AWS serverless private-endpoint hourly charges begin — a bill change rather than a deadline, landing beside the credential control above."
+ ],
+ [
+  "2027-01-01",
+  "Quarterly Skills/Build re-rank for the private lens — NOT a reader obligation; recorded so no lane mistakes it for one."
+ ]
+]
