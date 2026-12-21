@@ -318,8 +318,12 @@ not pretend to. Do not narrate your process in the brief.
   `CVE-2026-*` ids**.
 
 ## The dated per-edition findings now live in an APPENDIX
-Editions 124-145 of accumulated findings live in **`SHARED_RULES_APPENDIX.md`** (same
-directory) (split out 2026-12-05, because this file had reached ~54k tokens and no lane could
+Editions 124-145 of accumulated findings live in **`SHARED_RULES_APPENDIX.md`**, which the
+run places IN THE SAME DIRECTORY AS THIS FILE (2026-12-21: it shipped only in
+`tools/ledger/` while the rules were written to the scratchpad root, so two lanes
+reported it absent and skipped every appendix lookup -- a negative sourced from a
+missing file is not a negative). If you cannot find it beside this file, say so in
+"Filtered out" rather than treating the absence as a clean result (split out 2026-12-05, because this file had reached ~54k tokens and no lane could
 read it in full; the 12-01/02 section moved there on 12-07). The appendix is a **grep target, not a read-through**: `grep -n` it for your
 lane's vendors, products and CVE ids and `sed -n` the hits. The most recent section is
 reproduced below in full because it is the one most likely to still be live.

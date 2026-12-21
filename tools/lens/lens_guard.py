@@ -192,7 +192,14 @@ def merge_parent(ledger: dict, parent: dict, superseded: dict | None = None,
     Returns (carried_count, dropped_past_events, carried_keys).
     """
     superseded = superseded or {}
-    sections = sections or tuple(k for k, v in parent.items() if isinstance(v, list))
+    # 2026-12-21: the default used to be "every list-valued key", which on a
+    # real board includes the _corrections_108/109/128/130/131/133 archives --
+    # those hold BARE STRINGS, not rows, so the default raised TypeError on
+    # r["k"] and every caller had to pass `sections` explicitly or crash. A
+    # default that cannot run against the board it ships with is not a default.
+    sections = sections or tuple(
+        k for k, v in parent.items()
+        if isinstance(v, list) and (not v or isinstance(v[0], dict)))
     carried, keys = 0, []
     for sec in sections:
         today_rows = ledger.setdefault(sec, [])

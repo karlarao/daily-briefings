@@ -62,6 +62,11 @@ def facts(rows, today):
 
 def render(rows, today, *, horizon=60, lane_of=None, act_of=None):
     """Return (html, shown_count). Rows beyond `horizon` days are not shown.
+    
+    `lane_of` and `act_of` are DICTS keyed by row key, not callables --
+    render() calls .get() on them. Passing a function is accepted at the
+    call site and raises AttributeError inside (2026-12-21). Build the dict:
+        LANE_OF = {r["k"]: lane_for(r) for r in rows}
 
     `lane_of` and `act_of` are MAPPINGS keyed by row key -- {key: str} -- not
     callables, despite reading like predicates. render() calls .get() on them
