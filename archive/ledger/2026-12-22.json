@@ -1,0 +1,4265 @@
+{
+"date": "2026-12-22",
+"topics": {
+"oltp": {
+"status": "urgent",
+"items": [
+{
+"title": "PgBouncer 1.26.2 fixes ten CVEs, CVE-2026-145678 through CVE-2026-145687 \u2014 released 2026-12-15, changelog titled \"Ten for the price of one\".",
+"sev": "urgent",
+"key": "pgbouncer-1262-fixes-ten-cves-including-99",
+"first_seen": "2026-12-17",
+"days_seen": 4
+},
+{
+"title": "The other eight PgBouncer CVEs are an auth-bypass cluster plus four memory-safety bugs \u2014 CVE-2026-145679 (auth_type=hba with LDAP rules checks the wrong HBA rule for replication connections \u21d2 log in\u2026",
+"sev": "high",
+"key": "pgbouncer-1262-fixes-ten-cves-three-unauthenticated",
+"first_seen": "2026-12-18",
+"days_seen": 2
+},
+{
+"title": "All ten PgBouncer CVEs are unreadable by a CVSS gate: NVD has no primary score and no CPE range for any of them \u2014 measured today against services.nvd.nist.gov, every one is Awaiting Analysis\u2026",
+"sev": "normal",
+"key": "ten-pgbouncer-cves-unreadable-cvss-gate-nvd",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "PGDG apt carries pgbouncer 1.26.2 for bookworm, trixie and noble; Debian's own stable suites do not \u2014 measured from the repo indexes today: 1.26.2-1.pgdg12+1, 1.26.2-1.pgdg13+1, 1.26.2-1.pgdg24.04+1.\u2026",
+"sev": "urgent",
+"key": "pgdg-apt-carries-pgbouncer-1262-bookworm-trixie",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "On RHEL 9 the PgBouncer fix is pinned to one minor: PGDG-yum builds 1.26.2 only as 42PGDG.rhel9.9 \u2014 parsed out of the repo's own primary.xml.gz, 1.26.1 exists for rhel9.7, 9.8 and 9.9 but 1.26.2\u2026",
+"sev": "urgent",
+"key": "rhel-pgbouncer-fix-pinned-one-minor-pgdgyum",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Azure Database for PostgreSQL's built-in pooler is PgBouncer 1.26.1, and the version is not customer-controllable \u2014 Microsoft's page states \"The version of PgBouncer deployed on all supported major\u2026",
+"sev": "urgent",
+"key": "azure-database-postgresql-builtin-pooler-pgbouncer-1261",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Debian's DSA-6694-1 closes PgBouncer CVE-2026-107350 in trixie-security 1.24.1-1+deb13u3 \u2014 the October SCRAM auth-bypass batch (CVE-2026-107348/107349/107350, CVE-2026-19888, CVE-2026-6668/6669) is\u2026",
+"sev": "high",
+"key": "debian-dsa66941-closes-pgbouncer-cve2026107350-trixiesecurity-12411",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Pgpool-II 4.7.4 carries nine memory-safety fixes and names no CVE \u2014 released 2026-12-10 alongside 4.6.9 / 4.5.14 / 4.4.19 / 4.3.22. Counted from the release notes: heap overflow building Unix-domain\u2026",
+"sev": "normal",
+"key": "pgpoolii-474-carries-nine-memorysafety-fixes-names",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Pgpool-II 4.8.0 shipped today and removes frontend/backend protocol version 2 \u2014 released 2026-12-22, first stable 4.8.x.",
+"sev": "normal",
+"key": "pgpoolii-480-shipped-today-removes-frontendbackend-protocol",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Vitess 24.0.6 and 23.0.9 fix seven advisories, including a CVSS 9.8, and not one has a CVE id or a scanner-visible record \u2014 released 2026-12-02. Severities read off the repo's own advisory pages\u2026",
+"sev": "urgent",
+"key": "vitess-2406-2309-fix-seven-advisories-including",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The seven Vitess advisories are invisible to every scanner twenty days after release \u2014 measured: api.osv.dev/v1/vulns/<id> returns HTTP 404 for all seven, api.osv.dev/v1/query on vitess.io/vitess\u2026",
+"sev": "normal",
+"key": "seven-vitess-advisories-invisible-every-scanner-twenty",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Upgrading Vitess does not remediate the ZooKeeper ACL bug \u2014 znodes created before the upgrade keep their open ACLs \u2014 the release notes say pre-existing znodes need a manual setAcl step, so a patched\u2026",
+"sev": "normal",
+"key": "upgrading-vitess-remediate-zookeeper-acl-bug-znodes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CockroachDB v26.3 is an Innovation release and goes unsupported on 2027-02-19 with no Assistance Support phase \u2014 59 days out.",
+"sev": "normal",
+"key": "cockroachdb-v263-innovation-release-goes-unsupported-20270219",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CockroachDB v25.2 LTS entered Assistance Support on 2026-12-17 \u2014 bug-fix patches stop, security patches continue \u2014 5 days ago, and the distinction is the operational one: during Assistance Support\u2026",
+"sev": "normal",
+"key": "cockroachdb-v252-lts-entered-assistance-support-20261217",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CockroachDB's v26.4 upgrade path requires v26.2 or v26.3 as the source, and the new annual .4-to-.4 hop costs roughly double the finalize time \u2014 the policy page spells out that the annual path is \"a\u2026",
+"sev": "normal",
+"key": "cockroachdb-v264-upgrade-path-requires-v262-v263",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "YugabyteDB v2024.2 LTS left maintenance support on 2026-12-09 and v2025.1 STS reaches EOL on 2027-01-23 \u2014 13 days ago and 32 days out respectively. v2025.2 LTS (maintenance to 2027-12-11, EOL\u2026",
+"sev": "high",
+"key": "yugabytedb-v20242-lts-end-maintenance-20261209-last",
+"first_seen": "2026-12-05",
+"days_seen": 4
+},
+{
+"title": "PostgreSQL moves to six minor releases a year from February 2027, because it has fixed more CVEs in six months than in the previous ten years \u2014 announced 2026-12-11. From February 2027 minors land on\u2026",
+"sev": "normal",
+"key": "postgresql-moves-six-minor-releases-year-february",
+"first_seen": "2026-12-14",
+"days_seen": 5
+},
+{
+"title": "The community is in a 91-day gap with no scheduled minor: nothing shipped after 2026-11-12 and the next is 2027-02-11 \u2014 51 days out.",
+"sev": "normal",
+"key": "community-91day-gap-scheduled-minor-nothing-shipped",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "PostgreSQL 14 is end-of-life as of 2026-11-12 with 14.25 as its final minor; RDS and Aurora standard support both end 2027-02-28 \u2014 40 days past and 68 days out.",
+"sev": "high",
+"key": "postgresql-endoflife-20261112-1425-final-minor-rds",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "RDS promises PostgreSQL minors \"within 7 days of the community release\" and took 14 on the whole November batch \u2014 same page, two facts that disagree: the version-currency table commits to 7 days for\u2026",
+"sev": "normal",
+"key": "rds-promises-postgresql-minors-days-community-release",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "pgvector 1.0.0 turns HNSW iterative scans on by default and changes the IVFFlat probes default to sqrt(lists) \u2014 released 2026-12-08. Both are behaviour changes you may need to undo: the project's own\u2026",
+"sev": "normal",
+"key": "pgvector-100-20261208-turns-iterative-index-scans",
+"first_seen": "2026-12-15",
+"days_seen": 5
+},
+{
+"title": "Patroni 5.0.0 removes the fallback from strict synchronous mode \u2014 released 2026-12-16. After the upgrade only members recorded in /sync, or standbys Patroni subsequently selects, can unblock\u2026",
+"sev": "normal",
+"key": "patroni-500-strict-synchronous-mode-drops-fallback",
+"first_seen": "2026-12-18",
+"days_seen": 3
+},
+{
+"title": "Aurora PostgreSQL 18.4.4 fixes statement-level AFTER triggers firing once per row under FK cascades, which was writing duplicate rows downstream \u2014 released 2026-12-21 and filed by AWS as a Critical\u2026",
+"sev": "normal",
+"key": "aurora-postgresql-1844-fixes-statementlevel-triggers-firing",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The 2026-12-21 Aurora batch backports the November community CVE set, and the count differs per line \u2014 distinct CVE ids counted in each release's own notes: 18.4.4 53, 17.10.4 48, 16.14.4 44, 15.18.4\u2026",
+"sev": "normal",
+"key": "20261221-aurora-batch-backports-november-community-cve",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Aurora PostgreSQL 19.0.1 is in the RDS Preview environment as of 2026-12-08, with six Aurora features switched off \u2014 not GA, and the Aurora major-version calendar still stops at PostgreSQL 18.\u2026",
+"sev": "normal",
+"key": "aurora-postgresql-1901-rds-preview-environment-20261208",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Azure Database for PostgreSQL shipped 18.7 / 17.12 / 16.16 / 15.20 / 14.25 in its December 2026 release, and PostgreSQL 19 is in preview in 13 regions \u2014 the GA line closes a gap this board recorded\u2026",
+"sev": "normal",
+"key": "azure-database-postgresql-shipped-187-1712-1616",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AlloyDB's optimized AI functions went GA on 2026-12-21 with blocking proxy-model training on by default, so initial queries can wait up to 60 seconds \u2014 a default that changes tail latency on first\u2026",
+"sev": "normal",
+"key": "alloydb-optimized-functions-went-20261221-blocking-proxymodel",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MySQL 8.4.13.1 and 9.7.4.1 shipped 2026-11-24 as Critical Security Patch Updates citing an Oracle advisory Oracle does not publish \u2014 both release-notes pages carry nothing but a heading and the\u2026",
+"sev": "normal",
+"key": "mysql-84131-9741-shipped-20261124-critical-security",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Both November MySQL security releases are reachable as RPMs from repo.mysql.com, unlike the 8.4.12 precedent \u2014 probed directly: mysql-community-server-8.4.13.1-1.el9.x86_64.rpm returns 200 under\u2026",
+"sev": "normal",
+"key": "november-mysql-security-releases-reachable-rpms-repomysqlcom",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Percona Server for MySQL 8.4.13-13 includes the MySQL 8.4.13.1 CSPU security fixes \u2014 released 2026-11-30 on an 8.4.13 Community base, and it explicitly folds in the applicable 8.4.13.1 security fixes\u2026",
+"sev": "normal",
+"key": "percona-server-mysql-841313-closes-octobernovember-cpu",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "MariaDB 13.1.2 and 13.2.1 both released 2026-11-23; the LTS branches last moved on 2026-11-16 \u2014 from the vendor's own release API: 13.2 is now RC and 13.1 is Stable, both on the short-cycle \"Rolling\"\u2026",
+"sev": "normal",
+"key": "mariadb-1312-1321-released-20261123-lts-branches",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-01-23 (32 days) \u2014 YugabyteDB v2025.1 STS reaches end of life. v2024.2 LTS already left maintenance support on 2026-12-09 (13 days ago), EOL 2027-06-09.",
+"sev": "high",
+"key": "yugabytedb-v20242-lts-leaves-maintenance-support-20261209",
+"first_seen": "2026-11-20",
+"days_seen": 5
+},
+{
+"title": "2027-02-11 (51 days) \u2014 first PostgreSQL minor under the new six-a-year cadence.",
+"sev": "normal",
+"key": "20270211-next-postgresql-minor-release-first-sixayear",
+"first_seen": "2026-12-14",
+"days_seen": 2
+},
+{
+"title": "2027-02-19 (59 days) \u2014 CockroachDB v26.3 goes unsupported.",
+"sev": "normal",
+"key": "20270219-days-cockroachdb-v263-goes-unsupported",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-02-28 (68 days) \u2014 RDS and Aurora PostgreSQL 14 end of standard support; Extended Support year-1 pricing begins 2027-03-01. Community 14 is already EOL (2026-11-12, 40 days ago) with 14.25 as its\u2026",
+"sev": "high",
+"key": "20261112-days-ago-already-force-postgresql-reached",
+"first_seen": "2026-12-16",
+"days_seen": 2
+},
+{
+"title": "Already in force \u2014 CockroachDB v25.2 LTS entered Assistance Support on 2026-12-17: critical security patches continue, ordinary bug-fix patch releases stop.",
+"sev": "normal",
+"key": "cockroachdb-v252-lts-band-leaves-maintenance-support",
+"first_seen": "2026-12-09",
+"days_seen": 4
+},
+{
+"title": "Breaking on upgrade, no date attached \u2014 Patroni 5.0.0 removes the strict-synchronous fallback and renames the in-flight role to promoted; Pgpool-II 4.8.0 removes protocol v2 and rejects watchdog\u2026",
+"sev": "normal",
+"key": "breaking-upgrade-date-attached-patroni-500-removes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"mongodb": {
+"status": "urgent",
+"items": [
+{
+"title": "MongoDB's 2026-12-08 bulletin names 40 MongoDB Server CVEs, fixed in 9.0.9 / 8.3.18 / 8.0.40 / 7.0.50 (all shipped 2026-11-24, 14 days before disclosure).",
+"sev": "urgent",
+"key": "mongodb-20261208-bulletin-names-mongodb-server-cves",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-147581 and CVE-2026-147582 name fixed builds 8.0.39 and 7.0.49, and neither build exists.",
+"sev": "urgent",
+"key": "percona-server-mongodb-804017-705026-shipped-20261214",
+"first_seen": "2026-12-16",
+"days_seen": 4
+},
+{
+"title": "CVE-2026-147583 crashes an uninitialized-sharding mongod from an unauthenticated network client \u2014 a NULL deref in command reply handling, so it hits standalones and plain replica-set members, which\u2026",
+"sev": "high",
+"key": "mongodb-20261208-bulletin-carries-server-cve-records",
+"first_seen": "2026-12-15",
+"days_seen": 3
+},
+{
+"title": "pymongo 4.20.3 fixes CVE-2026-149921, a GridFS filename type-confusion that turns a caller-supplied value into query criteria \u2014 CNA scores it CVSS 3.1 9.1 CRITICAL and 4.0 8.3 HIGH (the 3.1 vector\u2026",
+"sev": "urgent",
+"key": "pymongo-floor-4203-20261210-needs-python-311",
+"first_seen": "2026-12-12",
+"days_seen": 10
+},
+{
+"title": "pymongo 4.20.3 requires Python \u22653.11, so Python 3.9/3.10 has no fix for any of three pymongo CVEs.",
+"sev": "urgent",
+"key": "pymongo-4203-requires-python-311-python-39310",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "api.osv.dev returns ZERO vulnerabilities for pymongo 4.18.3, so pip-audit / osv-scanner / Dependabot report a clean tree on the exact build that carries a Critical with no reachable fix.",
+"sev": "urgent",
+"key": "apiosvdev-returns-zero-vulnerabilities-pymongo-4183-pipaudit",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Mongoose 8 cannot reach any of the three Node-driver fixes, because mongoose@8.24.15 still pins mongodb: \"~6.20.0\".",
+"sev": "urgent",
+"key": "mongoose-application-cannot-reach-fix-three-nodedriver",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "Mongoose 9.13.6 (2026-12-15) is the first Mongoose release that pins a driver train carrying all three fixes \u2014 it moves to mongodb: \"~7.9\", where 7.9.x satisfies the 7.9.0 OIDC floor.",
+"sev": "urgent",
+"key": "mongoose-9136-20261215-first-mongoose-release-pins",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Mongoose 6.13.13 / 7.8.14 / 8.24.10 / 9.12.2 fix four sanitizeFilter/sanitizeProjection bypasses (CVE-2026-142595/142596/142597/142608). 142596 (3.1 7.5) lets +path selections and aggregation\u2026",
+"sev": "urgent",
+"key": "mongoose-61313-7814-82410-9122-fix-four",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-142608's CVSS 3.1 vector scores 0.0 / NONE while its own description says an attacker can read, modify or delete another request's documents and disclose reset codes and API keys.",
+"sev": "urgent",
+"key": "cve2026142608-cvss-31-vector-scores-00-none",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Compass CVE-2026-155002 bypasses the managed connection-string policy gate with a $' substitution pattern in the host, silently enabling disallowed options (4.0 8.2 / 3.1 8.2 HIGH, published\u2026",
+"sev": "urgent",
+"key": "compass-cve2026155002-lets-substitution-hostname-bypass-connectionstring",
+"first_seen": "2026-12-19",
+"days_seen": 3
+},
+{
+"title": "Spark Connector CVE-2026-144282 leaves credentials insufficiently protected in catalog metadata (4.0 7.1 HIGH / 3.1 6.5 MEDIUM) across ten 10.x/11.x version ranges; PHP driver CVE-2026-143881 is a\u2026",
+"sev": "urgent",
+"key": "spark-connector-1120-fixes-cve2026144282-scala-213",
+"first_seen": "2026-12-06",
+"days_seen": 8
+},
+{
+"title": "Zero of the 39 MongoDB-CNA-assigned CVEs published 2026-12-01..12-22 carry an NVD primary score.",
+"sev": "normal",
+"key": "zero-mongodbcnaassigned-cves-published-202612011222-carry-nvd",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-141609, a use-after-free in WiredTiger, reads 4.0 7.0 HIGH and 3.1 5.5 MEDIUM from the same CNA. A \"High and above\" CVSS 3.1 gate drops a storage-engine UAF that lets an administrative user\u2026",
+"sev": "urgent",
+"key": "cve2026141609-wiredtiger-useafterfree-fixed-adding-allowlist-configstring",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "pymongo fixed the same GridFS defect twice, once with a Critical CVE and once with only a JIRA ticket. 4.20.2 (2026-11-25) fixed GridFS.get_version() / get_last_version() accepting a non-string\u2026",
+"sev": "normal",
+"key": "pymongo-fixed-gridfs-defect-twice-once-critical",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MongoDB has shipped no server release since 2026-11-24, when 9.0.9, 8.3.18, 8.0.40 and 7.0.50 landed together; 6.0.30 / 5.0.35 / 4.4.32 have stood since 2026-10-30. Four weeks of quiet on the\u2026",
+"sev": "urgent",
+"key": "mongodb-shipped-server-release-20261124-909-8318",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MongoDB 8.2's last build is 8.2.12 from 2026-06-26, and 8.2 appears in neither the November nor the December bulletin.",
+"sev": "normal",
+"key": "mongodb-82-last-build-8212-20260626-82",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MongoDB 8.3's end-of-life date differs by three years depending on how you run it: 2026-10-31 on Atlas Auto Upgrade, 2026-10-31\u21922029-10-31 on Enterprise Advanced.",
+"sev": "high",
+"key": "mongodb-83-endoflife-date-differs-three-years",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Node driver 8.0.0 shipped 2026-12-21 and requires Node.js \u2265 22.24.0. That is the rung to state: not \"Node 22\", but a recent 22.x patch \u2014 Node 20 went EOL 2026-04-30 and Node 22 has been in\u2026",
+"sev": "high",
+"key": "node-driver-800-shipped-20261221-requires-nodejs",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The Node driver now reports which AI coding agent is running it to the server in the handshake, with no client option to suppress it.",
+"sev": "normal",
+"key": "node-driver-7100-sends-clientenvagent-server-handshake",
+"first_seen": "2026-12-07",
+"days_seen": 4
+},
+{
+"title": "Java driver CVE-2026-141347 lets a document's own type-name field choose which Java class the BSON object mapper loads and instantiates \u2014 a classic deserialization gadget reachable by anyone who can\u2026",
+"sev": "high",
+"key": "java-driver-floor-5160-published-floor-91",
+"first_seen": "2026-12-07",
+"days_seen": 12
+},
+{
+"title": "Search Node Tier Autoscaling went GA on 2026-12-16, and it only scales up.",
+"sev": "normal",
+"key": "search-node-tier-autoscaling-went-20261216-only",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Search and Vector Search for self-managed Enterprise Advanced turned load shedding ON by default on 2026-12-16, added OIDC authentication from mongot to the database, and now quarantines individual\u2026",
+"sev": "normal",
+"key": "search-vector-search-selfmanaged-enterprise-advanced-turned",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Automated Embedding in $search with lexical prefilters went GA 2026-11-30 via the autoEmbed field type: Voyage AI embeddings generated, stored and refreshed server-side, with $search's vectorSearch\u2026",
+"sev": "normal",
+"key": "automated-embedding-search-lexical-prefilters-went-20261130",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Atlas raised the default database-users-per-project limit from 100 to 500, and Atlas Infinite's public preview now carries a 99.995% uptime SLA. The changelog dates both only to December 2026 \u2014 no\u2026",
+"sev": "normal",
+"key": "atlas-raised-default-databaseusersperproject-limit-100-500",
+"first_seen": "2026-12-14",
+"days_seen": 3
+},
+{
+"title": "Percona Server for MongoDB has a 9.0 line now \u2014 9.0.8-1 (2026-12-03) and 9.0.9-2 (2026-12-15) \u2014 and it is a technical preview, not GA. Percona's own words: \"available as a technical preview\u2026 for\u2026",
+"sev": "urgent",
+"key": "percona-server-mongodb-90-line-9081-20261203",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Percona closed the CVE-2026-118383 gap and is now 20\u201321 days behind upstream: 8.0.40-17 (2026-12-14) and 8.3.18-6 (2026-12-15) rebase on upstream builds from 2026-11-24. 118383 is the pre-auth\u2026",
+"sev": "urgent",
+"key": "cve2026118383-preauth-useafterfree-replication-cvss-40-95",
+"first_seen": "2026-11-11",
+"days_seen": 17
+},
+{
+"title": "Microsoft's DocumentDB v1.3-0 (2026-12-21) flips four behaviours to default-on, and one of them needs an index rebuild you have to run yourself.",
+"sev": "normal",
+"key": "microsoft-documentdb-v130-20261221-flips-four-behaviours",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "DocumentDB v1.2-0 turned collation OFF by default, so findAndModify, distinct and per-update collation return code 115 until documentdb_core.enableCollation is on, and documentdb-local now refuses to\u2026",
+"sev": "normal",
+"key": "documentdb-v120-turned-collation-off-default-findandmodify",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No dated obligation in this lane falls on or before 2027-01-05. The nearest is Atlas Push-Based Log Export end of life on 2027-02-04 (new configurations already stopped being accepted on 2026-10-30)\u2026",
+"sev": "high",
+"key": "dated-obligation-lane-falls-20270105-nearest-atlas",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MongoDB 8.3 on Atlas Auto Upgrade reached end of life 2026-10-31 \u2014 52 days ago.",
+"sev": "high",
+"key": "mongodb-83-atlas-auto-upgrade-reached-end",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MongoDB 8.2 (EOL 2026-07-31) has received no build since 8.2.12 on 2026-06-28 and is named in no bulletin since.",
+"sev": "high",
+"key": "mongodb-82-eol-20260731-received-build-8212",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Node driver 8.0.0 raises the floor to Node.js \u2265 22.24.0 and removes allowUnknownIndexOptions and rename's new_collection.",
+"sev": "normal",
+"key": "breaking-next-driver-major-mongodb-800alpha-requires",
+"first_seen": "2026-12-18",
+"days_seen": 3
+},
+{
+"title": "Mongoose 8 users should plan the move to 9.13.6, not another 8.x patch \u2014 that is the only path to a driver train carrying the OIDC ALLOWED_HOSTS, SRV-redirect and cross-user-reply fixes.",
+"sev": "urgent",
+"key": "mongoose-users-plan-move-9136-8x-patch",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Compass 1.54.1 is the upgrade target for the connection-string policy bypass; 1.50\u20131.53 have no stated fix.",
+"sev": "normal",
+"key": "compass-1541-upgrade-target-connectionstring-policy-bypass",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "DocumentDB 1.3-0 upgraders: rebuild composite indexes on paths that can hold empty arrays, and expect compact mode:\"full\" to take a VACUUM FULL's worth of time and locking.",
+"sev": "normal",
+"key": "documentdb-130-upgraders-rebuild-composite-indexes-paths",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"formats": {
+"status": "ok",
+"items": [
+{
+"title": "Debezium 3.8.0.Final GA on 2026-12-17 rebuilds the Oracle LogMiner transaction buffer and fixes three silent-correctness bugs.",
+"sev": "normal",
+"key": "debezium-380final-20261217-rebuilds-oracle-logminer-transaction",
+"first_seen": "2026-12-18",
+"days_seen": 2
+},
+{
+"title": "The Oracle multi-row-savepoint bug reproduces on Debezium 3.6.3 and no 3.6.x or 3.7.x release carries the fix.",
+"sev": "normal",
+"key": "oracle-multirowsavepoint-bug-reproduces-debezium-363-36x",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Debezium 3.8 removes the JDBC sink's legacy write path and fixes an offset-commit data-loss bug along with it. internal.enable.sces and use.reduction.buffer are gone; the connector could previously\u2026",
+"sev": "normal",
+"key": "debezium-38-removes-jdbc-sink-legacy-write",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "Debezium's Oracle connector now holds a snapshot lock on each captured table for the whole read, and snapshot.database.errors.max.retries is removed.",
+"sev": "normal",
+"key": "371-carries-breaking-oracle-change-snapshot-table",
+"first_seen": "2026-11-11",
+"days_seen": 4
+},
+{
+"title": "Arrow 27.0.0 (2026-12-21) makes Parquet V2 data pages the default for the C++ and Python writers.",
+"sev": "normal",
+"key": "arrow-2700-20261221-makes-parquet-data-pages",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "parquet-java has shipped nothing in this window; 1.18.2 (2026-11-11) is still the newest release.",
+"sev": "normal",
+"key": "parquetjava-shipped-nothing-window-1182-20261111-still",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-125651 writes Parquet bloom filters in plaintext inside encrypted files, and the patch refuses the write rather than repairing it.",
+"sev": "high",
+"key": "upgrading-writer-remediate-cve2026125651-existing-files-rewritten",
+"first_seen": "2026-11-24",
+"days_seen": 12
+},
+{
+"title": "The patched arrow-rs crates reached downloads.apache.org before the advisory went public. 57.3.3, 58.4.2 and 59.3.3 are dated 2026-11-17 and 60.2.0 2026-11-21, against an oss-security announcement on\u2026",
+"sev": "normal",
+"key": "patched-arrowrs-crates-reached-downloadsapacheorg-advisory-went",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Zero CISA KEV entries name a table format, a file format, a lakehouse catalog or a CDC connector.",
+"sev": "high",
+"key": "zero-cisa-kev-entries-name-table-format",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Lakekeeper 0.15.2 closes ten RUSTSEC advisories through dependency bumps and tightens S3 remote signing in two ways that will break callers.",
+"sev": "normal",
+"key": "lakekeeper-0152-closes-ten-rustsec-advisories-dependency",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Delta Lake 4.5.0 GA'd 2026-12-12 and can do multi-driver concurrent commits on S3 without DynamoDB. Native S3 conditional writes replace the DynamoDB commit coordinator, which requires Hadoop 3.4.2+\u2026",
+"sev": "normal",
+"key": "delta-lake-450-20261212-multidriver-concurrent-commits",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Iceberg's \"column files\" addition to the V4 spec passed on 2026-12-08 with 6 binding and 6 non-binding +1 and no dissent.",
+"sev": "normal",
+"key": "iceberg-column-files-merged-20261208-binding-nonbinding",
+"first_seen": "2026-12-16",
+"days_seen": 3
+},
+{
+"title": "The vote to forbid writing ORC files in V4 passed 29\u20130 on 2026-12-01, and a second vote on the actual spec language is still open.",
+"sev": "normal",
+"key": "vote-forbid-writing-orc-files-passed-20261201",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Iceberg V4 also forbids new equality deletes, merged into the spec on 2026-09-29. Writers must not add equality delete files to V4 tables and they cannot appear in a V4 manifest, but readers must\u2026",
+"sev": "normal",
+"key": "already-forbids-equality-deletes-spec-merged-20260929",
+"first_seen": "2026-12-13",
+"days_seen": 2
+},
+{
+"title": "Iceberg is moving format version 3 to the default in the Java reference implementation, tracked in issue #19361 since 2026-12-07. The decision was separated from V4 \u2014 the bar is ecosystem adoption\u2026",
+"sev": "normal",
+"key": "iceberg-moving-format-version-default-java-reference",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Apache Gravitino 2.0.0 (2026-12-07) adds a business semantic layer, tag-based governance and experimental row/column access control \u2014 and rejects every password hashed by 1.3. The upgrade has real\u2026",
+"sev": "normal",
+"key": "apache-gravitino-200-20261207-adds-business-semantic",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Unity Catalog OSS 0.8.0 (2026-12-10) adds OPA-based pluggable authorization and makes purpose mandatory when creating credentials.",
+"sev": "normal",
+"key": "unity-catalog-oss-080-20261210-adds-opabased",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "Nessie 0.110.2 (2026-12-18) requires Java 21 for most artifacts and silently changes which GC cutoff policy a --cutoff pattern selects.",
+"sev": "normal",
+"key": "nessie-01102-20261218-requires-java-artifacts-including",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "Apache Polaris 1.9.1 (2026-11-29) is a release-engineering patch whose contents appear in neither its release notes nor its changelog.",
+"sev": "normal",
+"key": "apache-polaris-191-20261129-releaseengineering-patch-whose",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Apache Iceberg C++ 0.5.0 was announced 2026-12-18 and is the first release with working modular Parquet encryption and parallel scans.",
+"sev": "normal",
+"key": "apache-iceberg-050-announced-20261218-first-release",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "iceberg-go 0.8.0 is still the only released version and its release vote documents four known data-loss issues, one with no fix at all.",
+"sev": "normal",
+"key": "iceberggo-080-only-released-version-ships-four",
+"first_seen": "2026-12-18",
+"days_seen": 2
+},
+{
+"title": "delta-rs deltalake 1.7.0 (2026-11-22) changes the partition directory names it writes and raises its Python floor to 3.11. TIMESTAMP partition values are now written as UTC with an explicit offset\u2026",
+"sev": "normal",
+"key": "deltars-170-breaking-changes-include-one-renames",
+"first_seen": "2026-11-23",
+"days_seen": 2
+},
+{
+"title": "hudi-rs 0.7.0 (2026-12-15), XTable 0.5.0-incubating (2026-11-23) and three new Paimon satellite modules landed in the window.",
+"sev": "normal",
+"key": "hudirs-070-20261215-xtable-050incubating-20261123-three",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A Specular run against Iceberg core on main reproduced 65 bugs with runnable JUnit tests, 29 of them data- or state-safety, and the project is triaging rather than accepting the headline.",
+"sev": "normal",
+"key": "specular-run-iceberg-core-main-reproduced-bugs",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "expireSnapshots is a no-op that leaks files on every encrypted Iceberg table, split out of Specular's MC-25 by a committer reading the code.",
+"sev": "normal",
+"key": "expiresnapshots-noop-leaks-files-every-encrypted-iceberg",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Iceberg committers set an explicit triage protocol for machine-generated bug reports: reproduce in Java, confirm reachability by hand, only then open an issue.",
+"sev": "normal",
+"key": "iceberg-committers-set-explicit-triage-protocol-machinegenerated",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Nothing in this lane has a deadline on or before 2027-01-05. The nearest carried obligation is the Delta Sharing OpenSharing legacy bearer-token expiry on 2027-02-25, 65 days out \u2014 and remember it is\u2026",
+"sev": "high",
+"key": "nothing-lane-deadline-20270105-nearest-carried-obligation",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Debezium 3.8 upgraders: remove snapshot.database.errors.max.retries (Oracle), internal.enable.sces and use.reduction.buffer (JDBC sink), log.mining.include.internal.events, and the six\u2026",
+"sev": "normal",
+"key": "debezium-38-removes-snapshotdatabaseerrorsmaxretries-oracle-logminingincludeinte",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "Delta Lake 4.5.0 drops Spark 4.0, and UniForm's Iceberg module supports only Spark 4.1. Iceberg snapshot IDs no longer equal Delta versions \u2014 fix any tooling that joined on that.",
+"sev": "normal",
+"key": "delta-lake-450-drops-spark-40-uniform",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Gravitino 2.0.0: run the database upgrade script before starting the new server, migrate policy bindings offline, and expect every 1.3-hashed password to be rejected.",
+"sev": "normal",
+"key": "gravitino-200-run-database-upgrade-script-starting",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Nessie 0.110.2 needs Java 21 for the CLI and GC tool, and its --cutoff pattern change can silently move a reference onto the default cutoff policy.",
+"sev": "normal",
+"key": "nessie-01102-requires-java-cli-tool-cutoff",
+"first_seen": "2026-12-18",
+"days_seen": 2
+},
+{
+"title": "Unity Catalog OSS 0.8.0 requires a schema upgrade and a purpose field on credential creation.",
+"sev": "normal",
+"key": "unity-catalog-oss-080-20261210-requires-offline",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "Lakekeeper \u22650.15.2 refuses S3 CopyObject through remote signing, and refuses object tagging unless allow-object-tagging is set.",
+"sev": "normal",
+"key": "lakekeeper-0152-refuses-copyobject-remote-signing-refuses",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Iceberg 1.12.1 is not out yet. An RC was gated on PR #19579 as of 2026-12-17 and the backports for the Flink dynamic sink are in. The 1.13 milestone is being trimmed of non-critical PRs.",
+"sev": "normal",
+"key": "iceberg-1121-out-yet-gated-19579-20261217",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "If you build Iceberg from main, the Spark 4.2 runtime is the default build and carries two known wrong-result bugs \u2014 scans with different filters can share an exchange (#18556), and non-NULL-safe\u2026",
+"sev": "normal",
+"key": "iceberg-1130-publish-spark-42-runtime-two",
+"first_seen": "2026-12-12",
+"days_seen": 2
+},
+{
+"title": "Writing bloom filters into encrypted Parquet from Rust now errors on 57.3.3 / 58.4.2 / 59.3.3 / 60.2.0 instead of silently leaking them.",
+"sev": "normal",
+"key": "writing-bloom-filters-encrypted-parquet-rust-errors",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"oracle": {
+"status": "urgent",
+"items": [
+{
+"title": "Oracle24Shell (CVE-2026-127507) is a pre-auth RCE in XML DB fixed at 19.33 and 23.26.4, with no fixed 21c release named.",
+"sev": "urgent",
+"key": "cve2026127507-unauthenticated-xml-database-rce-cvss-98",
+"first_seen": "2026-12-16",
+"days_seen": 7
+},
+{
+"title": "The Oracle24Shell flaw is reachable through the TNS listener on 1521, not only the XDB HTTP port \u2014 and the matrix's \"HTTPS\" protocol column hides that.",
+"sev": "urgent",
+"key": "oracle24shell-flaw-reachable-tns-listener-1521-only",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-127506 (9.9, Oracle Text) affects the newest Release Update of all three supported lines, so no upgrade path fixes it.",
+"sev": "urgent",
+"key": "december-cspu-ships-cve2026127506-cvss-99-oracle",
+"first_seen": "2026-12-16",
+"days_seen": 6
+},
+{
+"title": "NVD records the same Oracle CNA as Primary for the 9.9 and Secondary for the 9.8, and gives both zero CPE configurations.",
+"sev": "urgent",
+"key": "nvd-records-oracle-cna-primary-99-secondary",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CISA's SSVC assessment rates Oracle24Shell automatable: yes / technicalImpact: total while recording exploitation: none.",
+"sev": "urgent",
+"key": "cisa-ssvc-assessment-rates-oracle24shell-automatable-yes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No confirmed in-the-wild exploitation of Oracle24Shell; at least two unverified PoC scripts hit public aggregators on 2026-12-16. Tenable: Xint (the finder, working with ZDI) demonstrated on a test\u2026",
+"sev": "urgent",
+"key": "confirmed-inthewild-exploitation-oracle24shell-two-unverified-poc",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-127508 (7.1, XML DB) is 23ai-only and is a complete DoS of XML DB plus partial data read.",
+"sev": "high",
+"key": "cve2026127508-23aionly-xml-database-availability-bug-cvss",
+"first_seen": "2026-12-19",
+"days_seen": 3
+},
+{
+"title": "CVE-2026-127505 (9.1) is in the ADB Serverless Docker image, which is the one ADB artefact you patch yourself.",
+"sev": "high",
+"key": "autonomous-database-serverless-cve-month-cve2026127505-cvss",
+"first_seen": "2026-12-16",
+"days_seen": 5
+},
+{
+"title": "Oracle's machine-readable advisory names no fixed version for anything: 0 of 797 CVEs carry a fixed product status.",
+"sev": "normal",
+"key": "oracle-machinereadable-advisory-names-fixed-version-anything",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The November CSPU was revised on 2026-12-04 to change the affected RDBMS version for CVE-2026-115557, and the October CPU was revised on 2026-11-25. The November Rev 2 note reads: \"Removed the\u2026",
+"sev": "high",
+"key": "november-cspu-revised-20261204-cve2026115557-rdbms-range",
+"first_seen": "2026-12-05",
+"days_seen": 7
+},
+{
+"title": "Oracle Text has produced three CVSS 9.9 scope-changing flaws in two consecutive advisories.",
+"sev": "urgent",
+"key": "oracle-text-produced-three-cvss-99-scopechanging",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Oracle Secure Backup's advisory range is 19.1.0.0.0\u201319.1.0.1.0 and there is no 18.1 entry \u2014 re-read from the alert today.",
+"sev": "normal",
+"key": "oracle-secure-backup-advisory-range-191000-191010",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ADB Serverless shipped eight December 2026 features, including MCP Server sign-in through external identity providers.",
+"sev": "normal",
+"key": "adb-serverless-shipped-eight-december-2026-features",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Select AI conversation prompt views now expose LLM token usage, including reasoning, cached and prediction tokens.",
+"sev": "normal",
+"key": "select-conversation-prompt-views-expose-llm-token",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "Select AI Guardrails evaluate prompts and responses against AWS Bedrock or OCI Generative AI policies in enforce or detect mode.",
+"sev": "normal",
+"key": "select-guardrails-evaluate-prompts-responses-aws-bedrock",
+"first_seen": "2026-12-09",
+"days_seen": 10
+},
+{
+"title": "Autonomous Data Guard standbys can now be pinned to an availability domain, but only through the API. Available for ECPU databases across all workload types and subject to capacity, for new local or\u2026",
+"sev": "normal",
+"key": "autonomous-data-guard-standbys-pinned-availability-domain",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Backups can now be retained for up to 60 days after you terminate a database, and you keep paying for them.",
+"sev": "normal",
+"key": "backups-retained-days-terminate-database-keep-paying",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Select AI for Python 1.5 adds supervisor agent teams, request-level profile overrides and A2A exposure, and supports Python 3.11\u20133.14. You can share profiles, vector indexes, agent teams and\u2026",
+"sev": "normal",
+"key": "select-python-15-adds-supervisor-agent-teams",
+"first_seen": "2026-12-13",
+"days_seen": 4
+},
+{
+"title": "Semantic Context for Select AI (November) lets a profile pull business definitions and metric calculations from catalog, callback, file or MCP sources.",
+"sev": "normal",
+"key": "semantic-context-select-november-lets-profile-pull",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ADB Dedicated published nothing in December 2026 and provisions new ACDs with APEX 26.1, one release behind Serverless.",
+"sev": "normal",
+"key": "adb-dedicated-published-nothing-december-2026-provisions",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Autonomous AI Lakehouse gained tp and tpurgent services, but only for databases created after 2026-11-20. Lakehouse databases created after that date support all five predefined services (tpurgent\u2026",
+"sev": "normal",
+"key": "autonomous-lakehouse-tpurgent-one-dayprecise-databases-created",
+"first_seen": "2026-12-01",
+"days_seen": 4
+},
+{
+"title": "Migration into ADB Dedicated now silently rewrites unsupported role and privilege statements, with DBA_CONVERTED_STATEMENTS as the audit trail.",
+"sev": "normal",
+"key": "migration-adb-dedicated-silently-rewrites-unsupported-role",
+"first_seen": "2026-12-09",
+"days_seen": 2
+},
+{
+"title": "SQLcl 26.3.2 (December 2026) is a security release whose entire changelog is the words \"Security Fixes\".",
+"sev": "normal",
+"key": "sqlcl-2632-dec-2026-securityonly-release-detail",
+"first_seen": "2026-12-05",
+"days_seen": 3
+},
+{
+"title": "ORDS 26.3.2 (December 2026) stops repeated expired-bearer-token reuse from returning HTTP 500 and adds trusted JWK host suffixes.",
+"sev": "normal",
+"key": "ords-2632-december-2026-stops-repeated-expiredbearertoken",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ORDS 26.3.1 (November 2026) can disable the MCP sql_run tool and define custom roles and scopes for the default tools.",
+"sev": "normal",
+"key": "ords-2631-november-2026-finally-lets-disable",
+"first_seen": "2026-11-07",
+"days_seen": 14
+},
+{
+"title": "python-oracledb 26.2.0 (2026-11-24) fixes a thin-mode pool slot that could never be returned when a waiting acquire() was cancelled.",
+"sev": "normal",
+"key": "pythonoracledb-2620-20261124-fixes-connectionpool-starvation-bug",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "The official Oracle performance channel is unreadable for a 42nd consecutive week \u2014 re-measured today at exactly 1,450 bytes. blogs.oracle.com/database/rss and blogs.oracle.com/optimizer/ both\u2026",
+"sev": "normal",
+"key": "official-oracle-performance-channel-unreadable-42nd-consecutive",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Exadata System Software documentation still tops out at release 26.2, so nothing new landed in the window \u2014 confirmed off a 200, not a 404. The dbmso table of contents lists\u2026",
+"sev": "normal",
+"key": "exadata-system-software-documentation-still-tops-out",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "An Oracle NUMBER holds a 39- or 40-digit integer, so a 128-bit UUID stored as a number does not overflow.",
+"sev": "normal",
+"key": "oracle-number-holds-39-40digit-integer-128bit",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-01-19 (28 days out) \u2014 January 2027 Critical Patch Update, and there is no January CSPU. CSPUs run on the third Tuesday of February, March, May, June, August, September, November and December\u2026",
+"sev": "normal",
+"key": "nvd-publishes-zero-cpe-data-november-cspu",
+"first_seen": "2026-11-20",
+"days_seen": 6
+},
+{
+"title": "2027-02-23 (63 days out) \u2014 OCI tag-based enablement of ADB MCP Server and A2A Server is discontinued.",
+"sev": "normal",
+"key": "20270223-oci-tagbased-enablement-adb-serverless-mcp",
+"first_seen": "2026-12-16",
+"days_seen": 5
+},
+{
+"title": "2027-02-28 (68 days out) \u2014 four Oracle patching and security tools stop being free, not one.",
+"sev": "normal",
+"key": "20270228-days-out-four-oracle-patching-security",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-127506 has no fixed Release Update on any line, so \"we are on the latest RU\" is not a remediation statement until the January CPU. 19.33, 21.24 and 23.26.4 are all listed affected.",
+"sev": "urgent",
+"key": "osv-holds-none-four-control-proves-test",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "21c has no fixed Release Update for either December Database Server Critical.",
+"sev": "urgent",
+"key": "21c-fixed-release-update-either-december-database",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "KEV obligation still open: Oracle Secure Backup's PHP2Shell pair passed its due date on 2026-10-29, 54 days ago, with forensicTriage: Yes.",
+"sev": "high",
+"key": "oracle-secure-backup-kev-entry-passed-remediation",
+"first_seen": "2026-12-13",
+"days_seen": 2
+}
+]
+},
+"snowflake": {
+"status": "ok",
+"items": [
+{
+"title": "Three privilege changes shipped in release 10.44 outside any bundle and cannot be disabled \u2014 EXECUTE DATA METRIC FUNCTION is now granted to SNOWFLAKE.PUBLIC by default (Dec 9), MANAGE DATA QUALITY is\u2026",
+"sev": "normal",
+"key": "three-privilege-changes-shipped-release-1044-bundle",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Bundle 2026_08 is still Disabled by Default 67 days after introduction, and no 2026_09 bundle exists \u2014 every 2026 bundle before it was promoted to Enabled by Default about five releases later\u2026",
+"sev": "normal",
+"key": "bundle-202608-still-disabled-default-days-introduction",
+"first_seen": "2026-11-28",
+"days_seen": 2
+},
+{
+"title": "ALL_USER_DETAILS will return every active user's name and email to any session in the account, and disabling the bundle is the wrong control \u2014 BCR-2429 (impact score High) adds\u2026",
+"sev": "normal",
+"key": "alluserdetails-return-every-active-user-name-first",
+"first_seen": "2026-12-13",
+"days_seen": 4
+},
+{
+"title": "BCR-2438 was updated on Dec 8 with the list of sessions where user-level grants start applying, and that list is the whole story \u2014 when 2026_08 enables, privileges granted with GRANT \u2026 TO USER apply\u2026",
+"sev": "normal",
+"key": "bcr2438-updated-dec-list-sessions-where-userlevel",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A BCR removed from bundle 2026_08 left no date on any surface \u2014 \"CREATE OR REPLACE: Grants on the replaced object are copied by default\" is recorded as Removed, November 4, 2026 in the bundle's\u2026",
+"sev": "normal",
+"key": "defaultchanging-bcr-pulled-202608-20261104-relocate-unbundled",
+"first_seen": "2026-11-06",
+"days_seen": 5
+},
+{
+"title": "CLUSTER BY AUTO is generally available and bills on a different model than manual clustering keys \u2014 Snowflake picks the clustering key, monitors performance afterwards and adjusts if it regresses\u2026",
+"sev": "normal",
+"key": "cluster-auto-snowflake-picks-clustering-key-monitors",
+"first_seen": "2026-12-13",
+"days_seen": 2
+},
+{
+"title": "Parquet Direct tables now bill a separate ICEBERG_DATA_REGISTRATION line item at 0.35 Platform Credits per TB \u2014 charged from Dec 2 for the bytes each table creation, manual refresh and auto-refresh\u2026",
+"sev": "normal",
+"key": "parquet-direct-tables-bill-separate-icebergdataregistration-line",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A new Credit Consumption Table took effect 2026-12-18 and it contradicts a release note published four days earlier \u2014 the Dec 14 data-quality note says the credit multiplier for scheduled FRESHNESS\u2026",
+"sev": "normal",
+"key": "credit-consumption-table-took-effect-20261218-contradicts",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Gen 2 warehouse premium is cloud-dependent and the rate sheet is the only place that says so \u2014 Table 1(b) effective 2026-12-18: AWS and GCP 1.35 credits/hour at XS against Standard's 1.0 (a 1.35\u00d7\u2026",
+"sev": "normal",
+"key": "gen-warehouse-premium-clouddependent-rate-sheet-only",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Materialized virtual columns are generally available and can prune on expressions that normally cannot \u2014 add MATERIALIZED to a virtual column definition (line_total NUMBER(38,2) AS (quantity\u2026",
+"sev": "normal",
+"key": "materialized-virtual-columns-generally-available-prune-expressions",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "UUIDV7() is generally available, and EXTRACT can pull the embedded millisecond timestamp back out \u2014 time-ordered v7 UUIDs, with EXTRACT(EPOCH_MILLISECOND FROM id) recovering the creation time.",
+"sev": "normal",
+"key": "uuidv7-generally-available-extract-pull-embedded-millisecond",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Dynamic Tables incremental refresh now reuses stored values for top-level LEAD/LAG, which is the SCD Type 2 shape \u2014 this is the only December entry on the whole 2026 performance-improvements page\u2026",
+"sev": "normal",
+"key": "dynamic-tables-incremental-refresh-reuses-stored-values",
+"first_seen": "2026-12-06",
+"days_seen": 9
+},
+{
+"title": "Orphan file deletion for Snowflake-managed Iceberg tables entered preview, tagging-only by default and S3-only \u2014 Snowflake detects unreferenced files in your table storage, tags them, and deletes\u2026",
+"sev": "normal",
+"key": "orphan-file-deletion-snowflakemanaged-iceberg-tables-entered",
+"first_seen": "2026-12-04",
+"days_seen": 7
+},
+{
+"title": "Snowpark Python SQL injection CVE-2026-15062 is rated CVSS 9.6 Critical by Snowflake's own CNA with no NVD primary score and no CPE data at all \u2014 three injection paths below 1.53.0\u2026",
+"sev": "high",
+"key": "snowpark-python-sql-injection-cve202615062-rated-cvss",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Snowpark Python 1.60.0 pins snowflake-connector-python<5.0.0, which makes CVE-2026-123859 unfixable on Python 3.10 \u2014 the arithmetic, from published PyPI metadata: the 4.x fix is 4.8.1 (2026-10-26)\u2026",
+"sev": "high",
+"key": "every-scanner-route-ran-returns-clean-cvss",
+"first_seen": "2026-11-21",
+"days_seen": 2
+},
+{
+"title": "Snowflake's own recommended-version table would pass a Snowpark build three releases below the CVE fix \u2014 the client support policy recommends \"Snowpark Library for Python 1.44.0 (or later)\" with a\u2026",
+"sev": "normal",
+"key": "snowflake-recommendedversion-table-pass-snowpark-build-three",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Tokenization policies are generally available and keep plaintext out of the protected table entirely \u2014 tokenize at ingestion through external functions or UDFs, then read tokenized data at query time\u2026",
+"sev": "normal",
+"key": "tokenization-policies-generally-available-keep-plaintext-out",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Feature policies can now block ALTER as well as CREATE, so a requirement holds for an object's lifetime \u2014 10.43 made blocked_creation_alteration_rules generally available; it evaluates on CREATE\u2026",
+"sev": "normal",
+"key": "feature-policies-block-alter-well-create-requirement",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "A third-party cloud storage failure degraded Snowflake across multiple regions for 9h40m on Dec 13\u201314 \u2014 INC20000401, impact 17:30 UTC Dec 13 to 03:10 UTC Dec 14, preliminary root cause \"a third-party\u2026",
+"sev": "normal",
+"key": "thirdparty-cloud-storage-failure-degraded-snowflake-multiple",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A misrouted configuration change took Snowpark Container Services down in one region for two hours on Nov 24 \u2014 INC20000372, 19:23\u201321:22 UTC. Blocked Openflow sign-in, Notebook start/resume, Streamlit\u2026",
+"sev": "normal",
+"key": "misrouted-configuration-change-took-snowpark-container-services",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force, no opt-out: opening a Snowflake App Runtime app needs USAGE on the Application Service as of the 10.44 rollout; MONITOR and OPERATE no longer suffice.",
+"sev": "normal",
+"key": "opening-snowflake-app-runtime-app-required-usage",
+"first_seen": "2026-12-15",
+"days_seen": 2
+},
+{
+"title": "The opt-out window that already closed: DISABLE_EXECUTE_DATA_METRIC_FUNCTION_GRANT_TO_PUBLIC had to be TRUE before the SNOWFLAKE database setup or upgrade created the grant.",
+"sev": "normal",
+"key": "optout-window-already-closed-disableexecutedatametricfunctiongranttopublic-true-",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Set INCLUDE_PROTECTED_USER_DATA = FALSE now if user names or emails are sensitive in your account.",
+"sev": "normal",
+"key": "set-includeprotecteduserdata-false-user-names-emails-sensitive",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-01-18 (27 days): SNOWFLAKE$DEFAULT_EMAIL begins customer-visible sending.",
+"sev": "normal",
+"key": "20270118-default-email-notification-integration-snowflake-defaultemail",
+"first_seen": "2026-11-17",
+"days_seen": 11
+},
+{
+"title": "January 2027, month precision only: bundle 2026_07 becomes Generally Enabled, which also completes CORTEX_MODELS_ALLOWLIST deprecation (settable only to 'None') and embedding-model RBAC enforcement.",
+"sev": "high",
+"key": "january-2027-202607-bundle-becomes-generally-enabled",
+"first_seen": "2026-11-23",
+"days_seen": 8
+},
+{
+"title": "Legacy Notebooks moved out to 2027-04-30 / 2027-05-31 (creation disabled / execution and editing disabled), explicitly replacing the earlier 2026-09-01 and November 2026 dates, because of \"regional\u2026",
+"sev": "normal",
+"key": "legacy-notebooks-end-20270430-creation-20270531-execution",
+"first_seen": "2026-11-25",
+"days_seen": 3
+},
+{
+"title": "Already landed on Nov 19, and it breaks output parsing: EXECUTE CODE BUNDLE and EXECUTE NOTEBOOK PROJECT now return a single nullable RETURN_VALUE column instead of a status or result column carrying\u2026",
+"sev": "normal",
+"key": "already-landed-nov-breaks-output-parsing-execute",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Rate-model change with no date: the Credit Consumption Table's footnotes 16 and 22 both state that charges for Logging \"will soon be replaced with charges for Telemetry Data Ingest.\" That moves the\u2026",
+"sev": "normal",
+"key": "ratemodel-change-date-credit-consumption-table-footnotes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"databricks": {
+"status": "urgent",
+"items": [
+{
+"title": "A PAT or OAuth secret created without a lifetime now expires in 14 days, replacing a default of up to two years \u2014 not \"no expiry\", which is how this change has been described.",
+"sev": "normal",
+"key": "pat-oauth-secret-created-lifetime-expires-days",
+"first_seen": "2026-12-16",
+"days_seen": 5
+},
+{
+"title": "Neither cloud's credential-lifetime text names a pricing tier; the tier restriction belongs to the ingress requirement beside it.",
+"sev": "normal",
+"key": "neither-cloud-credentiallifetime-text-names-pricing-tier",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "New Databricks accounts now deny API access until an admin adds ingress allow rules \u2014 in force since 2026-12-17, not a future deadline.",
+"sev": "high",
+"key": "databricks-accounts-deny-api-access-admin-adds",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No DBR maintenance update has been published on any supported LTS line since 2026-11-24, while DBR 19 shipped on 12-02, 12-07 and 12-14. Measured on both clouds: the maintenance page's newest entry\u2026",
+"sev": "normal",
+"key": "dbr-maintenance-update-published-supported-lts-line",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Four Delta write behaviour changes began rolling out on or after 2026-12-10 on DBR 19+ and serverless, and three of them can reject a working job.",
+"sev": "normal",
+"key": "four-delta-write-behaviour-changes-began-rolling",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Search optimization went GA on 2026-12-17 and needs DBR 19, a clustered or partitioned UC managed table, and Predictive Optimization.",
+"sev": "normal",
+"key": "search-optimization-went-20261217-needs-dbr-clustered",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The two Databricks surfaces disagree on whether CREATE SEARCH INDEX still works.",
+"sev": "normal",
+"key": "two-databricks-surfaces-disagree-whether-create-search",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ALTER TABLE ... REPLACE PARTITIONED BY WITH CLUSTER BY gained DRY RUN on DBR 19 (2026-12-11), reporting the file-rewrite count before you commit. Paired with OPTIMIZE EXTENDED (Beta, 2026-12-07)\u2026",
+"sev": "normal",
+"key": "alter-table-replace-partitioned-cluster-accepts-dry",
+"first_seen": "2026-12-15",
+"days_seen": 5
+},
+{
+"title": "CREATE OR REPLACE VIEW became an in-place update on DBR 19 and serverless on 2026-12-02; compliance-security-profile workspaces get it 2027-01-05. Grants, tags and comments are preserved, with one\u2026",
+"sev": "normal",
+"key": "create-replace-view-became-inplace-update-dbr",
+"first_seen": "2026-12-11",
+"days_seen": 2
+},
+{
+"title": "A managed default_mcp_access ABAC policy will grant account users EXECUTE on every Databricks-provided MCP in the system catalog, and the opt-out tag was renamed under you.",
+"sev": "normal",
+"key": "managed-defaultmcpaccess-abac-policy-grant-account-users",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A skill is now a first-class Unity Catalog securable at catalog.schema.skill, governed by the same grants, tags and audit as a table.",
+"sev": "normal",
+"key": "skills-firstclass-unity-catalog-securable-confirmed-governed",
+"first_seen": "2026-10-13",
+"days_seen": 3
+},
+{
+"title": "The Settings API now rejects requests that disable partner-powered AI features, and the only remaining way to turn it off is to contact your account team.",
+"sev": "normal",
+"key": "settings-api-rejects-requests-disable-partnerpowered-features",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Compromised-credential detection for PATs and OAuth secrets is on by default as of 2026-12-19, and it can revoke a credential or strip high-risk scopes without asking.",
+"sev": "normal",
+"key": "compromisedcredential-detection-pats-oauth-secrets-default-20261219",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Unpaginated list catalogs / list schemas / list tables calls will be rejected with HTTP 400; today they are rate-limited into HTTP 429. No date is published.",
+"sev": "normal",
+"key": "unpaginated-list-catalogs-list-schemas-list-tables",
+"first_seen": "2026-11-20",
+"days_seen": 4
+},
+{
+"title": "AWS and GCP serverless networking charges both start 2027-01-01 but charge for opposite things, and the shared pricing FAQ contradicts the GCP page.",
+"sev": "normal",
+"key": "aws-gcp-serverless-networking-charges-start-20270101",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Unity Gateway trace writes become billable on or after 2027-01-05, on a table whose lifecycle Databricks explicitly does not manage.",
+"sev": "normal",
+"key": "unity-gateway-trace-writes-become-billable-20270105",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "Three new cost surfaces landed in December and two are Beta: system.ai_gateway.cost (request-level Unity Gateway spend, 12-17), the attributed cost system table (12-08, SQL-warehouse queries only\u2026",
+"sev": "normal",
+"key": "three-cost-surfaces-landed-december-two-beta",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Lakebase swaps a Postgres commit's Paxos quorum through joint consensus driven by a separate Storage Controller, so scaled-to-zero computes are never woken.",
+"sev": "normal",
+"key": "lakebase-swaps-postgres-commit-paxos-quorum-joint",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The Lakebase streaming sink now writes to PostgreSQL 19, taking the supported range to 14\u201319 (DBR 19, 2026-12-14).",
+"sev": "normal",
+"key": "lakebase-streaming-sink-writes-postgresql-taking-supported",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "A Lakeflow Connect SQL Server CDC target table can be repaired without a full refresh (Beta, 2026-12-15) \u2014 a repair moves the CDC cursor and can merge a fresh source snapshot while keeping existing\u2026",
+"sev": "normal",
+"key": "lakeflow-connect-gained-cdc-targettable-repair-full",
+"first_seen": "2026-12-17",
+"days_seen": 5
+},
+{
+"title": "Databricks CLI v1.32.0 (2026-12-17) rejects bundle resource keys containing , and renaming a deployed resource recreates it.",
+"sev": "normal",
+"key": "databricks-cli-v1320-20261217-rejects-bundle-resource",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "DBR 19's 2026-12-07 drop jumped databricks-sdk-java from 0.53.0 to 0.141.0 and Netty 4.2.13 \u2192 4.2.18 in one maintenance update.",
+"sev": "normal",
+"key": "dbr-20261207-update-jumped-databrickssdkjava-0530-01410",
+"first_seen": "2026-12-16",
+"days_seen": 3
+},
+{
+"title": "No Databricks-platform or Delta Lake CVE was published in the 2026-11-22 .. 2026-12-22 window on the surfaces I checked. api.osv.dev returns zero vulns for databricks-sql-connector, databricks-sdk\u2026",
+"sev": "normal",
+"key": "databricksplatform-delta-lake-cve-published-20261122-20261222",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Databricks' Java4Shell assessment is still stamped \"As of November 19 at 10 AM Pacific Time\" and describes a two-phase response whose second phase has no completion notice.",
+"sev": "normal",
+"key": "databricks-java4shell-assessment-still-stamped-november-pacific",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MLflow CVE-2026-150441 affects 3.7.0 through 3.17.x and the fix (3.18.0) ships on no Databricks Runtime ML \u2014 but I did NOT flag it, because reachability on Databricks is unestablished.",
+"sev": "high",
+"key": "mlflow-cve2026150441-affects-370-317x-fix-3180",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-31 (9 days) \u2014 First credentials killed by the 14-day default.",
+"sev": "normal",
+"key": "20261231-days-first-credentials-killed-14day-default",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-01-01 (10 days) \u2014 Lakewatch query page retired and saved queries are not migrated for you: \"Migrate any queries you want to keep before that date.\" Explorations replaces it.",
+"sev": "normal",
+"key": "20270101-days-lakewatch-query-page-retired-saved",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "2027-01-01 (10 days) \u2014 AWS serverless hourly private-endpoint charges begin; GCP serverless public-connectivity per-GB charges begin.",
+"sev": "normal",
+"key": "20270101-aws-serverless-hourly-private-endpoint-charges",
+"first_seen": "2026-12-01",
+"days_seen": 4
+},
+{
+"title": "2027-01-05 (14 days) \u2014 Unity Gateway trace writes become billable under UNIFIED_TRACING; and CREATE OR REPLACE VIEW moves to in-place updates for compliance-security-profile workspaces.",
+"sev": "normal",
+"key": "20270105-days-unity-gateway-trace-writes-become",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "2027-01-20 (29 days) \u2014 AI/BI Dashboard Materialization enabled by default.",
+"sev": "normal",
+"key": "20270120-days-aibi-dashboard-materialization-enabled-default",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-01-31 (40 days) \u2014 Meta Llama 3.3 70B Instruct retired in Europe and Asia Pacific (batch inference too, in APAC); remains available elsewhere.",
+"sev": "normal",
+"key": "20270131-days-meta-llama-33-70b-instruct",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-02-01 (41 days) \u2014 AI Functions that today require DBR 15.4 LTS+ will require DBR 17.3 LTS+ and return an error below it.",
+"sev": "normal",
+"key": "20270201-functions-required-dbr-154-lts-require",
+"first_seen": "2026-12-16",
+"days_seen": 2
+},
+{
+"title": "2027-03-15 (83 days) \u2014 The 14-day default and the one-year cap reach all existing accounts; API network access controls become enforced for existing accounts; MFA bypass exceptions drop from 14 days\u2026",
+"sev": "normal",
+"key": "20270315-days-14day-default-oneyear-cap-reach",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "March 2027 \u2014 Simba Spark ODBC Driver support ends (month only, no day published); archive downloads are removed after that.",
+"sev": "normal",
+"key": "march-2027-simba-spark-odbc-driver-support",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "DBR 20, undated \u2014 TLS 1.0/1.1 and TLS_RSA_ cipher suites disabled (JDK 21 defaults), failing JVM connections with javax.net.ssl.SSLHandshakeException; adding TLS 1.0/1.1 to a client's protocol list\u2026",
+"sev": "normal",
+"key": "dbr-date-published-tls-1011-tlsrsa-cipher",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "2027-08-19 and after \u2014 all Unity Catalog managed tables are upgraded to catalog commits once DBR 15.4 LTS reaches end of support.",
+"sev": "normal",
+"key": "every-unity-catalog-managed-table-upgraded-catalog",
+"first_seen": "2026-11-23",
+"days_seen": 7
+},
+{
+"title": "Date passed, not confirmed discharged \u2014 the Genie One MCP Beta endpoint /api/2.0/mcp/genie was to reach end of life on 2026-11-30, and 22 days later both the whats-coming page and the genie-mcp doc\u2026",
+"sev": "high",
+"key": "date-passed-execution-unconfirmed-genie-one-mcp",
+"first_seen": "2026-12-21",
+"days_seen": 2
+}
+]
+},
+"bigquery": {
+"status": "ok",
+"items": [
+{
+"title": "CVE-2026-126054 (Critical) let an authenticated attacker read private files and create files across tenant repositories in Dataform, BigQuery Studio and Colab Enterprise \u2014 path traversal in\u2026",
+"sev": "high",
+"key": "cve2026126054-critical-path-traversal-dataform-bigquery-studio",
+"first_seen": "2026-11-20",
+"days_seen": 20
+},
+{
+"title": "CVE-2026-110740 (High) let an authenticated attacker delete branches and tags in other customers' Dataform repositories via the workspaces.deleteBranch API with crafted relative path segments.",
+"sev": "high",
+"key": "cve2026126054-carries-only-cvss-40-vector-cpes",
+"first_seen": "2026-11-21",
+"days_seen": 19
+},
+{
+"title": "Both BigQuery CVEs are scored only by Google's own CNA in CVSS 4.0 \u2014 there is no NVD primary score and no CVSS 3.1 score of any kind.",
+"sev": "normal",
+"key": "bigquery-cves-cvss-40only-filed-secondary-google",
+"first_seen": "2026-12-11",
+"days_seen": 2
+},
+{
+"title": "Google's CNA files BigQuery's affected ranges as versionType: date, which no version comparator can evaluate.",
+"sev": "normal",
+"key": "google-cna-files-bigquery-affected-ranges-versiontype",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "No BigQuery, Dataform, Colab Enterprise or Google Cloud entry exists in CISA KEV \u2014 measured today against the live catalog (catalogVersion 2026.12.18, 1,861 entries, released 2026-12-18T19:46:51Z)\u2026",
+"sev": "high",
+"key": "bigquery-dataform-colab-enterprise-google-cloud-entry",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "TabFM on BigQuery has billed per token since 2026-11-21, at $0.05/mtok input and $0.20/mtok output on top of slots or bytes processed.",
+"sev": "normal",
+"key": "tabfm-token-billing-force-20261121-005mtok-input",
+"first_seen": "2026-12-09",
+"days_seen": 3
+},
+{
+"title": "TabFM 1.1 raised the input ceiling to 80,000 training rows and 128 feature columns two days after token billing began, taking the worst-case bill for one AI.PREDICT call from $0.10 to $2.05. The\u2026",
+"sev": "normal",
+"key": "tabfm-11-raised-input-ceiling-000-training",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "n_ensembles is the one TabFM knob that scales your bill linearly, defaults to 4, and accepts 1\u201332. The docs state plainly that raising it \"improves prediction accuracy and stability with a linear\u2026",
+"sev": "normal",
+"key": "nensembles-one-tabfm-knob-scales-bill-linearly",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "TimesFM 3.0's token-pricing enforcement date is still an unfilled placeholder on the public pricing page, and its own target date passed 8 days ago.",
+"sev": "high",
+"key": "timesfm-30-tokenpricing-enforcement-date-still-unfilled",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "EmbeddingGemma 2 bills $0.02 per 1,000,000 input tokens with output embeddings free, and truncates each input at 8,192 tokens.",
+"sev": "normal",
+"key": "embeddinggemma2-preview-192token-context-bills-002-million",
+"first_seen": "2026-12-07",
+"days_seen": 4
+},
+{
+"title": "In-place edition upgrades for commitments and reservations are in Preview, upgrade-only, and fail outright if the move would add a single flexible slot.",
+"sev": "normal",
+"key": "inplace-edition-upgrades-commitments-reservations-preview-upgradeonly",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Conditional reservation assignments route jobs by CEL expressions over job labels or job IDs, with numeric precedence resolving overlapping rules (Preview).",
+"sev": "normal",
+"key": "conditional-reservation-assignments-route-jobs-cel-expressions",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "reservation_override_mode and disable_on_demand_billing are GA as project- and organization-level options.",
+"sev": "normal",
+"key": "reservationoverridemode-disableondemandbilling-project-organizationlevel-options",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Compute cost attribution charges an administration project's reservation capacity back to the query projects that consumed it (Preview).",
+"sev": "normal",
+"key": "compute-cost-attribution-charges-administration-project-reservation",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Project caps (scheduling policies) cap maximum slots and concurrency per project inside a reservation (GA), Enterprise and Enterprise Plus only.",
+"sev": "normal",
+"key": "project-caps-scheduling-policies-maximum-slots-explicitly",
+"first_seen": "2026-11-12",
+"days_seen": 10
+},
+{
+"title": "Stream-to-table joins land in continuous queries, removing the lookup-cache-and-restart pattern for slowly changing dimensions (Preview).",
+"sev": "normal",
+"key": "streamtotable-joins-land-continuous-queries-removing-lookupcacheandrestart",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Format-preserving encryption functions are GA in BigQuery, for encrypting card numbers, SSNs and customer IDs in place while keeping the format that downstream joins and validators depend on.",
+"sev": "normal",
+"key": "formatpreserving-encryption-functions-encrypting-creditcard-numbers-ssns",
+"first_seen": "2026-12-12",
+"days_seen": 2
+},
+{
+"title": "VECTOR_SEARCH gains a single-query syntax (GA) that improves performance when you search for exactly one vector \u2014 the common per-request RAG shape, which previously paid the cost of the batch form.",
+"sev": "normal",
+"key": "vectorsearch-gains-singlequery-syntax-improves-performance-search",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The Migration Service's interactive SQL translator now suggests query rewrites aimed at slot consumption and bytes scanned (Preview), and separately gained Databricks SQL / Spark SQL 3.x and 4.x\u2026",
+"sev": "normal",
+"key": "migration-service-interactive-sql-translator-suggests-query",
+"first_seen": "2026-12-08",
+"days_seen": 2
+},
+{
+"title": "Cross-cloud connections to AWS, Azure and Salesforce Data 360 are GA from all BigQuery regions, with more feature coverage than Omni-based standard connections.",
+"sev": "normal",
+"key": "crosscloud-connections-aws-azure-salesforce-data-360",
+"first_seen": "2026-12-01",
+"days_seen": 10
+},
+{
+"title": "GEOGRAPHY becomes a native column type in Lakehouse-managed Iceberg V3 tables, readable and writable from Spark (Preview).",
+"sev": "normal",
+"key": "geography-becomes-native-column-type-lakehousemanaged-iceberg",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "google-cloud-bigquery dropped Python 3.10 at 3.47.1 (2026-12-03), so a 3.10 interpreter resolves 3.47.0 and exits 0 \u2014 without the ReDoS fix that shipped in 3.47.2. Measured from PyPI metadata\u2026",
+"sev": "normal",
+"key": "googlecloudbigquery-dropped-python-310-3471-20261203-310",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The BigQuery Storage API v1beta1 lost access on 2026-11-20, five days before Google published the deprecation note, and only projects with recorded usage between 2026-03-01 and 2026-08-31 kept it.",
+"sev": "high",
+"key": "bigquery-storage-api-v1beta1-lost-access-20261120",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Pipeline data lineage reporting is off by default, correcting the 2026-11-12 announcement.",
+"sev": "normal",
+"key": "pipeline-data-lineage-reporting-off-default-correcting",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The Pipelines & Connections page is GA and permanently replaces Data transfers, Scheduling and Scheduled queries in the console navigation.",
+"sev": "normal",
+"key": "20261214-today-pipelines-connections-page-permanently-replaces",
+"first_seen": "2026-12-14",
+"days_seen": 7
+},
+{
+"title": "2027-01-31 (40 days) \u2014 the BigQuery Data Transfer Service Shopify connector drops the legacyMode field from the DeliveryProfile schema and permitSkuSharing from FulfillmentService.",
+"sev": "normal",
+"key": "bigquery-data-transfer-service-shopify-drops-two",
+"first_seen": "2026-11-29",
+"days_seen": 4
+},
+{
+"title": "2027-04-26 (125 days) \u2014 core graph processing for BigQuery Graph becomes Enterprise / Enterprise Plus only; Standard edition and on-demand billing stop being supported for it.",
+"sev": "normal",
+"key": "20270426-125-days-core-graph-processing-bigquery",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The BigQuery Graph overview page carries no trace of that cutoff.",
+"sev": "normal",
+"key": "bigquery-graph-overview-page-carries-trace-cutoff",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-08-31 (252 days) \u2014 BigQuery Storage API v1beta1 full shutdown; calls return NOT_FOUND. Access restriction has been in force since 2026-11-20.",
+"sev": "normal",
+"key": "20270831-274-days-storage-api-v1beta1-full",
+"first_seen": "2026-11-30",
+"days_seen": 3
+},
+{
+"title": "Undated \u2014 TimesFM 3.0 token-pricing enforcement.",
+"sev": "high",
+"key": "undated-timesfm-30-tokenpricing-enforcement",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Nothing in this lane is act-now today: both in-window CVEs were patched server-side (2026-10-01 and 2026-10-10) with \"no customer action is required\", neither appears in CISA KEV \u2014 measured against\u2026",
+"sev": "high",
+"key": "nothing-lane-actnow-today-inwindow-cves-patched",
+"first_seen": "2026-12-18",
+"days_seen": 3
+}
+]
+},
+"redshift": {
+"status": "urgent",
+"items": [
+{
+"title": "Redshift patch 208 shipped 2026-12-14 with Iceberg result caching, temp tables on Concurrency Scaling, and catalog write-back of S3 Tables statistics \u2014 the CURRENT-track build is 1.0.613398.\u2026",
+"sev": "normal",
+"key": "redshift-patch-208-shipped-20261214-iceberg-result",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Patch 207's build numbers are HIGHER than patch 208's, so SELECT version() cannot be ordered to infer a patch level \u2014 patch 208 is 1.0.613398 (released December 14, 2026) while patch 207 carries\u2026",
+"sev": "normal",
+"key": "patch-207-build-numbers-higher-patch-208",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Patch 207 carries the re:Invent launches: Serverless express configuration, trusted identity propagation for IAM, Metadata Discovery and Iceberg AS OF TIMESTAMP time travel \u2014 plus\u2026",
+"sev": "normal",
+"key": "patch-207-carries-invent-launches-serverless-express",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Patch 208 fixes two \"degrades until you restart the cluster\" scan bugs \u2014 frequently interrupted scans gradually slowing queries, and scan performance degrading on workloads processing large VARBYTE\u2026",
+"sev": "normal",
+"key": "patch-208-fixes-two-degrades-restart-cluster",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Redshift locks a database user after 5 consecutive failed logins starting with patch 208, enabled by default \u2014 threshold configurable 2\u201350 via ALTER SYSTEM SET max_failed_login_attempts, status via\u2026",
+"sev": "normal",
+"key": "redshift-locks-database-user-consecutive-failed-logins",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Patch 208 changes Text and OpenCSV external-table scan results in 14 documented ways, on Serverless workgroups and RG provisioned clusters \u2014 and the ones that change results silently are worse than\u2026",
+"sev": "normal",
+"key": "patch-208-changes-text-opencsv-externaltable-scan",
+"first_seen": "2026-12-11",
+"days_seen": 2
+},
+{
+"title": "SHOW TABLES returns table_subtype of ICEBERG TABLE instead of DATA CATALOG TABLE for Glue Iceberg tables starting with patch 208 \u2014 except through a resource link, which still reports DATA CATALOG\u2026",
+"sev": "normal",
+"key": "show-tables-reports-glue-data-catalog-iceberg",
+"first_seen": "2026-12-15",
+"days_seen": 4
+},
+{
+"title": "Redshift Serverless express configuration runs on a fixed base of 64 RPUs you cannot configure, and scales to 512 RPUs unless you set a maximum \u2014 the base is service-managed; the optional ceiling is\u2026",
+"sev": "normal",
+"key": "redshift-serverless-express-configuration-runs-fixed-base",
+"first_seen": "2026-12-02",
+"days_seen": 2
+},
+{
+"title": "AWS's \"about 2 seconds\" for express configuration is a median of 2,727 production instances across 32 Regions in November 2026, with per-Region medians from 1.35 to 2.13 seconds \u2014 a vendor perf claim\u2026",
+"sev": "normal",
+"key": "aws-seconds-expressconfig-claim-footnoted-median-135",
+"first_seen": "2026-12-11",
+"days_seen": 2
+},
+{
+"title": "Express configuration drops password authentication, customer-managed keys, Enhanced VPC Routing, stored procedures, UDFs, streaming ingestion, federated queries and COPY into persistent tables \u2014 it\u2026",
+"sev": "normal",
+"key": "express-configuration-drops-customermanaged-kms-keys-password",
+"first_seen": "2026-12-15",
+"days_seen": 2
+},
+{
+"title": "Redshift federated permissions auto-mounts every registered warehouse's databases in every warehouse in the account \u2014 \"all databases from registered warehouse namespaces or clusters are automatically\u2026",
+"sev": "normal",
+"key": "redshift-federated-permissions-automounts-every-registered-warehouse",
+"first_seen": "2026-12-10",
+"days_seen": 2
+},
+{
+"title": "AWS Quick extended trusted identity propagation to IAM-federated users on 2026-12-15, covering the Redshift connector \u2014 Quick passes each user's identity through to Redshift, so Lake Formation\u2026",
+"sev": "normal",
+"key": "aws-quick-extended-trusted-identity-propagation-iamfederated",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "Redshift JDBC 2.3.1 restores IAM connectivity that 2.3.0 broke for every Maven Central consumer \u2014 AWS's changelog records \"an issue where IAM connections (jdbc:redshift:iam://) could fail with a\u2026",
+"sev": "normal",
+"key": "redshift-jdbc-231-restores-iam-connectivity-230",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Redshift JDBC 2.3.1 pins jackson-databind at 2.21.4, which is six patch releases behind its own line and below the floor of nine further advisories \u2014 2.21.4 genuinely is the fix for the two CVEs AWS\u2026",
+"sev": "normal",
+"key": "redshift-jdbc-231-pins-jacksondatabind-2214-six",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Redshift ODBC 2.3.2 (2026-12-18) removes the eMudhra root certificates from the bundled CA store \u2014 \"Server, identity provider, or proxy certificates that chain to a removed root are no longer\u2026",
+"sev": "normal",
+"key": "redshift-odbc-232-20261218-removes-emudhra-root",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The Redshift ODBC docs link the master CHANGELOG, which is four releases and three months stale \u2014 odbc20-install.html says \"For the latest information about ODBC driver changes, see the change log\"\u2026",
+"sev": "normal",
+"key": "odbc-changelog-aws-links-install-page-three",
+"first_seen": "2026-11-25",
+"days_seen": 4
+},
+{
+"title": "AWS shipped a Redshift extension for DuckDB (v1.1.0, DuckDB 2.0.1) that is a query pass-through, not a catalog \u2014 installed from AWS's own extension repository (CREATE EXTENSION REPOSITORY\u2026",
+"sev": "normal",
+"key": "aws-shipped-redshift-extension-duckdb-v110-duckdb",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The DuckDB extension rewrites any ? in your SQL text into a parameter marker, even inside a dollar-quoted string \u2014 AWS documents it plainly: SELECT $$colou?r$$ returns colou$1r.",
+"sev": "normal",
+"key": "redshift-extension-duckdb-rewrites-every-literal-sql",
+"first_seen": "2026-12-10",
+"days_seen": 2
+},
+{
+"title": "CREDENTIAL_PROVIDER aws_default_chain can silently connect the DuckDB extension as a different identity than you intended \u2014 AWS documents that a profile selected through AWS_PROFILE under\u2026",
+"sev": "normal",
+"key": "credentialprovider-awsdefaultchain-duckdb-attach-silently-connect-different",
+"first_seen": "2026-12-15",
+"days_seen": 2
+},
+{
+"title": "CVE-2026-119084, unsafe reflection in Redshift JDBC before 2.3.0, has no NVD primary score and two vendor scores 1.1 points apart across a severity tier \u2014 NVD has carried it as \"Awaiting Analysis\"\u2026",
+"sev": "high",
+"key": "zero-cves-published-window-newest-redshift-advisories",
+"first_seen": "2026-10-01",
+"days_seen": 5
+},
+{
+"title": "CVE-2026-115418 in @aws-cdk/aws-redshift-alpha grants Redshift superuser-privileged SQL execution, and upgrading alone does not remediate it \u2014 SQL injection in the database-query custom resource\u2026",
+"sev": "high",
+"key": "cve2026115418-sql-injection-awscdkawsredshiftalpha-lets-crafted-user",
+"first_seen": "2026-10-27",
+"days_seen": 13
+},
+{
+"title": "Zero CISA KEV entries name Amazon, AWS or Redshift \u2014 measured against the live catalog today, catalogVersion 2026.12.18, dateReleased 2026-12-18T19:46:51Z, 1,861 entries: matching redshift|amazon|aws\u2026",
+"sev": "high",
+"key": "zero-cisa-kev-entries-name-amazon-aws",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Redshift ODBC 1.x end of support \u2014 2026-12-31 (9 days), with the vendor's own page naming two different days.",
+"sev": "normal",
+"key": "redshift-odbc-1x-end-support-20261231-days",
+"first_seen": "2026-11-23",
+"days_seen": 7
+},
+{
+"title": "Patch 208's behavior changes are live but still filed under \"Upcoming\".",
+"sev": "normal",
+"key": "patch-208-behavior-changes-live-still-filed",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Redshift JDBC 2.3.0 from Maven Central cannot open an IAM connection \u2014 if you upgraded to 2.3.0 to remediate CVE-2026-119084 and your apps use jdbc:redshift:iam://, move to 2.3.1. AWS's security\u2026",
+"sev": "high",
+"key": "cve2026119084-rce-unsafe-class-loading-redshift-jdbc",
+"first_seen": "2026-11-04",
+"days_seen": 21
+},
+{
+"title": "ODBC sslmode semantics changed twice in two releases. 2.3.0 moved the default from verify-ca to verify-full (host name now checked; a mismatch warns when sslmode is unset but fails when it is set\u2026",
+"sev": "normal",
+"key": "odbc-sslmode-semantics-changed-twice-two-releases",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Iceberg DELETE on Lake Formation tables needs the DELETE permission from patch 202 on \u2014 UPDATE and MERGE need both INSERT and DELETE, and all Iceberg DML needs ALTER. Principals that previously\u2026",
+"sev": "normal",
+"key": "redshift-iceberg-lf-delete-permission",
+"first_seen": "2026-08-13",
+"days_seen": 30
+}
+]
+},
+"fabric": {
+"status": "ok",
+"items": [
+{
+"title": "Fabric adds a zero-provisioned F0 SKU and per-workload on-demand billing, billed unsmoothed at 1\u00d7\u20133\u00d7 pay-as-you-go \u2014 on-demand consumption is measured in CU-hours with no smoothing, and the\u2026",
+"sev": "normal",
+"key": "fabric-adds-zeroprovisioned-sku-perworkload-ondemand-billing",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Enabling on-demand billing for Data Warehouse is a capacity-wide switch, not a per-workspace opt-in \u2014 \"every workspace in the capacity with a warehouse or SQL analytics endpoint begins consuming\u2026",
+"sev": "normal",
+"key": "enabling-ondemand-billing-data-warehouse-capacitywide-switch",
+"first_seen": "2026-12-01",
+"days_seen": 3
+},
+{
+"title": "OneLake transactions can now be billed outside Fabric capacity, which decouples data access from capacity throttling \u2014 previously \"accessing OneLake required active Fabric capacity, so pausing or\u2026",
+"sev": "normal",
+"key": "onelake-transactions-billed-separately-fabric-capacity-decouples",
+"first_seen": "2026-12-06",
+"days_seen": 2
+},
+{
+"title": "New metadata sync for the SQL analytics endpoint is GA and builds the SQL catalog from Delta transaction logs \u2014 an external-tables architecture reads the Delta log, tracks schema and data changes on\u2026",
+"sev": "normal",
+"key": "metadata-sync-sql-analytics-endpoint-builds-sql",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "The endpoint upgrade path reports PartiallySucceeded as a V2 endpoint whose failed tables \"stay on legacy metadata sync and don't sync automatically\" \u2014 that is the failure mode to watch, because the\u2026",
+"sev": "normal",
+"key": "endpoint-upgrade-path-reports-partiallysucceeded-endpoint-whose",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "queryinsights.sql_pool_insights gained vnode utilization, turning the pressure flag into a trend \u2014 three new GA columns: vnodes_used (peak in the interval), max_vnodes_available (ceiling from your\u2026",
+"sev": "normal",
+"key": "queryinsightssqlpoolinsights-gained-vnode-utilization-turning-pressure-flag",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Disabling V-Order on a Fabric warehouse is irreversible \u2014 \"you can't turn it back on\" \u2014 Microsoft's own medallion tuning guidance says leave V-Order on unless you have tested a write-heavy workload\u2026",
+"sev": "normal",
+"key": "disabling-vorder-fabric-warehouse-oneway-door-microsoft",
+"first_seen": "2026-12-05",
+"days_seen": 3
+},
+{
+"title": "Scalar T-SQL UDFs are GA in Fabric Warehouse and the SQL endpoint, with two inlining techniques you do not choose \u2014 \"Fabric determines the applicable inlining technique from the function definition\"\u2026",
+"sev": "normal",
+"key": "scalar-udfs-fabric-data-warehouse-two-inlining",
+"first_seen": "2026-12-05",
+"days_seen": 2
+},
+{
+"title": "Catalog Federation in OneLake is GA, exposing an external catalog as a Mirrored Catalog item over the Iceberg REST catalog protocol \u2014 one OneLake managed shortcut per federated table, zero copies\u2026",
+"sev": "normal",
+"key": "catalog-federation-onelake-exposing-external-catalog-mirrored",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Iceberg path rewriting for OneLake shortcuts is GA and fixes absolute paths at read time rather than in your files \u2014 a shortcut to an S3/ADLS/GCS Iceberg table previously let a reader open the\u2026",
+"sev": "normal",
+"key": "iceberg-path-rewriting-onelake-shortcuts-fixes-absolute",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Direct Lake on OneLake gets calculated columns GA, but only through a new User Context expression context \u2014 the Expression Context property has two values, and the compatibility table is explicit\u2026",
+"sev": "normal",
+"key": "direct-lake-onelake-calculated-columns-only-user",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Setting Value Filter Behavior to Independent cut a DirectQuery matrix from five SQL queries to four and 7s to 5.5s \u2014 Chris Webb measured a Contoso DirectQuery model against SQL Server: Coalesced\u2026",
+"sev": "normal",
+"key": "setting-value-filter-behavior-independent-cut-directquery",
+"first_seen": "2026-12-14",
+"days_seen": 4
+},
+{
+"title": "Semantic views need their tables outside the dbo schema, because dbo-inferred datasets may not survive GA \u2014 Webb's follow-up documents that semantic views can infer datasets that were never\u2026",
+"sev": "normal",
+"key": "semantic-views-need-tables-dbo-schema-dboinferred",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Azure Synapse CVE-2026-136560 is an XSS-to-spoofing flaw Microsoft has already mitigated service-side, with no customer action \u2014 MSRC's FAQ is explicit: \"This vulnerability has already been fully\u2026",
+"sev": "high",
+"key": "cve2026136560-azure-synapse-spoofing-stored-xss-labelled",
+"first_seen": "2026-12-18",
+"days_seen": 5
+},
+{
+"title": "The December MSRC CVRF holds 3,827 vulnerability records as read on 2026-12-22, revision 5260 \u2014 up from an initial release on 2026-12-08 \u2014 the Synapse CVE itself was published into the file on\u2026",
+"sev": "normal",
+"key": "december-msrc-cvrf-holds-827-vulnerability-records",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Workspace Outbound Access Protection reached GA for Real-Time Intelligence and expanded to Graph, Fabric Maps, Mirrored Catalogs and Snowflake databases \u2014 OAP now covers Eventhouse, KQL Queryset\u2026",
+"sev": "normal",
+"key": "outbound-access-protection-reached-realtime-intelligence-fabric",
+"first_seen": "2026-12-09",
+"days_seen": 11
+},
+{
+"title": "Microsoft's Fabric IQ tool guidance for Foundry agents ships samples that disable approval, share the connection to all project members, and authenticate as the signed-in user \u2014 measured in the page\u2026",
+"sev": "normal",
+"key": "microsoft-fabric-tool-guidance-foundry-agents-ships",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Fabric's public Overage and Surge Protection configuration APIs started returning 403 FeatureNotAvailable \"after about 12/17\" \u2014 all four are affected: Capacities Get/Update Overage Configuration and\u2026",
+"sev": "normal",
+"key": "fabric-public-overage-surge-protection-configuration-apis",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A schedule created or owned by a service principal is suspended \u2014 not rejected \u2014 when you link it to Variable Library control \u2014 opened 2026-12-22. \"The schedule will accept the linking but the\u2026",
+"sev": "normal",
+"key": "schedule-created-owned-service-principal-suspended-rejected",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Fabric audit events are missing in the Purview portal for capacities in Spain Central and Denmark East \u2014 notebook, Spark, lakehouse and warehouse activity from Fabric workloads on those capacities is\u2026",
+"sev": "normal",
+"key": "fabric-audit-events-missing-purview-portal-capacities",
+"first_seen": "2026-12-17",
+"days_seen": 5
+},
+{
+"title": "An Invoke pipeline activity using a workspace identity for the first time fails with UserAccessTokenException after leaving the parent \"In progress\" for ~30 minutes \u2014 the parent then fails with error\u2026",
+"sev": "normal",
+"key": "invoke-pipeline-activity-using-workspace-identity-first",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Microsoft published a Project Osmos benchmark that rejected one of its own three trials, with per-session CU numbers \u2014 the customer-consolidation trial passed all 25 independent checks including 400\u2026",
+"sev": "normal",
+"key": "microsoft-published-project-osmos-benchmark-rejected-one",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-18, already in force: Microsoft Copilot in Power BI and Fabric is on by default and standalone Power BI Copilot is off by default.",
+"sev": "normal",
+"key": "20261218-day-past-force-microsoft-copilot-power",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "2027-01-15 (24 days): standalone Power BI Copilot retires, including app-scoped Copilot (preview).",
+"sev": "normal",
+"key": "20270115-days-standalone-power-copilot-retires-including",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-01-22 (31 days): the Q&A virtual analyst on dashboards in the Power BI iOS app retires \u2014 earlier than previously announced.",
+"sev": "normal",
+"key": "20270122-virtual-analyst-dashboards-power-ios-app",
+"first_seen": "2026-12-16",
+"days_seen": 5
+},
+{
+"title": "\"By mid-December 2026\" has passed for the unified SQL pools API change, and the second phase is month-precise.",
+"sev": "normal",
+"key": "middecember-2026-passed-unified-sql-pools-api",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The ODBC\u2192ADBC key dates are quarter- and month-precise, and the authoritative page says Late Q2 2027 for the Desktop/gateway removal \u2014 not \"Spring 2027\".\u2026",
+"sev": "high",
+"key": "odbc-adbc-key-dates-quarter-monthprecise-authoritative",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Fabric Runtime 1.3 is unchanged and deliberately undated beyond the month. data-engineering/lifecycle (ms.date 2026-07-24) carries the EOSA date \"September 30, 2026\\\\\" and the footnote \"Runtime 1.3\u2026",
+"sev": "normal",
+"key": "fabric-runtime-13-unchanged-deliberately-undated-month",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Runtime 2.0's Delta Lake 4.2 features are experimental and Spark-only \u2014 enabling them breaks cross-workload reads.",
+"sev": "normal",
+"key": "runtime-20-delta-lake-42-features-experimental",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No Power BI feature summary in January \u2014 the next full update is February 2027, stated twice in the December post.",
+"sev": "normal",
+"key": "power-feature-summary-january-next-full-update",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"challengers": {
+"status": "urgent",
+"items": [
+{
+"title": "The ClickHouse Cloud rollout freeze runs 2026-12-23 to 2027-01-03 UTC inclusive, and it starts tomorrow.",
+"sev": "normal",
+"key": "clickhouse-cloud-rollout-freeze-runs-20261223-20270103",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Two Cloud rollouts are mid-flight going into the freeze: 26.8 on the Regular channel since 2026-12-08 and 26.10 on Fast since 2026-12-16, both with end unset.",
+"sev": "normal",
+"key": "two-cloud-rollouts-midflight-going-freeze-2610",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "The changelog links inside that release-status table are dead \u2014 clickhouse.com/docs/changelogs/26.10 returns 404 (a 628,302-byte shell) for every version.",
+"sev": "normal",
+"key": "changelog-links-releasestatus-table-dead-clickhousecomdocschangelogs2610-returns",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Horizontal autoscaling went GA on 2026-12-21, two days before the freeze.",
+"sev": "normal",
+"key": "horizontal-autoscaling-went-20261221-two-days-freeze",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ClickHouse 26.12.3.7 is installable from packages.clickhouse.com (Last-Modified 2026-12-21) while the published changelog still ends at 26.11. master's CHANGELOG.md heads the 26.12 section \"FIXME (in\u2026",
+"sev": "normal",
+"key": "clickhouse-261237-installable-packagesclickhousecom-lastmodified-20261221-publis",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Ten ClickHouse patch tags landed across five lines in three days (2026-12-20 \u2192 12-22), every supported line included. 26.12.2.9/26.12.3.7, 26.11.26.6/26.11.27.9, 26.10.37.10/26.10.38.16\u2026",
+"sev": "normal",
+"key": "ten-clickhouse-patch-tags-landed-five-lines",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ClickHouse 26.12 rebuilds the server Docker image FROM scratch and makes it listen on loopback only unless a password is set.",
+"sev": "normal",
+"key": "clickhouse-2612-server-docker-images-listen-only",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "26.11's adaptive aggregator is on by default and ClickHouse measures up to 2.9\u00d7 on ClickBench aggregation queries, geomean 1.62\u00d7 at 64 threads and 1.47\u00d7 at 16. enable_adaptive_aggregator=1; it merges\u2026",
+"sev": "normal",
+"key": "adaptive-aggregator-default-measured-geomean-162-threads",
+"first_seen": "2026-11-25",
+"days_seen": 3
+},
+{
+"title": "26.11 fixes two silent-wrong-answer bugs in Iceberg reads: time columns from Parquet now return microseconds since midnight, and icebergTruncate returns UInt64 for UInt64 input.",
+"sev": "normal",
+"key": "2611-fixes-two-silentwronganswer-bugs-iceberg-reads",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "26.11 adds filesystem_isolation, a server setting that moves the server into a mount namespace where no shell is visible, enabled as best_effort by default.",
+"sev": "normal",
+"key": "2611-adds-filesystemisolation-server-setting-moves-server",
+"first_seen": "2026-12-05",
+"days_seen": 3
+},
+{
+"title": "26.11 adds read/write for the Vortex columnar format and Puffin output for Iceberg v3 deletion vectors, plus Parquet GEOMETRY/GEOGRAPHY logical types with GeospatialStatistics pruning.",
+"sev": "normal",
+"key": "2611-adds-readwrite-vortex-columnar-format-puffin",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "DuckDB 1.5.6 (2026-09-28) ships a brotli decoder byte-identical to the unpatched 2.0.0 one, and the 1.5 line is documented as supported until 2027-03-01. Measured today with the project's own\u2026",
+"sev": "urgent",
+"key": "duckdb-156-20260928-ships-brotli-decoder-byteidentical",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MotherDuck stopped accepting DuckDB 2.0.0 clients on 2026-12-03 and moved databases to the DuckDB 2.0 storage format on 2026-12-10. 2.0.0 clients \"cannot connect\" \u2014 upgrade to 2.0.1 or later; 1.4 and\u2026",
+"sev": "urgent",
+"key": "motherduck-stopped-accepting-duckdb-200-clients-20261203",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MotherDuck turned web search on by default in Agent Chat on 2026-12-17, including for organizations that never changed the setting.",
+"sev": "normal",
+"key": "motherduck-turned-web-search-default-agent-chat",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "StarRocks 4.2.1 (2026-12-16) fixes an Arrow Flight bearer-token middleware that \"accepted every RPC regardless of its Authorization header\", and no CVE id exists for it.",
+"sev": "urgent",
+"key": "starrocks-421-20261216-fixes-arrow-flight-bearertoken",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "StarRocks publishes those fixes on 4.2.1 only \u2014 4.1, 4.0 and 3.5 release notes carry none of them, and 3.5's newest build is 116 days old.",
+"sev": "urgent",
+"key": "starrocks-publishes-fixes-421-only-41-40",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "StarRocks 4.2.1 also flips seven defaults on shared-data clusters, and two of them need an ordered rolling upgrade. remote_io_scheduler_enable on by default with Data Cache + StarCache\u2026",
+"sev": "urgent",
+"key": "starrocks-421-flips-seven-defaults-shareddata-clusters",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "StarRocks 4.2.0 shipped 2026-11-27 with Iceberg format-version 4 read/write and native GEO types.",
+"sev": "urgent",
+"key": "starrocks-420-shipped-20261127-iceberg-formatversion-readwrite",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Doris branch-4.0, branch-3.1 and branch-3.0 still pin brotli 1.0.9, inside CVE-2026-111497's affected range, and no release note says so.",
+"sev": "urgent",
+"key": "cve2026111497-brotli-cvss-31-98-cisa-kev",
+"first_seen": "2026-12-10",
+"days_seen": 3
+},
+{
+"title": "Doris 4.1.6 (GA 2026-12-21) defaults skip_localhost_auth_check to false and disables the LOCAL table-valued function outright.",
+"sev": "urgent",
+"key": "doris-416-20261221-defaults-skiplocalhostauthcheck-false-disables",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Doris 4.2.0 (GA 2026-12-14) adds an S3-native inverted index format, SNII, with vendor-measured 57.4\u00d7 on a 70-billion-record agent-log benchmark.",
+"sev": "urgent",
+"key": "doris-420-20261214-adds-s3native-inverted-index",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Doris 4.2.0 adds a native UUID 16-byte type that cut a Duplicate Key table 59.8% against VARCHAR(36) on 500M random UUIDs (19.394 GB \u2192 7.792 GB), with COUNT DISTINCT 2.71\u00d7, equality lookup 3.50\u00d7 and\u2026",
+"sev": "urgent",
+"key": "doris-420-adds-native-uuid-16byte-type",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Apache Pinot 1.6.1 GA'd 2026-12-16 as a security and maintenance release, with no CVE ids attached.",
+"sev": "normal",
+"key": "apache-pinot-161-explicit-security-maintenance-release",
+"first_seen": "2026-12-18",
+"days_seen": 4
+},
+{
+"title": "Apache Druid 39.0.0 drops Java 21 and requires Java 25, and GA'd 2026-11-18 \u2014 two weeks before its GitHub release entry.",
+"sev": "normal",
+"key": "apache-druid-3900-drops-java-requires-java",
+"first_seen": "2026-11-25",
+"days_seen": 7
+},
+{
+"title": "SingleStore Helios's November 2026 CVE table names brotli 1.0.10 as the fix for CVE-2026-111497 (Critical), and that is a genuine patched build, not a downgrade.",
+"sev": "urgent",
+"key": "singlestore-8955-moves-brotli-109-1010-address",
+"first_seen": "2026-12-10",
+"days_seen": 5
+},
+{
+"title": "SingleStore's December 2026 dependency drop carries 44 OpenJDK CVEs and a parquet 1.18.1 \u2192 1.18.2 bump with four GHSAs.",
+"sev": "normal",
+"key": "singlestore-december-2026-dependency-drop-carries-openjdk",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "December also lands two behaviour changes worth knowing: pipeline DDL now cancels the associated foreground batch, and EXPLAIN/PROFILE JSON explain why a pushdown was refused.",
+"sev": "normal",
+"key": "december-lands-two-behaviour-changes-worth-knowing",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Starburst Enterprise switched to calendar versioning on 2026-11-24: 2026.6.1 LTS, powered by Trino 483, with 483-e the last -e release.",
+"sev": "normal",
+"key": "starburst-enterprise-switched-calendar-versioning-20261124-202661",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Two SEP 2026.6 changes stop a cluster from starting: the cache service now defaults to INTERNAL authentication, and 2026.6.2 removed the Warp Speed call-home properties.",
+"sev": "normal",
+"key": "two-sep-20266-changes-stop-cluster-starting",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Upstream Trino has not cut a release in 67 days \u2014 484 on 2026-10-16 is still the newest tag.",
+"sev": "normal",
+"key": "upstream-trino-cut-release-days-484-20261016",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Dremio 26.1.13 (November 2026) bumped the Brotli library in Dremio's Open Catalog service for CVE-2026-111497, and 26.1.14 updated the Java runtime for CVE-2026-114938 (Java4Shell). 26.1.15 shipped\u2026",
+"sev": "urgent",
+"key": "dremio-cloud-patched-java4shell-20261120-emudhra-item",
+"first_seen": "2026-11-28",
+"days_seen": 7
+},
+{
+"title": "Databend's newest patched build is v1.2.978-patch-1 (2026-12-22), on a release train that is almost entirely -nightly. v1.2.979-nightly (12-20), v1.2.978-nightly (12-15), v1.2.977-nightly (12-13)\u2026",
+"sev": "normal",
+"key": "databend-newest-patched-build-v12978patch1-20261222-release",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-111497 (brotli out-of-bounds write \u2192 RCE) is in CISA KEV with remediation due 2026-11-10 \u2014 42 days past \u2014 and reads 9.8 from NVD against 9.2 from Google's own CNA. Measured from the live\u2026",
+"sev": "urgent",
+"key": "cve2026111497-brotli-decoder-outofbounds-write-brotli-103",
+"first_seen": "2026-10-28",
+"days_seen": 14
+},
+{
+"title": "NVD's ClickHouse entry for that CVE is bounded at versionEndIncluding: 26.10.2.103, which marks both fully patched LTS lines as vulnerable forever.",
+"sev": "urgent",
+"key": "nvd-clickhouse-cpe-cve-stops-versionendincluding-26102103",
+"first_seen": "2026-12-11",
+"days_seen": 3
+},
+{
+"title": "Brotli reachability by engine, measured today \u2014 one CVE, six different answers.",
+"sev": "normal",
+"key": "brotli-reachability-engine-measured-today-one-cve",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Nine CISA KEV entries carry a remediation date on or after today, and none of them is an engine in this lane.",
+"sev": "high",
+"key": "nine-cisa-kev-entries-carry-remediation-date",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Four engines shipped security fixes this window with no CVE id anywhere: StarRocks, Pinot, Doris and Druid.",
+"sev": "normal",
+"key": "four-engines-shipped-security-fixes-window-cve",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-23 (TOMORROW) \u2192 2027-01-03, UTC inclusive \u2014 ClickHouse Cloud rollout freeze.",
+"sev": "normal",
+"key": "20261223-tomorrow-20270103-utc-inclusive-clickhouse-cloud",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force \u2014 Starburst 2026.6.2 and later refuse to start a catalog that still sets warp-speed.call-home., and the cache service refuses to start without cache-service.shared-secret.",
+"sev": "normal",
+"key": "already-force-starburst-202662-later-refuse-start",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force \u2014 Dremio 26.1.13+ removes eMudhra-chained root certificates from the Java and OS trust stores, and TLS validation fails after upgrade for anything that chains only to them.",
+"sev": "normal",
+"key": "already-force-dremio-26113-removes-emudhrachained-root",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force \u2014 MotherDuck rejects DuckDB 2.0.0 clients (since 2026-12-03). 1.4 and 1.5 clients still connect, but without the 2.0 optimizations and, for 1.5, without the brotli fix.",
+"sev": "urgent",
+"key": "already-force-motherduck-rejects-duckdb-200-clients",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force \u2014 Apache Druid 39.0.0 requires Java 25 and drops Java 21; Apache Pinot services require JDK 25 or newer.",
+"sev": "normal",
+"key": "date-apache-druid-3900-requires-java-druid",
+"first_seen": "2026-11-24",
+"days_seen": 12
+},
+{
+"title": "Already in force \u2014 Doris 4.1.6 defaults skip_localhost_auth_check to false and disables the LOCAL TVF; spill_aggregation_sink_mem_limit_bytes drops 64 GiB \u2192 64 MiB. Local credential-less root/admin\u2026",
+"sev": "urgent",
+"key": "already-force-doris-416-defaults-skiplocalhostauthcheck-false",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force \u2014 StarRocks 4.2.1 removes lake_metadata_cache_limit and enable_experimental_gin, raises parallel-compaction parallelism 3 \u2192 5, and cuts the Data Cache disk-expansion idle window 7200\u2026",
+"sev": "urgent",
+"key": "already-force-starrocks-421-removes-lakemetadatacachelimit-enableexperimentalgin",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-04 \u2014 ClickHouse 26.4 reached EOL in ClickHouse Private and ClickHouse Government; 26.6 is the only supported major there and its EOL is TBD.",
+"sev": "high",
+"key": "20261204-days-past-clickhouse-264-reached-end",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "2027-03-01 \u2014 DuckDB 1.5 end of life, with 1.5.6 (2026-09-28) the last build and no patched brotli on the line. 2.0.0 LTS runs to 2027-10-22.",
+"sev": "urgent",
+"key": "20270301-duckdb-15-end-life-156-20260928",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Dremio Enterprise 27.0 is \"Coming soon\" with its breaking-changes bulletin already published.",
+"sev": "normal",
+"key": "dremio-enterprise-270-listed-coming-soon-breakingchanges",
+"first_seen": "2026-11-21",
+"days_seen": 9
+}
+]
+},
+"dbhw": {
+"status": "ok",
+"items": [
+{
+"title": "32GB DDR5 RDIMM spot fell 37.5% from its October peak while contract prices rose 18.3% \u2014 TrendForce's spot average went $2,185 (Oct 12) \u2192 $1,365 (Dec 7), a 12.78% drop in the single week after Nov\u2026",
+"sev": "normal",
+"key": "32gb-ddr5-rdimm-spot-fell-375-october",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "TrendForce's DRAM contract table is stamped 2026-10-30 \u2014 53 days stale as of today \u2014 read live on 2026-12-22, the /price page carries at least three different \"Last Update\" stamps: DRAM Spot at\u2026",
+"sev": "normal",
+"key": "trendforce-dram-contract-table-stamped-20261030-days",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "DDR4 16Gb spot now trades above DDR5 16Gb \u2014 $66.00 against $50.167 \u2014 on the 2026-12-22 18:10 spot session, DDR4 16Gb (2Gx8) 3200 averaged 66.00 (\u22120.38%) while DDR5 16Gb (2Gx8) 4800/5600 averaged\u2026",
+"sev": "normal",
+"key": "ddr4-16gb-spot-trades-above-ddr5-16gb",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Micron guides DRAM tighter in 2027 than in 2026, with HBM named as the bit-supply headwind \u2014 from the fiscal Q1 2027 prepared remarks (2026-12-17): \"We still see supply-demand conditions remaining\u2026",
+"sev": "normal",
+"key": "micron-guides-dram-tighter-2027-2026-hbm",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "HPE's audited TPC-H prices 2,048 GiB of DDR5-8000 at $1,640,752 list \u2014 65.9% of the whole priced configuration \u2014 I read the executive summary line by line. 16 \u00d7 HPE 128GB 2Rx4 PC5-8000B-R Smart Kit\u2026",
+"sev": "normal",
+"key": "dl525-gen13-tpch-result-audited-bom-prices",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "The memory line carries the deepest discount on the sheet, so list BOM share overstates what you pay 3\u00d7 \u2014 HPE's own price keys give 65% off key 1a, 80% off 1b and 90% off key 1c, and key 1c is\u2026",
+"sev": "normal",
+"key": "memory-line-carries-deepest-discount-sheet-list",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "That result is still \"Result In Review\" 46 days after submission, and its own summary disagrees with the listing on the availability date \u2014 the detail page states Result In Review as read on\u2026",
+"sev": "normal",
+"key": "result-still-result-review-days-submission-summary",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No TPC result of any kind has been submitted since 2026-11-06 \u2014 the 30-day window is empty \u2014 measured today across every benchmark: TPC-H newest submission 11/06/26 (the HPE row above); TPC-DS V4\u2026",
+"sev": "normal",
+"key": "tpc-result-kind-submitted-20261106-30day-window",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Micron 5x00-series SSDs slow down at ~65,535 power-on hours when a 16-bit log counter overflows \u2014 at that point (\u22487.48 years of continuous uptime) the firmware's workload-log-entry counter saturates\u2026",
+"sev": "normal",
+"key": "micron-5x00series-ssds-slow-down-535-poweron",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Long-term agreements have locked more than half of 2027\u20132028 NAND capacity at several suppliers \u2014 Counterpoint reports SK hynix has LTAs with 14 major customers covering at least 50% of its 2027 and\u2026",
+"sev": "normal",
+"key": "longterm-agreements-locked-half-2027-2028-nand",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "TrendForce puts 512Gb TLC wafer spot at $9.375, down 6.89%, with further declines expected to moderate \u2014 from the 2026-12-16 spot update (the figure is dated \"Dec. 14\" in the body).",
+"sev": "normal",
+"key": "trendforce-puts-512gb-tlc-wafer-spot-9375",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Micron's data-center SSD revenue hit a record ~$13B in fiscal Q1, up ~30% sequentially \u2014 more than three-quarters of total company NAND revenue, and Micron says industry data-center NAND bit demand\u2026",
+"sev": "normal",
+"key": "micron-datacenter-ssd-revenue-hit-record-13b",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AWS added Graviton5 X9g/X9gd memory-optimized and I9g/I9ge storage-optimized instances at re:Invent 2026 \u2014 X9g and X9gd target memory-intensive workloads; I9g and I9ge carry third-generation AWS\u2026",
+"sev": "normal",
+"key": "aws-added-graviton5-x9gx9gd-memoryoptimized-i9gi9ge-storageoptimized",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Graviton5 C9g/C9gd/M9g/M9gd reached AWS Asia Pacific (Mumbai) on 2026-12-17 \u2014 region expansion rather than a launch, but it is the signal that the Graviton5 general-purpose line is past the\u2026",
+"sev": "normal",
+"key": "graviton5-c9gc9gdm9gm9gd-reached-aws-asia-pacific-mumbai",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Intel's Xeon 7 \"Diamond Rapids\" is a 2027 part, so there is no x86 answer to Venice this year \u2014 Intel set the window publicly at Computex 2026: up to 192 cores, 16 memory channels, roughly doubled\u2026",
+"sev": "normal",
+"key": "intel-xeon-diamond-rapids-2027-part-x86",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Panmnesia and One Stop Systems are co-developing a CXL switch tray on PCIe 6.4 / CXL 3.2 Fusion Switch silicon \u2014 the only CXL hardware movement I found inside the window.",
+"sev": "normal",
+"key": "panmnesia-one-stop-systems-codeveloping-cxl-switch",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Linux 5.10 and 5.15 are EOL as of their final releases on 2026-12-01 \u2014 kernel.org now marks 5.10.276 [EOL] and 5.15.227 [EOL], both dated 2026-12-01, and both have dropped off the longterm table.",
+"sev": "high",
+"key": "linux-515-510-marked-eol-kernelorg-20261201",
+"first_seen": "2026-12-07",
+"days_seen": 2
+},
+{
+"title": "Every live kernel.org line, including the two just EOL'd, is above the CVE-2026-52910 fix floor \u2014 I checked this explicitly because the per-stable-line floors make a single version gate wrong in both\u2026",
+"sev": "high",
+"key": "every-live-kernelorg-line-including-two-eol",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The HPE Venice TPC-H result's availability date is 2027-02-01 per the TPC listing \u2014 the executive summary says \"February 1, 2026\", which cannot be right against a November 2026 report date.",
+"sev": "normal",
+"key": "hpe-venice-tpch-result-availability-date-20270201",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Dated items beyond the flag bar, for planning: Kioxia's EG8 QLC PCIe 5 client SSD reaches PC OEM products Q1 2027; Solidigm presents a 2.5 Tb penta-level-cell die (5 bits/cell, 240-layer, 312.5 TB\u2026",
+"sev": "normal",
+"key": "dated-items-flag-bar-planning-kioxia-eg8",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"appdev": {
+"status": "urgent",
+"items": [
+{
+"title": "Apache Tomcat 11.0.30, 10.1.63 and 9.0.125 are published and each carries 18 CVEs including the Critical CVE-2026-133325 \u2014 the carried \"(when released)\" question is answered. downloads.apache.org\u2026",
+"sev": "urgent",
+"key": "openended-tomcat-11030-10163-90125-still-unreleased",
+"first_seen": "2026-12-04",
+"days_seen": 10
+},
+{
+"title": "Spring Boot 3.5.16 pins Tomcat 10.1.55, eight patches below the fix, and 3.5's OSS line is frozen \u2014 measured from the published BOM: spring-boot-dependencies 4.0.11, 4.1.4 and 4.2.1 all set\u2026",
+"sev": "urgent",
+"key": "spring-boot-3516-pins-tomcat-10155-eight",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Node.js 26.15.1 fixes an unauthenticated RCE in JSON.parse() (CVE-2026-143945) that affects every earlier 26.x \u2014 a use-after-free in V8 14.6's JsonParser::ParseJsonValue(): malformed deeply-nested\u2026",
+"sev": "urgent",
+"key": "nodejs-26151-fixes-cve2026143945-critical-jsonparse-memory",
+"first_seen": "2026-12-19",
+"days_seen": 3
+},
+{
+"title": "Node's 2026-12-09 release carries 17 CVEs of which eight are the project's own incomplete fixes for earlier CVEs \u2014 confirmed against the advisory text: CVE-2026-143943 (CVE-2026-106072, bracketed\u2026",
+"sev": "high",
+"key": "node-cve2026144275-incomplete-fix-cve2026123871-prior-proxycredential",
+"first_seen": "2026-12-11",
+"days_seen": 4
+},
+{
+"title": "Apache httpd 2.4.72 fixes 14 CVEs and the Critical CVE-2026-137827 has no fixed standalone mod_http2 release \u2014 the mod_http2 heap-corruption RCE fires on concurrent HTTP/2 requests to a resource that\u2026",
+"sev": "high",
+"key": "apache-httpd-2472-dec-fixes-cves-including",
+"first_seen": "2026-12-19",
+"days_seen": 3
+},
+{
+"title": "CISA KEV added Apache Tomcat CVE-2023-45648 and Apache HTTP Server CVE-2024-38474 on 2026-12-16 with remediation due 2026-12-19 \u2014 three days past \u2014 both are old bugs newly listed.",
+"sev": "urgent",
+"key": "20261219-days-cisa-kev-remediation-due-apache",
+"first_seen": "2026-12-17",
+"days_seen": 4
+},
+{
+"title": "The httpd fix for CVE-2024-38474 breaks RewriteRules unless you set UnsafeAllow3F, and that flag re-opens the flaw \u2014 the vendor text on the same advisory: \"Some RewriteRules that capture and\u2026",
+"sev": "urgent",
+"key": "apache-httpd-cve202438474-kev-clock-expires-20261219",
+"first_seen": "2026-12-18",
+"days_seen": 4
+},
+{
+"title": "Go 1.27.5 and 1.26.12 fix six stdlib advisories, one of which lets an HTTPS proxy read your plaintext HTTPS traffic \u2014 GO-2026-7049 / CVE-2026-97053: when a client is configured with an https:// proxy\u2026",
+"sev": "high",
+"key": "12612-1275-fix-nethttp-bug-let-https",
+"first_seen": "2026-12-11",
+"days_seen": 7
+},
+{
+"title": ".NET 10.0.16 and 11.0.1 ship 23 and 24 CVEs, and .NET 8 and 9 get none of them \u2014 released 2026-12-08, highest CVSS 7.5, mostly ASP.NET Core DoS (MVC model binding, XML formatters, SignalR WebSocket\u2026",
+"sev": "normal",
+"key": "net-10016-1101-ship-cves-net-none",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Valkey CVE-2026-125944 discloses the primary's password in Sentinel hello messages, so the remedy is a credential rotation as well as an upgrade \u2014 one of eight CVEs in Valkey 9.1.5 / 9.2.2\u2026",
+"sev": "high",
+"key": "valkey-922-915-909-8113-8014-20261209",
+"first_seen": "2026-12-13",
+"days_seen": 4
+},
+{
+"title": "Redis shipped six security releases on 2026-12-08 across six maintenance lines and named no CVE id in any of them \u2014 8.2.13, 8.4.10, 8.6.10, 8.8.6, 8.10.5 and 8.12.2, all flagged urgency \"SECURITY\"\u2026",
+"sev": "normal",
+"key": "redis-shipped-acl-privilegeescalation-fix-six-8x",
+"first_seen": "2026-12-18",
+"days_seen": 2
+},
+{
+"title": "Rust 1.100.1 shipped 2026-11-27 and the parallel compiler frontend is now enabled on nightly \u2014 1.100.0 landed 2026-11-12 with the point release a fortnight later; separately the parallel frontend\u2026",
+"sev": "normal",
+"key": "rust-11001-shipped-20261127-parallel-compiler-frontend",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Python 3.15.3 and 3.14.11 both landed 2026-12-08 as plain maintenance releases \u2014 3.15.3 is ~423 bugfixes from 169 contributors and the release page names no CVE. Worth the read if you skipped 3.15\u2026",
+"sev": "normal",
+"key": "python-3153-31411-landed-20261208-plain-maintenance",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Go 1.28rc1 is on the download index alongside stable go1.27.5 \u2014 the release candidate is published and marked unstable; 1.27 remains the current stable line with 1.26 the supported predecessor.",
+"sev": "normal",
+"key": "128rc1-download-index-alongside-stable-go1275-release",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "SQLAlchemy 2.1.10 and 2.0.59 both released 2026-12-04, and the 2.1 line requires Python \u22653.11 \u2014 requires_python is >=3.11 on 2.1.x against >=3.7 on 2.0.x, so on Python 3.10 pip install -U SQLAlchemy\u2026",
+"sev": "normal",
+"key": "sqlalchemy-2110-2059-shipped-day-20261204-only",
+"first_seen": "2026-12-10",
+"days_seen": 2
+},
+{
+"title": "Spring Boot 4.2.1 and Spring Security 7.2.1 are the current public releases, both dated 2026-12-17 on Maven Central \u2014 <release> reads 4.2.1 for spring-boot and 7.2.1 for spring-security-web, with\u2026",
+"sev": "normal",
+"key": "spring-boot-421-spring-security-721-current",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenTelemetry Collector v1.73.0/v0.167.0 drops legacy persistent-queue migration, so a skipped-version upgrade starts the queue empty \u2014 released 2026-12-09. exporterhelper no longer migrates the old\u2026",
+"sev": "normal",
+"key": "opentelemetry-collector-v1730v01670-drops-legacy-persistentqueue-migration",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "crates.io stops returning versions, keywords and categories by default on 2027-02-01, and clients ignoring meta.next_page will silently miss versions \u2014 announced 2026-12-18. GET /api/v1/crates/{name}\u2026",
+"sev": "normal",
+"key": "cratesio-stops-returning-versions-keywords-categories-default",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-31 (9 days): Spring Boot 4.0.x and Spring Security 7.0.x OSS support both end.",
+"sev": "urgent",
+"key": "20261231-days-spring-boot-40x-spring-security",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-02-01 (41 days): the crates.io crate-versions API change takes effect, with silent version truncation as the failure mode for paginating clients.",
+"sev": "normal",
+"key": "20270201-days-cratesio-crateversions-api-change-takes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-03-31 (99 days): Tomcat 9.0.x end of support \u2014 announced 2026-02-11, so not news, but the detail that is actionable now is the successor.",
+"sev": "normal",
+"key": "20270331-days-tomcat-90x-end-support-announced",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force: .NET 8 and 9 reached EOL 2026-11-10 and receive none of the 23/24 CVEs in the December release.",
+"sev": "high",
+"key": "already-force-net-reached-eol-20261110-receive",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Already in force: Tomcat 8.5 is archived (EOL 2024-03-31).",
+"sev": "high",
+"key": "already-force-tomcat-85-archived-eol-20240331",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenTelemetry Collector's batch processor is deprecated and emits a migration warning; existing pipelines still run.",
+"sev": "high",
+"key": "opentelemetry-collector-batch-processor-deprecated-emits-migration",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"aiappdev": {
+"status": "urgent",
+"items": [
+{
+"title": "LiteLLM CVE-2026-40217 is 20 days past its CISA KEV due date and NVD's CPE set now reaches Red Hat AAP, OpenShift AI and OpenShift Lightspeed.",
+"sev": "urgent",
+"key": "litellm-cve202640217-entered-cisa-kev-20261118-remediation",
+"first_seen": "2026-11-22",
+"days_seen": 18
+},
+{
+"title": "LiteLLM's reachable floor is 1.104.0 for the package and 1.83.10 for this one CVE \u2014 both are right and they answer different questions.",
+"sev": "urgent",
+"key": "litellm-reachable-floor-11040-package-18310-one",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "vLLM 0.31.0 \u2014 the newest build installable on Python 3.10 \u2014 carries 10 distinct unfixed CVEs, and all 10 are fixed in 0.32.0, the release that dropped 3.10. Measured from OSV against each version\u2026",
+"sev": "normal",
+"key": "vllm-0310-newest-build-installable-python-310",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Two vLLM DoS advisories published 2026-12-16 were fixed in 0.25.0, which shipped 2026-07-11 \u2014 a 158-day gap between fix and advisory.",
+"sev": "normal",
+"key": "two-vllm-dos-advisories-published-20261216-fixed",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Transformers 5.25.0 fixes CVE-2026-145808, a transformers serve model-pin bypass that reaches code execution when trust_remote_code is on. /load_model and /v1/audio/transcriptions do not enforce the\u2026",
+"sev": "high",
+"key": "transformers-5250-fixes-cve2026145808-transformers-serve-modelpin",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Async tools are stable on the Messages API and the API deliberately keeps no state for you.",
+"sev": "normal",
+"key": "anthropic-shipped-async-tools-stable-messages-api",
+"first_seen": "2026-12-15",
+"days_seen": 3
+},
+{
+"title": "schema_enforcement_failed is a new stop reason that returns HTTP 200 with tool calls you must not execute.",
+"sev": "normal",
+"key": "schemaenforcementfailed-stop-reason-returns-http-200-tool",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenAI's self-serve fine-tuning API shut down on 2026-12-15, 22 days ahead of the published 2027-01-06 cutoff, and job history is gone. \"You can no longer create jobs or retrieve job history.\"\u2026",
+"sev": "normal",
+"key": "openai-selfserve-finetuning-api-shut-down-20261215",
+"first_seen": "2026-12-17",
+"days_seen": 3
+},
+{
+"title": "The anthropic Python SDK now sends JSON-schema descriptions, which can change answers and invalidate prompt caches. v2.18.0 (2026-12-07) notes it in those words.",
+"sev": "normal",
+"key": "anthropic-python-sdk-sends-jsonschema-descriptions-change",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Gemini's generateContent PDF handling flipped to page_image by default on 2026-12-18, and [\"page_text\"] alone now omits page images.",
+"sev": "normal",
+"key": "gemini-generatecontent-pdf-handling-flipped-pageimage-default",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Gemini's Interactions API got system_input steps with added_tools and removed_tools for mid-conversation tool changes (public preview, 2026-12-03).",
+"sev": "normal",
+"key": "gemini-interactions-api-systeminput-steps-addedtools-removedtools",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MCP Python SDK 2.4.0 drops Python 3.10 and re-plumbs OAuth client identity.",
+"sev": "normal",
+"key": "mcp-python-sdk-240-drops-python-310",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "MCP Python SDK 1.30.1 and 2.4.1 were tagged on 2026-12-21 and are not on PyPI \u2014 pip install -U mcp still gets 2.4.0. Measured 2026-12-22: pypi.org/pypi/mcp/2.4.1/json and /1.30.1/json both 404 while\u2026",
+"sev": "normal",
+"key": "mcp-python-sdk-1301-241-tagged-20261221",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "That OAuth binding work completes CVE-2026-115563, where an MCP server could choose where your client sent its OAuth credentials.",
+"sev": "high",
+"key": "mcp-floor-patched-version-nothing-agents-sdk",
+"first_seen": "2026-11-30",
+"days_seen": 12
+},
+{
+"title": "The MCP spec's stable revision is still 2026-07-28 and the draft carries only two changes, so Agent Skills support is an extension decision, not a spec one.",
+"sev": "normal",
+"key": "mcp-spec-stable-revision-still-20260728-draft",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "mcp_tool_result can now contain images, so client code that assumes text breaks. anthropic 2.23.0 (2026-12-18) returns text or image blocks in mcp_tool_result items behind the mcp-client-2026-11-21\u2026",
+"sev": "normal",
+"key": "mcptoolresult-contain-images-client-code-assumes-text",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "An agent-framework upgrade is now a state-schema migration, and in two frameworks the rollback is the part that breaks.",
+"sev": "normal",
+"key": "agentframework-upgrade-stateschema-migration-two-frameworks-rollback",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "LangGraph deprecated three things builders actually use: step_timeout, v3 event streaming and client.threads.stream(). 1.3.4 (2026-12-16) deprecates step_timeout on invoke() and stream(); 1.3.3\u2026",
+"sev": "high",
+"key": "four-langgraph-apis-went-deprecation-notice-month",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "OpenAI Agents SDK 0.28.0 added per-agent approval for local MCP tools and changed the default voice model under you. mcp_config={\"tool_needs_approval\": True} gates local MCP tool calls per agent\u2026",
+"sev": "normal",
+"key": "openai-agents-sdk-0280-added-peragent-approval",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "vLLM 0.35.0 removes the lm-format-enforcer structured-outputs backend, Mamba1, TorchAO quantization and the legacy grpc_server/api_server/run_batch entrypoints.",
+"sev": "normal",
+"key": "vllm-0350-removes-lmformatenforcer-structuredoutputs-backend-mamba1",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "LiteLLM 1.114.2 turns spend reconciliation and prompt-cache alerts OFF by default.",
+"sev": "urgent",
+"key": "litellm-11142-turns-spend-reconciliation-promptcache-alerts",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-40217 (LiteLLM) \u2014 CISA KEV due 2026-12-02, now 20 days past, SSVC exploitation: active.",
+"sev": "urgent",
+"key": "berriai-litellm-holds-four-cisa-kev-entries",
+"first_seen": "2026-12-15",
+"days_seen": 3
+},
+{
+"title": "CVE-2026-144435 (F5 AI Guardrails / AI Red Team) \u2014 KEV due TOMORROW, 2026-12-23. F5's own description: \"We have learned that this vulnerability has been exploited.\" Fix is 10.160.5.1 (NVD Analyzed\u2026",
+"sev": "urgent",
+"key": "20261223-days-cisa-kev-remediation-due-cve2026144435",
+"first_seen": "2026-12-13",
+"days_seen": 5
+},
+{
+"title": "OpenAI fine-tuning: already gone. Shut down 2026-12-15; job history unrecoverable. Related January retirements: tts-1/tts-1-hd/gpt-4o-mini-tts on 2027-01-06; fast and priority service tiers stop for\u2026",
+"sev": "normal",
+"key": "openai-finetuning-already-gone-shut-down-20261215",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Gemini cache writes cost 1.25\u00d7 your tier's base input rate from 2027-01-12 on all Gemini 4 models; cached reads keep the 5-minute default minimum TTL. That is 21 days out \u2014 outside this run's 14-day\u2026",
+"sev": "normal",
+"key": "gemini-cache-writes-cost-125-tier-base",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Claude API TLS certificates move to P-384 keys (announced 2026-12-18); enable TLS 1.3 or P-384 and check any certificate pins.",
+"sev": "normal",
+"key": "claude-api-tls-certificates-move-p384-keys",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Nothing else in this lane is act-now. The transformers and vLLM CVEs all have reachable fixes and none is in KEV; the MCP SDK CVE was fixed on both lines in November; Gemini's cache repricing and\u2026",
+"sev": "high",
+"key": "nothing-else-lane-actnow-transformers-vllm-cves",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"frontend": {
+"status": "urgent",
+"items": [
+{
+"title": "Next.js 11.x has no fix for the KEV'd middleware authorization bypass; 12/13/14/15 all do \u2014 CVE-2025-29927 is in CISA KEV (added 2026-12-16, dueDate 2026-12-19, forensicTriage: Yes).",
+"sev": "urgent",
+"key": "cisa-added-nextjs-cve202529927-kev-20261216-20261219",
+"first_seen": "2026-12-17",
+"days_seen": 5
+},
+{
+"title": "npm audit carries the Next.js middleware bypass as a Critical with no CVE id, so CVE-keyed triage returns zero \u2014 querying npm's own bulk advisory endpoint for next@14.2.24 returns\u2026",
+"sev": "high",
+"key": "npm-audit-carries-nextjs-middleware-bypass-critical",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "next@14.2.35 carries 26 open npm advisories including three unauthenticated-RCE Criticals, and every fix floor is on 15.5.x \u2014 measured against the newest build on the next-14 dist-tag: 3 critical / 9\u2026",
+"sev": "urgent",
+"key": "next-14235-carries-advisories-including-three-critical",
+"first_seen": "2026-12-18",
+"days_seen": 2
+},
+{
+"title": "Vite's KEV deadline was 2026-12-14, not 2026-12-11 \u2014 CVE-2026-140097 was added 2026-12-11 with a three-day clock; the catalog's dueDate field reads 2026-12-14, forensicTriage: Yes.",
+"sev": "urgent",
+"key": "critical-vite-devserver-rce-cve2026140097-four-separate",
+"first_seen": "2026-12-02",
+"days_seen": 12
+},
+{
+"title": "vite@8.2.5, the 8.2-line fix named by NVD and the advisory, does not exist on npm \u2014 the installable floor is 8.2.6 \u2014 registry.npmjs.org/vite/8.2.5 returns HTTP 404 \"version not found\" (26 bytes)\u2026",
+"sev": "urgent",
+"key": "vite-825-82line-fix-named-nvd-advisory",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Chromium CVE-2024-3157's fix shipped in Chrome 123.0.6312.122 in April 2024, so its 2026-12-30 KEV deadline is an inventory obligation, not a patching one \u2014 NVD is Analyzed with a primary 9.6\u2026",
+"sev": "urgent",
+"key": "cisa-added-chromium-cve20243157-20261216-due-20261230",
+"first_seen": "2026-12-17",
+"days_seen": 4
+},
+{
+"title": "Chrome 159.0.8154.107/.108 shipped 236 security fixes in one Stable update \u2014 22 Critical, 196 High, 11 Medium, 7 Low, released 2026-12-15, with a further 16 (1 Critical) in 159.0.8154.112/.113 on\u2026",
+"sev": "normal",
+"key": "chrome-15908154107108-shipped-236-security-fixes-one",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "132 of those 236 Chrome fixes are credited to Anthropic and 12 to OpenAI, against 54 to Google \u2014 parsed from the release post's own attribution lines: Xinyang Ge (Anthropic) \u00d7127, Xinyang Ge\u2026",
+"sev": "normal",
+"key": "132-236-chrome-fixes-credited-anthropic-openai",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Electron's newest stable bundles Chrome Extended Stable, which received 26 of that week's 252 Chromium fixes \u2014 Electron 45.8.2 (2026-12-18) ships Chromium 156.0.8078.159, i.e. the Extended Stable\u2026",
+"sev": "normal",
+"key": "electron-newest-stable-bundles-chrome-extended-stable",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "32 features became Baseline Newly available in the last 30 days, 25 of them on 2026-12-14 alone \u2014 the single largest cluster this board has seen, and it has one cause: Safari 27.3. Among them\u2026",
+"sev": "normal",
+"key": "features-reached-baseline-newly-available-last-days",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "Temporal is cross-browser as of Safari 27.3 \u2014 19 months after Firefox shipped it \u2014 per-engine availability: Firefox 139 (2025-05-27), Chrome 144 (2026-01-13), Edge 144 (2026-01-21), Safari/iOS 27.3\u2026",
+"sev": "normal",
+"key": "temporal-crossbrowser-safari-273-months-firefox-shipped",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Firefox 162 closed anchor positioning and cross-document view transitions \u2014 released 2026-12-08 (current stable 162.0.2, 2026-12-21), it was the last engine for six features including\u2026",
+"sev": "normal",
+"key": "firefox-162-closed-anchor-positioning-crossdocument-view",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Safari 27.3 moves animation off Core Animation onto a WebKit UI-process thread \u2014 WebKit's \"Threaded Animations\" post (2026-12-17) describes a two-step rollout with scroll-driven animations enabled\u2026",
+"sev": "normal",
+"key": "safari-273-moves-animation-off-core-animation",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Chrome 160 is in early-stable rollout to a small percentage, not stable \u2014 full Stable is 2027-01-05 \u2014 160.0.8195.44/.45 went out 2026-12-16 as an Early Stable Update; chromiumdash has milestone 159\u2026",
+"sev": "normal",
+"key": "chrome-160-earlystable-rollout-small-percentage-stable",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "TypeScript 7.1.2 is GA as of 2026-12-17, 17\u201354% faster to type-check than 7.0 \u2014 Microsoft's own figures under --noEmit with 4 checker threads across five codebases: wall clock down 17\u201354% (mui-docs\u2026",
+"sev": "normal",
+"key": "typescript-712-20261217-faster-typecheck-70-microsoft",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Vue 3.6 has been in RC for the whole window and is still not stable \u2014 rc.15 (11-12) through rc.20 (2026-12-18), roughly weekly, with no 3.6.0 tag; the shipping line is 3.5.48 (2026-12-18).",
+"sev": "normal",
+"key": "vue-36-whole-window-still-stable-rc15",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Vite shipped 8.4.3, 8.4.4 and 8.4.5 inside eight days \u2014 8.4.3 (12-14) adds chunkImportMap.include for Rolldown and fixes bundled-dev asset query/hash retention, CSS ?url transforms, wasm ?init and\u2026",
+"sev": "normal",
+"key": "vite-shipped-843-844-845-eight-days",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "@vitejs/plugin-legacy 8.2.6 and 8.2.7 shipped output-escaping fixes with no advisory attached \u2014 the changelog files 8.2.6 (2026-12-21) as \"escape inline chunk import maps\" (#24392) and 8.2.7\u2026",
+"sev": "urgent",
+"key": "vitejspluginlegacy-826-827-shipped-outputescaping-fixes-advisory",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Next.js 16.5.3 (2026-12-17) contains one listed change: @next/mcp was made public again \u2014 the release note reads \"[lts-active] Make @next/mcp public again and re-enable its deploy tests\" (#103456)\u2026",
+"sev": "normal",
+"key": "nextjs-1653-20261217-contains-one-listed-change",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Angular is on 22.3.4 with 21.2.28 and 20.3.36 still receiving patches \u2014 22.3.4 landed 2026-12-16, 22.4.0-next.2 on 12-17; the 21 and 20 lines both got releases on 12-02/12-17, so three majors are\u2026",
+"sev": "normal",
+"key": "angular-2234-21228-20336-still-receiving-patches",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2025-29927 (Next.js) \u2014 CISA KEV, forensicTriage: Yes, due 2026-12-19, 3 days PAST. Fix: 12.3.5 / 13.5.9 / 14.2.25 / 15.2.3. No fix on 11.x.",
+"sev": "urgent",
+"key": "today-20261219-nextjs-cve202529927-cisa-kev-deadline",
+"first_seen": "2026-12-19",
+"days_seen": 4
+},
+{
+"title": "CVE-2026-140097 (Vite) \u2014 CISA KEV, forensicTriage: Yes, due 2026-12-14, 8 days PAST. Floor per line: 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6 (8.2.5 is unpublished) / 8.3.7, plus vite-plus@1.5.1.",
+"sev": "urgent",
+"key": "20261214-tomorrow-cisa-kev-remediation-due-cve2026140097",
+"first_seen": "2026-12-13",
+"days_seen": 7
+},
+{
+"title": "CVE-2024-3157 (Chromium) \u2014 CISA KEV, due 2026-12-30, 8 days out.",
+"sev": "urgent",
+"key": "days-out-20261230-chromium-cve20243157-kev-due",
+"first_seen": "2026-12-17",
+"days_seen": 4
+},
+{
+"title": "next@14.x is terminal for 26 advisories \u2014 all floors sit on 15.5.x.",
+"sev": "urgent",
+"key": "next-14x-terminal-advisories-floors-sit-155x",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Chrome 160 reaches full Stable 2027-01-05 (currently early-stable to a small percentage).",
+"sev": "normal",
+"key": "chrome-160-reaches-full-stable-20270105-currently",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Firefox's next release is 2027-01-08; 162.0.2 is current.",
+"sev": "normal",
+"key": "firefox-next-release-20270108-16202-current",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "TypeScript 7.1's stricter distributive conditional types can break code that compiled on 7.0; content mappers additionally need --runExternalCode.",
+"sev": "normal",
+"key": "breaking-typescript-71-stricter-distributive-conditional-types",
+"first_seen": "2026-12-20",
+"days_seen": 3
+}
+]
+},
+"devops": {
+"status": "urgent",
+"items": [
+{
+"title": "Argo CD 3.4.19 / 3.5.13 / 3.6.7 fix two CVSS 9.9 repo-server command-execution flaws that have no patched build on 1.x or 2.x.",
+"sev": "urgent",
+"key": "argo-367-3513-3419-fix-cvss-99",
+"first_seen": "2026-12-17",
+"days_seen": 3
+},
+{
+"title": "Seven Argo CD advisories published in the window carry zero CVE ids, and the five I queried are absent from OSV entirely. 2026-11-20 \u2192 2026-12-15: two Critical, three High (GHSA-88wr-8qw5-5gwv stored\u2026",
+"sev": "high",
+"key": "seven-argo-advisories-published-window-carry-zero",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CAPZ 1.26.3 / 1.27.2 / 1.28.2 / 1.29.0 fix four AzureClusterIdentity flaws that let a tenant steal the controller's own credentials.",
+"sev": "urgent",
+"key": "capz-1263-1272-1282-1290-fix-four",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "runc 1.6.1 / 1.5.4 / 1.4.5 (2026-12-18) stop tmpcopyup following symlinks, and there is no 1.3.z build.",
+"sev": "urgent",
+"key": "runc-161-154-145-20261218-stop-tmpcopyup",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CVE-2026-151720 exists on no vulnerability database four days after the fix.",
+"sev": "urgent",
+"key": "neither-runc-december-cve-osv-version-query",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "moby/sys/user v0.5.1 closes an incomplete fix, and the scanner gives a wrong clean answer rather than no answer.",
+"sev": "normal",
+"key": "mobysysuser-v051-closes-incomplete-fix-scanner-gives",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Docker Engine 29.10.2 bundles BuildKit 0.35.2 with ten CVEs, three of them build-cache poisoning, and OSV knows about none of them.",
+"sev": "normal",
+"key": "docker-engine-29102-bundles-buildkit-0352-ten",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Every Docker/BuildKit CVE in this window is scored CVSS 4.0 secondary-only, so a CVSS 3.1 \"High and above\" gate drops all of them.",
+"sev": "normal",
+"key": "every-dockerbuildkit-cve-window-scored-cvss-40",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Docker Engine 29.10.1 fixes a docker cp read-only bind-mount bypass.",
+"sev": "normal",
+"key": "docker-engine-29101-20261124-fixes-readonlybindmount-bypass",
+"first_seen": "2026-12-04",
+"days_seen": 2
+},
+{
+"title": "Kubernetes 1.35.12 / 1.36.8 / 1.37.4 fix a kube-apiserver RCE and a garbage-collector token disclosure \u2014 and the advisories never name 1.38.0, which also carries both fixes.",
+"sev": "normal",
+"key": "kubernetes-13512-1368-1374-fix-kubeapiserver-rce",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenTofu 1.13.12 and 1.12.14 stop a malicious remote module exfiltrating local files during tofu init \u2014 1.9 through 1.11 get nothing.",
+"sev": "normal",
+"key": "opentofu-11312-11214-stop-malicious-remote-module",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "@kubernetes/client-node 2.0.3 removes the gcp and azure auth providers, which bypassed ExecCredentialPluginPolicy.",
+"sev": "normal",
+"key": "kubernetesclientnode-203-fixes-cve2026153332-fix-silently-ignores",
+"first_seen": "2026-12-17",
+"days_seen": 3
+},
+{
+"title": "Yesterday's 87-of-243 forensics measurement holds exactly against today's catalog, and the inverse case exists precisely once.",
+"sev": "normal",
+"key": "yesterday-87of243-forensics-measurement-holds-exactly-today",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "All nine KEV clocks still open demand forensic triage in their action text while every one of them reads forensicTriage: No.",
+"sev": "high",
+"key": "nine-kev-clocks-still-open-demand-forensic",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Argo CD CVE-2024-37152's KEV clock expired on 2026-12-19 and SSVC reads exploitation: active, but NVD's CPE caps the affected range at 2.11.2. Added 2026-12-16, due 2026-12-19, forensicTriage: No.",
+"sev": "high",
+"key": "argo-cve202437152-cisa-kev-due-date-20261219",
+"first_seen": "2026-12-18",
+"days_seen": 4
+},
+{
+"title": "Grafana CVE-2025-4123's KEV clock falls 2026-12-30 and the fixed version is unusable as a version comparison.",
+"sev": "urgent",
+"key": "grafana-cve20254123-entered-kev-1216-due-20261230",
+"first_seen": "2026-12-18",
+"days_seen": 5
+},
+{
+"title": "Linux kernel CVE-2026-52910's KEV clock expired 2026-12-12 with forensicTriage: Yes, and a >= 6.12 gate is wrong in both directions.",
+"sev": "high",
+"key": "two-sources-score-cve202652910-14-points-apart",
+"first_seen": "2026-12-11",
+"days_seen": 3
+},
+{
+"title": "TeamCity CVE-2026-136858's KEV clock expired 2026-12-13 and the remedy is a pipeline-compromise response, not a server patch.",
+"sev": "high",
+"key": "20261213-days-out-cisa-kev-remediation-due",
+"first_seen": "2026-12-11",
+"days_seen": 6
+},
+{
+"title": "Azure APIM CVE-2026-139934's KEV clock expired 2026-12-07 and CISA added a non-standard instruction: rotate every secret.",
+"sev": "high",
+"key": "azure-api-management-cve2026139934-remediated-rotating-every",
+"first_seen": "2026-12-13",
+"days_seen": 3
+},
+{
+"title": "Kubernetes v1.38.0 shipped 2026-12-16 and removes five feature gates, so a stale --feature-gates line stops your control plane.",
+"sev": "normal",
+"key": "kubernetes-v1380-shipped-20261216-removes-five-feature",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "1.38's go-jose bump to v4.1.7 rejects RSA JWKs larger than 4096 bits, so an external OIDC issuer with a bigger key stops authenticating.",
+"sev": "normal",
+"key": "oidc-landmine-138-kubeapiserver-gojose-update-rejects",
+"first_seen": "2026-11-09",
+"days_seen": 3
+},
+{
+"title": "1.38's kubelet now rejects env-file entries with a hash right after a closing quote, and affected containers fail to start.",
+"sev": "normal",
+"key": "kubelet-rejects-envfile-entries-hash-immediately-closing",
+"first_seen": "2026-12-11",
+"days_seen": 2
+},
+{
+"title": "Pod-level resources and in-place pod-level vertical scaling are GA in 1.38. PodLevelResources and InPlacePodLevelResourcesVerticalScaling both graduated, completing the arc that put container-level\u2026",
+"sev": "normal",
+"key": "podlevel-resources-inplace-podlevel-vertical-scaling-138",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Workload-aware scheduling reached its Beta milestone in 1.38, and its API moved straight from v1alpha3 to scheduling.k8s.io/v1. WorkloadPodGroupSchedulingPolicy and\u2026",
+"sev": "normal",
+"key": "workloadaware-scheduling-reached-beta-milestone-138-api",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "1.38 changes Windows kubelet memory metrics to committed memory, so dashboards and memory-based autoscaling move without a workload change. node_memory_working_set_bytes, pod_memory_working_set_bytes\u2026",
+"sev": "normal",
+"key": "windows-kubelet-memory-metrics-change-meaning-v138",
+"first_seen": "2026-12-09",
+"days_seen": 3
+},
+{
+"title": "The kubelet cgroup-driver fallback removal slipped from 1.38 to 1.39. The CRILosingSupport metric now reports 1.39.0 and kubeadm's preflight warning was softened to \"a future release\" \u2014 a carried\u2026",
+"sev": "high",
+"key": "kubelet-cgroupdriver-fallback-removal-slipped-138-139",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "GitHub Apps can now use an Actions workflow's OIDC token as a federated credential, retiring the app private key from Actions secrets.",
+"sev": "normal",
+"key": "github-apps-use-actions-workflow-oidc-token",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "GitHub Actions pull_request_target enforcement began 2026-12-02 and ARM32 hosted runners are gone from the docs.",
+"sev": "high",
+"key": "github-actions-pullrequesttarget-enforcement-began-20261202-arm32",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "containerd 2.4.3 and 2.3.8 (2026-12-03) deny AF_ALG and AF_VSOCK in the default AppArmor profile \u2014 and they pin runc 1.5.3, which predates the 12-18 escape fix.",
+"sev": "normal",
+"key": "containerd-243-238-20261203-deny-afalg-afvsock",
+"first_seen": "2026-12-05",
+"days_seen": 4
+},
+{
+"title": "OpenTofu 1.13.11's bastion_host_key fix is a security fix that breaks working configs in a patch release.",
+"sev": "normal",
+"key": "opentofu-11311-bastionhostkey-fix-security-fix-breaks",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenTofu 1.14 will drop 32-bit official builds and make v1.14 the last series with Intel macOS binaries.",
+"sev": "normal",
+"key": "opentofu-114-ends-official-32bit-builds-entirely",
+"first_seen": "2026-12-07",
+"days_seen": 6
+},
+{
+"title": "Prometheus 3.17.0 (2026-12-10) reverts __meta_kubernetes_service_loadbalancer_ip to spec.loadBalancerIP only, undoing the 3.15 change.",
+"sev": "normal",
+"key": "prometheus-3170-reverts-metakubernetesserviceloadbalancerip-populated-only-specl",
+"first_seen": "2026-12-11",
+"days_seen": 3
+},
+{
+"title": "Cilium 1.20.6 / 1.19.12 / 1.18.18 (2026-12-17) stop dumping IPsec keys in error logs and stop a malformed policy CIDR crashing cilium-agent.",
+"sev": "normal",
+"key": "cilium-1206-11912-11818-20261217-stop-dumping",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Grafana published 24 CVEs between 2026-11-10 and 2026-12-16, none Critical and the highest 7.7. The 11-10 batch alone is fourteen, five of them in Git Sync provisioning (CVE-2026-111024 folder\u2026",
+"sev": "high",
+"key": "grafana-published-cves-20261110-20261216-none-critical",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AKS stopped shipping security patches for Azure Linux with OS Guard node pools on 2026-12-10, twelve days ago.",
+"sev": "normal",
+"key": "aks-stopped-shipping-security-patches-azure-linux",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Amazon EKS 1.34 moved to extended support on 2026-12-02 and the move actually happened \u2014 1.35 standard support ends 2027-03-27. The carried 12-02 date is discharged, not merely passed: AWS's calendar\u2026",
+"sev": "normal",
+"key": "amazon-eks-134-moved-extended-support-20261202",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Kubernetes 1.35 is the last EKS release supporting containerd 1.x, so the runtime bump is a precondition for leaving 1.35. AWS states it plainly in the 1.35 notes: \"You must switch to containerd 2.0\u2026",
+"sev": "normal",
+"key": "kubernetes-135-last-eks-release-supporting-containerd",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "ingress-nginx CVE-2026-116472 will never be fixed upstream, and the only patch is a vendor fork.",
+"sev": "high",
+"key": "date-fix-indefinitely-ingressnginx-shipped-nothing-20260319",
+"first_seen": "2026-11-09",
+"days_seen": 13
+},
+{
+"title": "2026-12-10 (in force, 12 days ago) \u2014 AKS Azure Linux with OS Guard node pools receive no security patches; node images deleted 2027-03-10, after which scale, reimage and redeploy fail.",
+"sev": "normal",
+"key": "20261210-force-days-ago-aks-azure-linux",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-30 (8 days out) \u2014 CISA KEV remediation due for Grafana CVE-2025-4123; the +security-01 fixed builds compare equal to the unpatched tag under semver precedence.",
+"sev": "urgent",
+"key": "20261230-days-grafana-cve20254123-cisa-kev-due",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "Expired KEV clocks still open in this lane \u2014 Argo CD CVE-2024-37152 (12-19, SSVC exploitation: active), TeamCity CVE-2026-136858 (12-13, forensicTriage: Yes), Linux kernel CVE-2026-52910 (12-12\u2026",
+"sev": "high",
+"key": "expired-kev-clocks-still-open-lane-argo",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No fix on your line, confirmed today \u2014 Argo CD 1.x/2.x for both 9.9s (workarounds only); runc 1.3.x for CVE-2026-151720; BuildKit \u2264 0.34.x for all ten December CVEs; CAPZ 1.19\u20131.25 for the two 9.9s\u2026",
+"sev": "urgent",
+"key": "runc-161-fixes-cve2026151720-high-tmpcopyup-hostfile",
+"first_seen": "2026-12-19",
+"days_seen": 3
+},
+{
+"title": "2027-03-27 \u2014 Amazon EKS ends standard support for Kubernetes 1.35; 1.36 follows 2027-08-02, 1.37 on 2027-12-01. 1.34 entered extended support (and extended-support billing) on 2026-12-02.",
+"sev": "normal",
+"key": "20270327-amazon-eks-ends-standard-support-kubernetes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Kubernetes 1.39 \u2014 kubelet cgroupDriver fallback removal, moved out of 1.38.",
+"sev": "high",
+"key": "targeting-139-138-kubelet-cgroupdriver-fallback-removal",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "Kubernetes 4.0 / Prometheus 4.0 / K8s 1.41 / 1.43 \u2014 __meta_kubernetes_service_loadbalancer_ip removal (Prometheus 4.0); DRADeviceTaints/DRADeviceTaintRules gate removal (K8s 1.41); Service\u2026",
+"sev": "high",
+"key": "kubernetes-40-prometheus-40-k8s-141-143",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenTofu 1.14 \u2014 last series with official Intel macOS builds; 32-bit _386/_arm official builds end at that boundary; provider_meta silently ignored.",
+"sev": "normal",
+"key": "opentofu-114-last-series-official-intelmac-builds",
+"first_seen": "2026-12-21",
+"days_seen": 2
+}
+]
+},
+"mobile": {
+"status": "urgent",
+"items": [
+{
+"title": "Apple fixes an exploited MobileBackup RCE in iOS 27.3.1 only \u2014 CVE-2026-145459 is absent from 18.7.13, 26.7.5 and 17.7.12. Apple's verbatim text: \"Processing a maliciously crafted SQLite database may\u2026",
+"sev": "urgent",
+"key": "apple-fixes-exploited-mobilebackup-rce-ios-2731",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Apple's own advisory says \"before iOS 27.3\" while the fix ships in 27.3.1 \u2014 a reader who stops at 27.3 is unpatched. 27.3 shipped 2026-12-14 and 27.3.1 on 2026-12-21; the \"before iOS 27.3\" phrase\u2026",
+"sev": "urgent",
+"key": "apple-advisory-says-ios-273-fix-ships",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "CISA KEV clocks for Apple CVE-2022-32793 and CVE-2022-26771 expired 2026-12-19 \u2014 three days past.",
+"sev": "urgent",
+"key": "tomorrow-20261219-cisa-kev-remediation-due-apple",
+"first_seen": "2026-12-18",
+"days_seen": 3
+},
+{
+"title": "Amnesty's 14 Dec Intellexa report is why those two re-entered KEV, and it dates the chains.",
+"sev": "high",
+"key": "amnesty-dec-intellexa-report-why-two-reentered",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "WhatsApp CVE-2026-23871 is due tomorrow, is Android-only in NVD's CPE, and its two sources disagree by one version.",
+"sev": "urgent",
+"key": "days-out-20261223-cisa-kev-deadline-whatsapp",
+"first_seen": "2026-12-20",
+"days_seen": 3
+},
+{
+"title": "react-native-webview CVE-2026-130590 still has no fix, and npm install resolves an affected build by default.",
+"sev": "high",
+"key": "days-fix-reactnativewebview-cve2026130590-every-installable-version",
+"first_seen": "2026-12-18",
+"days_seen": 3
+},
+{
+"title": "December's Android Security Bulletin carries 21 CVEs and none under targeted exploitation.",
+"sev": "normal",
+"key": "december-android-security-bulletin-carries-cves-three",
+"first_seen": "2026-12-21",
+"days_seen": 2
+},
+{
+"title": "Apple requires age-rating content descriptors on every app by January 12, 2027 \u2014 21 days out.",
+"sev": "normal",
+"key": "apple-requires-agerating-content-descriptors-every-app",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Apple's iOS 27 SDK floor is \"Starting April 2027\" with no day, and it adds a deployment-target floor of iOS 15. Verbatim from the submissions page: iOS/iPadOS apps \"must be built with the iOS &\u2026",
+"sev": "normal",
+"key": "apple-ios-sdk-floor-starting-april-2027",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Play's memory and DEX thresholds are dated February 15, 2027 on three Google surfaces, with enforcement that throttles distribution.",
+"sev": "high",
+"key": "play-memory-dex-thresholds-dated-february-2027",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Play's nearest permission wall is January 27, 2027 \u2014 six rows, not the August date.",
+"sev": "normal",
+"key": "play-nearest-permission-wall-january-2027-six",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AGP 9.5.0 adds support for declaring per-process App memory budgets, and the doc says a budget alone will not move your Play metric.",
+"sev": "normal",
+"key": "agp-950-adds-support-declaring-perprocess-app",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AGP 9.5 tops out at API level 37 and raises the Gradle floor to 9.6.0. Minimum and default Gradle both 9.6.0, SDK Build Tools 36.0.0, NDK default 28.2.13676358, JDK 17. Newest patch listed is 9.5.3\u2026",
+"sev": "normal",
+"key": "agp-95-first-agp-whose-maximum-supported",
+"first_seen": "2026-12-07",
+"days_seen": 3
+},
+{
+"title": "Android Studio Rabbit 2 Patch 3 (2026.2.2 Patch 3, AGP 9.5.3) ships a security fix for the bundled JetBrains Runtime.",
+"sev": "normal",
+"key": "android-studio-rabbit-patch-202622-patch-agp",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Xcode 27.3 (27C47) went stable 2026-12-14 alongside the full 27.3 OS train; 27.4 beta followed on 12-15. The 27.3 wave covers iOS/iPadOS/macOS/tvOS/visionOS/watchOS 27.3 plus Safari 27.3 and iPadOS\u2026",
+"sev": "urgent",
+"key": "xcode-273-27c47-went-stable-20261214-alongside",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Expo SDK 59 beta makes Swift Package Manager the default for new create-expo-app projects \u2014 this is where the SPM default actually landed, not in React Native core.",
+"sev": "normal",
+"key": "expo-sdk-beta-makes-swift-package-manager",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The npm registry publishes expo@59.0.6 while the latest tag still points at 58.1.4 \u2014 59.x is the beta train under next.",
+"sev": "normal",
+"key": "npm-registry-publishes-expo-5906-latest-tag",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "React Native 0.89.0 shipped 2026-12-09 (0.89.1 on 12-15) and raises targetSdk to 37, landing you inside Play's Android 17 declaration rules.",
+"sev": "normal",
+"key": "react-native-0890-shipped-20261209-0891-1215",
+"first_seen": "2026-12-16",
+"days_seen": 2
+},
+{
+"title": "Flutter 3.50.4 is the current stable (2026-12-18); 3.50.0 opened the window on 2026-11-09. 3.50 bumps Dart to 3.13, stops using ReLinker to load libflutter.so on Android 17 (API 37+), adds an\u2026",
+"sev": "normal",
+"key": "flutter-3504-current-stable-20261218-3500-opened",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Kotlin 2.5.0 is the newest stable (Maven Central, 2026-12-02), but <release> resolves a Beta. kotlin-stdlib's maven-metadata.xml carries <release>2.5.20-Beta1</release>, so latest.release or a 2.5.+\u2026",
+"sev": "normal",
+"key": "kotlin-250-newest-stable-maven-central-20261202",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-23 (tomorrow) \u2014 CISA KEV remediation due for WhatsApp CVE-2026-23871. Fleet action: confirm WhatsApp / WhatsApp Business for Android is past 2.26.17.4; CVSS 3.5 Low with no NVD primary, so\u2026",
+"sev": "urgent",
+"key": "kev-due-20261223-days-cve202623871-whatsapp-whatsapp",
+"first_seen": "2026-12-11",
+"days_seen": 7
+},
+{
+"title": "2026-12-19 (3 days PAST, still binding) \u2014 KEV due dates for Apple CVE-2022-32793 and CVE-2022-26771; the latter carries forensicTriage: Yes.",
+"sev": "urgent",
+"key": "cve202232793-cve202226771-entered-cisa-kev-20261216-20261219",
+"first_seen": "2026-12-17",
+"days_seen": 5
+},
+{
+"title": "2026-12-30 (8 days) \u2014 KEV due for Chromium CVE-2024-3157, the Android half of the same Predator chain; fixed in Chrome 123. Browser-engine detail belongs to the Frontend lane.",
+"sev": "high",
+"key": "days-out-20261230-cisa-kev-deadline-chromium",
+"first_seen": "2026-12-20",
+"days_seen": 3
+},
+{
+"title": "2027-01-12 (21 days) \u2014 Apple age-rating content descriptors required on all apps.",
+"sev": "normal",
+"key": "20270112-apple-agerating-declarations-required-apps",
+"first_seen": "2026-12-03",
+"days_seen": 2
+},
+{
+"title": "2027-01-27 (36 days) \u2014 Play's six-row permission and policy wall: Contacts Permissions, Location Permissions, SMS/call-log, foreground service / full-screen intent, geofencing removal\u2026",
+"sev": "high",
+"key": "20270127-days-play-sixrow-permission-policy-wall",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-02-15 (55 days) \u2014 Play memory-usage and DEX-code-optimization Product Requirements begin; penalty is reduced visibility, update limits or paused new installs.",
+"sev": "normal",
+"key": "20270215-days-play-memoryusage-dexcodeoptimization-product-requirements",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "April 2027 (month only, vendor-stated \u2014 no day) \u2014 App Store Connect uploads require the iOS/iPadOS 27 SDK and a deployment target of iOS 15+; tvOS/visionOS/watchOS 27 SDKs; macOS not listed.",
+"sev": "normal",
+"key": "april-2027-month-only-vendorstated-day-app",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-04-14 (113 days) \u2014 Play AppFunctions API policy compliance.",
+"sev": "normal",
+"key": "20270414-113-days-play-appfunctions-api-policy",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2027-08-25 (246 days) \u2014 Play Local Network Permission and Manage Contacts Permission declarations.",
+"sev": "normal",
+"key": "20270825-play-local-network-permission-declaration-api",
+"first_seen": "2026-10-30",
+"days_seen": 7
+},
+{
+"title": "Removed/renamed this window: react-native/assets-registry, RN's DefaultNewArchitectureEntryPoint arch flags, Expo's experiments.swiftPackageManager key, expo-video-thumbnails, expo-app-metrics (now\u2026",
+"sev": "normal",
+"key": "removedrenamed-window-reactnativeassetsregistry-defaultnewarchitectureentrypoint",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"aidaily": {
+"status": "ok",
+"items": [
+{
+"title": "Claude Opus 5.6 (claude-opus-5-6) ships at $4/$20 per MTok, unchanged from Opus 5.5 \u2014 1M context and 128K max output, and the full 1M window bills at standard rates with no long-context premium.",
+"sev": "normal",
+"key": "claude-opus-56-claudeopus56-ships-mtok-unchanged",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Claude Sonnet 5.6 (claude-sonnet-5-6) ships at $2/$10 and can no longer run with thinking off \u2014 thinking: {\"type\": \"between_tools\"} returns a 400 whose message begins \"thinking.type.between_tools\" is\u2026",
+"sev": "normal",
+"key": "claude-sonnet-56-claudesonnet56-ships-longer-run",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Both 5.6 models enforce append-only conversations, which is the change most likely to break an agent loop.",
+"sev": "normal",
+"key": "56-models-enforce-appendonly-conversations-change-likely",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The new schema_enforcement_failed stop reason returns HTTP 200 on the Claude API and a 400 on Amazon Bedrock \u2014 the same failure, two shapes, inside one estate depending on which gateway a service\u2026",
+"sev": "normal",
+"key": "schemaenforcementfailed-stop-reason-returns-http-200-claude",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Opus 5.6 requires 30-day data retention and the refusal differs by platform: 400 on the Claude API, 403 on Google-managed Google Cloud until data sharing is on.",
+"sev": "normal",
+"key": "opus-56-requires-30day-data-retention-refusal",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Opus 5.6 raises the strict-tool ceiling from 20 to 256 and reads Sonnet 5.6 / Fable 5.2 / Mythos 5.2 thinking blocks \u2014 but its own thinking blocks do not carry over to other models and work only in\u2026",
+"sev": "normal",
+"key": "opus-56-raises-stricttool-ceiling-256-reads",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Opus 5.6 scores 57.6% on FrontierCode 2.0 Main and 73.0% on Terminal-Bench 4.1, against 47.3% and 69.2% for Opus 5.5 \u2014 Anthropic's own table, at highest effort unless noted (57.6% is at xhigh).",
+"sev": "normal",
+"key": "opus-56-scores-576-frontiercode-20-main",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "OpenAI put GPT-6.2 Cyber on the Responses API on 2026-12-21 for approved organizations, telling existing GPT-6 Cyber users to confirm access to the new model before switching.",
+"sev": "normal",
+"key": "openai-put-gpt62-cyber-responses-api-20261221",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Google shipped nothing to the Gemini API in the 24\u201348h window; the newest entry is Gemini Helium's GA on 2026-12-18 (1M context, five thinking levels, automatic video processing, PDF page-image\u2026",
+"sev": "normal",
+"key": "google-shipped-nothing-gemini-api-48h-window",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Claude Code 2.1.354 makes Opus 5.6 and Sonnet 5.6 the default on most plans and providers, and the cloud-gateway edges are where it bites.",
+"sev": "normal",
+"key": "claude-code-21354-makes-opus-56-sonnet",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Two Claude Code defaults change posture rather than capability, and neither is a model choice. sonnet and opusplan move to Sonnet 5.6 in most Bedrock regions (from 4.5) and on Claude Platform on AWS\u2026",
+"sev": "normal",
+"key": "two-claude-code-defaults-change-posture-rather",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "GitHub Copilot made Opus 5.6 and Sonnet 5.6 generally available on 2026-12-21, and the data-retention gate reappears there as an admin action: Opus 5.6 requires data retention by default for\u2026",
+"sev": "normal",
+"key": "github-copilot-made-opus-56-sonnet-56",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Copilot retired Kimi K3 and MAI-Code-1.1-Flash on 2026-12-18, naming Kimi K3.1 Pro and MAI Code 2 Flash as replacements.",
+"sev": "normal",
+"key": "github-copilot-deprecated-kimi-maicode11flash-20261218-replacements",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "OpenAI's Codex CLI cut ten 0.180.0 alpha pre-releases between 2026-12-21 18:08Z and 2026-12-22 13:47Z and no stable build \u2014 every entry's body is just \"Release 0.180.0-alpha.N\", so there is nothing\u2026",
+"sev": "normal",
+"key": "openai-codex-cli-cut-ten-01800-alpha",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Gemini CLI shipped nothing in the window; its last movement was 2026-12-17, when the same fix (commit 34a994f) was cherry-picked into both v0.74.1 and v0.75.0-preview.1. The nightly that carried it\u2026",
+"sev": "normal",
+"key": "gemini-cli-shipped-nothing-window-last-movement",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "SGLang v1.0.1 landed today (2026-12-22) and raises the floor to PyTorch 2.15 on CUDA 13.4 \u2014 install needs --extra-index-url https://download.pytorch.org/whl/cu134, and platform Docker images are now\u2026",
+"sev": "normal",
+"key": "sglang-v101-landed-today-20261222-raises-floor",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "LangChain pushed five packages at ~06:50Z on 2026-12-21 adding Python 3.15 support \u2014 langchain==1.7.1 (PII middleware fixes), langchain-core==1.9.6 (performance), langchain-anthropic==1.9.2, plus\u2026",
+"sev": "normal",
+"key": "langchain-pushed-five-packages-50z-20261221-adding",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "LiteLLM's main-branch price map already carries the 5.6 ids across 13 route prefixes, and the regional premiums are visible in it where the vendor page states them only as a multiplier.",
+"sev": "normal",
+"key": "litellm-mainbranch-price-map-already-carries-56",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "numcodecs CVE-2026-149205 lets a malicious Zarr array run code in the reader's process, and the fix has existed since 2026-10-20 \u2014 two months before anyone could see the flaw.",
+"sev": "high",
+"key": "numcodecs-cve2026149205-lets-malicious-zarr-array-run",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "There is no fix for numcodecs on Python 3.10 or older, and the lowest fixed build is the reason. 0.15.2 and 0.16.6 both require Python >=3.11 and 0.17.1 requires >=3.12; the newest numcodecs\u2026",
+"sev": "normal",
+"key": "fix-numcodecs-python-310-older-lowest-fixed",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "numcodecs CVE-2026-149205 carries no NVD primary score and never will: NVD's record is status Deferred.",
+"sev": "high",
+"key": "numcodecs-cve2026149205-carries-nvd-primary-score-never",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No AI/ML package drew a reviewed GitHub advisory in the window.",
+"sev": "normal",
+"key": "aiml-package-drew-reviewed-github-advisory-window",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "2026-12-31 (9 days) \u2014 Gemini 3.8 Flash and 3.6 Flash prices double.",
+"sev": "normal",
+"key": "20261231-days-last-day-gemini-38-flash",
+"first_seen": "2026-12-17",
+"days_seen": 2
+},
+{
+"title": "2027-01-22 (31 days) \u2014 claude-opus-4-5-20251101 retires, including the dateless claude-opus-4-5. Recommended replacement is claude-opus-5-6, or claude-opus-5-5 if your organization cannot meet 5.6's\u2026",
+"sev": "normal",
+"key": "20270122-days-claudeopus4520251101-retires-including-dateless-claudeopus45",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "The output-300k-2026-03-24 beta header is now a no-op on both 5.6 models \u2014 a batch request with max_tokens above 128,000 errors even with the header set.",
+"sev": "normal",
+"key": "output300k20260324-beta-header-noop-56-models-batch",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Fast mode for Opus 5.6 exists only on Google Cloud today ($8/$40 per MTok, up to 2.5x output tokens/sec), with the native Claude Platform listed as coming soon.",
+"sev": "normal",
+"key": "fast-mode-opus-56-exists-only-google",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "vLLM v0.37.0 will remove the grpc_server, api_server and run_batch entrypoints and the TorchAO backend \u2014 deprecated in v0.35.0 (2026-12-08). v0.36.0 is still at rc1 (2026-12-18) with no GA in the\u2026",
+"sev": "high",
+"key": "vllm-v0370-date-published-legacy-grpcserver-apiserver",
+"first_seen": "2026-12-08",
+"days_seen": 5
+},
+{
+"title": "Anthropic's API TLS certificates moved to P-384 keys on 2026-12-18 and TLS 1.3 will become mandatory (date unannounced).",
+"sev": "normal",
+"key": "anthropic-api-tls-certificates-moved-p384-keys",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "MCP connector server names containing a colon now 400 on both 5.6 models \u2014 localhost:8080 is the documented example.",
+"sev": "normal",
+"key": "mcp-connector-server-names-containing-colon-400",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"nl2sql": {
+"status": "ok",
+"items": [
+{
+"title": "BIRD execution accuracy overstates retrieval-augmented Text-to-SQL by up to 40 points, and GEX closes the gap \u2014 \"Credit Without Context\" rebuilds BIRD with opaque database/table names and remapped\u2026",
+"sev": "normal",
+"key": "execution-match-overstates-retrievalaugmented-texttosql-points-gex",
+"first_seen": "2026-12-19",
+"days_seen": 2
+},
+{
+"title": "Spider 2.0-Snow's top public score is 96.70, against the 21.3% its own launch paper reported \u2014 the hard successor benchmark built explicitly because Spider 1.0 sat at 91.2% and BIRD at 73.0% is now\u2026",
+"sev": "normal",
+"key": "spider-20snow-top-public-score-9670-213",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Tencent's SiriusAI-SQL takes BIRD test #1 at 83.62 execution accuracy on 2026-12-09 \u2014 the only dated leaderboard movement inside the window, displacing AT&T's AskData (83.40, Oct 22).",
+"sev": "normal",
+"key": "tencent-siriusaisql-takes-bird-test-8362-execution",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "LOCuST benchmarks Text-to-SQL against official statistics with a semantic knowledge graph \u2014 2,000+ English and Dutch statistical tables from Statistics Netherlands, each paired with knowledge-graph\u2026",
+"sev": "normal",
+"key": "locust-benchmarks-texttosql-official-statistics-semantic-knowledge",
+"first_seen": "2026-12-20",
+"days_seen": 2
+},
+{
+"title": "SQL2SQLBench evaluates SQL dialect translators with execution plus dialect-adapted formal verification \u2014 a Translation Point Definition Language decomposes a translation into atomic syntax-level\u2026",
+"sev": "normal",
+"key": "sql2sqlbench-evaluates-sql-dialect-translators-execution-plus",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A read-only schema-mapping lookup beat the semantic layer's SQL translator in all eight settings tested \u2014 this is the most directly actionable result of the window.",
+"sev": "normal",
+"key": "readonly-schemamapping-lookup-beat-semantic-layer-sql",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Manager-orchestrated question decomposition buys no accuracy in agentic Text-to-SQL and more than doubles latency \u2014 a controlled study holding databases, schema, prompts, verification and evaluation\u2026",
+"sev": "normal",
+"key": "question-decomposition-gives-significant-accuracy-gain-agentic",
+"first_seen": "2026-12-09",
+"days_seen": 2
+},
+{
+"title": "ByteDance's big-data agent closes a task only when an outcome predicate passes, not when a tool call succeeds \u2014 plans are written in a DSL (Pacta) whose compiler deterministically lowers them to SQL\u2026",
+"sev": "normal",
+"key": "bytedance-bigdata-agent-closes-task-only-outcome",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Conformal abstention cuts Text-to-SQL error among accepted queries from 22.6% to 9.1% \u2014 at the cost of abstaining on 47.6% \u2014 a generator LLM writes and executes the SQL, a separate critic judges\u2026",
+"sev": "normal",
+"key": "conformal-abstention-cuts-texttosql-error-accepted-queries",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Abstention became a cluster this window, not a one-off \u2014 alongside the conformal work: SQLConsensus scores confidence from structural and execution agreement across sampled candidates (); FINCH 2.0\u2026",
+"sev": "normal",
+"key": "abstention-became-cluster-window-oneoff-alongside-conformal",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "SpecDB checks generated INSERT/UPDATE/DELETE against the state the user asked for, on every instance the schema permits \u2014 a contract extracted from the request is compared symbolically against a\u2026",
+"sev": "normal",
+"key": "specdb-checks-generated-insertupdatedelete-state-user-asked",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Counterfactual execution on hidden database copies cuts Text-to-SQL reward hacking from 54.1% to 1.9% \u2014 with no in-domain accuracy gain \u2014 running the final query against several code-generated\u2026",
+"sev": "normal",
+"key": "counterfactualdatabase-rewards-cut-texttosql-reward-hacking-541",
+"first_seen": "2026-12-09",
+"days_seen": 3
+},
+{
+"title": "A Qwen2.5-3B fine-tune hits 92% table selection on a 68-table ERP schema for $1\u20132 of training \u2014 LoRA SFT followed by RLVR with GRPO, over hybrid BM25 + BAAI/bge-m3 retrieval fused by Reciprocal Rank\u2026",
+"sev": "normal",
+"key": "qwen253b-finetune-hits-table-selection-68table-erp",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Tencent's Subtext has enriched 8.7 million warehouse tables over 18 months in production to feed its data agents \u2014 an AI-native knowledge base built in four layers (table-level augmented metadata\u2026",
+"sev": "normal",
+"key": "tencent-subtext-enriched-87-million-warehouse-tables",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A 7B model distilled to extract schema lineage from pipeline code improves a downstream Text-to-SQL agent \u2014 the same instinct as Subtext at a size you can self-host: read the ETL code, recover\u2026",
+"sev": "normal",
+"key": "model-distilled-extract-schema-lineage-pipeline-code",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "vanna's SQL-injection CVE-2026-4229 has no fixed release in any published version, and the sink is still present in the current wheel \u2014 measured today against the published artifact, not a carried\u2026",
+"sev": "high",
+"key": "why-urgent-stated-explicitly-cve20264229-published-20260316",
+"first_seen": "2026-10-12",
+"days_seen": 14
+},
+{
+"title": "CVE-2026-4229 carries no NVD primary score, no CPE configuration at all, and two secondary scores 1.8 points apart across the Medium/High line \u2014 exactly the provenance shape the board flagged\u2026",
+"sev": "high",
+"key": "scope-note-two-items-flagged-dated-30day",
+"first_seen": "2026-10-19",
+"days_seen": 9
+},
+{
+"title": "The CVE-2024-5565 exec() sink still ships in vanna 2.0.2 while OSV bounds the CVE at 0.5.5, so pip-audit reports clean \u2014 grepped from the same wheel: vanna/legacy/base/base.py line 2095 is\u2026",
+"sev": "high",
+"key": "vanna-cve20245565-exec-sink-confirmed-still-shipped",
+"first_seen": "2026-11-19",
+"days_seen": 7
+},
+{
+"title": "import vanna; vanna.__version__ returns \"0.1.0\" on a 2.0.2 install \u2014 the dist-info METADATA says Version: 2.0.2 while vanna/__init__.py declares __version__ = \"0.1.0\" and deliberately exports it in\u2026",
+"sev": "normal",
+"key": "import-vanna-vannaversion-returns-010-202-install",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No NL2SQL package has a KEV obligation: today's catalog holds 1,861 entries and zero vanna records \u2014 pulled this morning, catalogVersion 2026.12.18, dateReleased 2026-12-18T19:46:51Z. Searching\u2026",
+"sev": "high",
+"key": "nl2sql-package-kev-obligation-today-catalog-holds",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No dated deadline, deprecation or EOL falls in this lane on or before 2027-01-05 \u2014 I checked the research/benchmark/tooling surfaces I can read (BIRD news feed, Spider 2.0 site, vanna releases +\u2026",
+"sev": "high",
+"key": "dated-deadline-deprecation-eol-falls-lane-20270105",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "vanna has shipped no release for 323 days and has an unpatched SQL-injection CVE with a published exploit.",
+"sev": "normal",
+"key": "vanna-shipped-release-323-days-unpatched-sqlinjection",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "BIRD Mini-Dev numbers are not comparable across the 2026-10-28 annotation revision (corrected annotations and replaced instances across SQLite, MySQL and PostgreSQL), and LiveSQLBench 1.5\u2026",
+"sev": "normal",
+"key": "bird-minidev-numbers-comparable-20261028-annotation-revision",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+},
+"aihw": {
+"status": "urgent",
+"items": [
+{
+"title": "NVIDIA Dynamo ships 13 CVEs, topped by CVE-2026-67467, an unauthenticated CVSS 9.8 deserialization RCE \u2014 bulletin 5916, initial release 2026-12-22. Vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H; impacts\u2026",
+"sev": "urgent",
+"key": "nvidia-dynamo-ships-cves-topped-cve202667467-unauthenticated",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Dynamo's real floor is 1.6.2, not the 1.6.0 the bulletin repeats twelve times \u2014 the thirteenth row, CVE-2026-47474 (8.1, out-of-bounds write, code execution + EoP), is affected 0 to 1.6.1 and fixed\u2026",
+"sev": "urgent",
+"key": "dynamo-real-floor-162-160-bulletin-repeats",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No scanner can see any of the 13 Dynamo CVEs: api.osv.dev returns {} for ai-dynamo and for nixl \u2014 both on PyPI, both empty, against a control query for vllm on the same API in the same minute that\u2026",
+"sev": "normal",
+"key": "scanner-see-dynamo-cves-apiosvdev-returns-aidynamo",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "NVIDIA UFM Enterprise carries a CVSS 9.0 Critical in SHARP_AM reachable from any compute node, and the LTS-2023/LTS-2024 lines get no fix at all \u2014 CVE-2026-47607 (9.0, AV:A/AC:L/PR:L/UI:N/S:C, stack\u2026",
+"sev": "high",
+"key": "nvidia-ufm-enterprise-carries-cvss-90-critical",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "GPUStack CVE-2026-102895 is 40 days past its CISA KEV due date and its only reachable fix is 2.3.1 \u2014 re-verified today against the live catalog (catalogVersion 2026.12.18): due 2026-11-12\u2026",
+"sev": "urgent",
+"key": "cisa-kev-remediation-gpustack-cve2026102895-due-20261112",
+"first_seen": "2026-11-17",
+"days_seen": 28
+},
+{
+"title": "The GPUStack KEV entry has no NVD primary score either \u2014 NVD is Analyzed and carries only a Secondary 9.8 from GitHub's CNA. Pulled from the NVD REST API today: one cvssMetricV31, type=Secondary\u2026",
+"sev": "urgent",
+"key": "gpustack-kev-entry-nvd-primary-score-either",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "NVIDIA Cosmos CVE-2026-133315 (9.8 Critical) is fixed by a commit, not a version \u2014 there is no version number to scan for.",
+"sev": "urgent",
+"key": "nvidia-cosmos-framework-cve2026133315-cvss-98-unauthenticated",
+"first_seen": "2026-12-16",
+"days_seen": 2
+},
+{
+"title": "NVIDIA GPU display driver CVE-2026-65152 (8.8 High) fixes land on 2026-12-07 builds across R580/R595/R620 \u2014 Tesla and RTX PRO Linux fixes are 580.196.11, 595.112.13 and 620.73.04/620.70.10. Note the\u2026",
+"sev": "high",
+"key": "available-20261207-nvidia-datacentertesla-driver-fixes-cve202665152",
+"first_seen": "2026-12-08",
+"days_seen": 9
+},
+{
+"title": "Amazon EC2 P7-VeraRubin UltraServers and P7-Rubin instances went GA on 2026-12-01, but in two different single regions and only through Capacity Blocks \u2014 the UltraServer connects 72 Rubin GPUs in one\u2026",
+"sev": "normal",
+"key": "amazon-ec2-p7verarubin-ultraservers-p7rubin-instances-went",
+"first_seen": "2026-12-02",
+"days_seen": 10
+},
+{
+"title": "You cannot size a Rubin deployment from AWS's page \u2014 it states no absolute HBM capacity or bandwidth, only multipliers.",
+"sev": "normal",
+"key": "cannot-size-rubin-deployment-aws-page-states",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "NVIDIA's own Rubin reference architecture labels that memory \"HBM3\", which contradicts every other surface saying Rubin is HBM4-only.",
+"sev": "normal",
+"key": "nvidia-rubin-reference-architecture-labels-memory-hbm3",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AWS put prefill/decode disaggregation into silicon with Trainium3SR, an SRAM-based decode chip that pairs with Trainium3 for prefill \u2014 announced 2026-12-01. AWS's framing is exactly the P/D split\u2026",
+"sev": "normal",
+"key": "aws-put-prefilldecode-disaggregation-silicon-trainium3sr-srambased",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "EC2 G7 reached eleven more regions this week and tops out at 32 GB of GPU memory, which decides what it is for \u2014 up to 8 \u00d7 NVIDIA RTX PRO 4500 Blackwell Server Edition at 32 GB each (256 GB\u2026",
+"sev": "normal",
+"key": "ec2-reached-eleven-regions-week-tops-out",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "AMD's accelerator channel published nothing in the window: its IR newsroom carries exactly two releases since 2026-11-22, and neither is a part launch.",
+"sev": "normal",
+"key": "amd-accelerator-channel-published-nothing-window-newsroom",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Google's TPU release-notes channel carried one entry in the whole window, and it was about v5e \u2014 2026-12-10: Compute Engine APIs now create and manage TPU v5e instances and multi-host slices\u2026",
+"sev": "normal",
+"key": "google-tpu-releasenotes-channel-carried-one-entry",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Micron's calendar-2027 HBM is sold out with pricing and volumes already set, and customer requests now extend into 2028 \u2014 fiscal Q1 2027, quarter ended 2026-12-03, reported after market close\u2026",
+"sev": "normal",
+"key": "micron-calendar2027-hbm-sold-out-pricing-volumes",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "A 48-die TSV-free memory stack stood on edge over a GPU hit silicon at IEDM, projecting 84 GB and 3.1 TB/s at under half the energy \u2014 University of Tokyo's IntMOSAIC (\"A 48-Die TSV-Free Organic\u2026",
+"sev": "normal",
+"key": "48die-tsvfree-memory-stack-stood-edge-gpu",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "NVIDIA now says a scan-heavy GPU needs at least 35 GB/s from storage and moves storage traffic off BlueField-4 onto the scale-out fabric \u2014 the Reference Architecture for Data Processing (2026-12-01)\u2026",
+"sev": "normal",
+"key": "nvidia-says-scanheavy-gpu-needs-gbs-storage",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "LMCache has become the de facto KV-cache offload layer under seven storage vendors, and its commercial arm took $20M from Samsung's Catalyst Fund on 2026-12-14 \u2014 Tensormesh (the LMCache founders\u2026",
+"sev": "normal",
+"key": "lmcache-become-facto-kvcache-offload-layer-seven",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Kioxia's GP2 targets KV cache with <3 \u00b5s reads and 18M IOPS at 512 B, pitched explicitly as an alternative to buying more HBM \u2014 third-generation XL-FLASH, PCIe 6.0, up to 28 GB/s sequential read\u2026",
+"sev": "normal",
+"key": "kioxia-gp2-targets-cache-reads-18m-iops",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "NVIDIA UFM Enterprise LTS 2023 and LTS 2024 will never receive a CVE-2026-47608 fix \u2014 the vendor's remediation column says to move to LTS-2025 \"if applicable\".",
+"sev": "urgent",
+"key": "nvidia-ufm-enterprise-lts-2023-lts-2024",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "NVIDIA vGPU 20 (R595, Production branch, latest 20.4) reaches end of support in March 2027. NVIDIA's table gives the month only \u2014 no day \u2014 so do not plan against a day-precise date. vGPU 21 (R620\u2026",
+"sev": "normal",
+"key": "nvidia-vgpu-r595-production-branch-latest-204",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "EC2 P7 Rubin capacity is Capacity-Blocks-only in one region each.",
+"sev": "normal",
+"key": "ec2-rubin-capacity-capacityblocksonly-one-region-each",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "Trainium3SR is limited preview, not GA. Anything sized on the 2,200 tok/s figure is sized on capacity you cannot currently buy.",
+"sev": "normal",
+"key": "trainium3sr-limited-preview-ga-anything-sized-200",
+"first_seen": "2026-12-22",
+"days_seen": 1
+},
+{
+"title": "No dated obligation in this lane falls on or before 2027-01-05. The nearest act-now item here is past due, not approaching: the GPUStack KEV clock expired 2026-11-12.",
+"sev": "high",
+"key": "dated-obligation-lane-falls-20270105-nearest-actnow",
+"first_seen": "2026-12-22",
+"days_seen": 1
+}
+]
+}
+}
+}
