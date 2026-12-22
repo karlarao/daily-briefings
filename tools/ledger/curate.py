@@ -27,24 +27,20 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "TODAY, 2026-12-19: Next.js CVE-2025-29927 CISA KEV deadline",
-    "Node.js 26.15.1 fixes CVE-2026-143945",
-    "Eighteen KEV entries carry today's due date",
-    "Fifteen of the 22 CVEs CISA added on 16 Dec",
-    "Cluster API Provider Azure published four multi-tenant credential-theft CVEs",
-    "Debezium's MySQL connector forwards arbitrary database",
-    "Network access controls are now required for all Databricks API access",
-    "DuckDB 1.5.6 still ships the unpatched Brotli decoder",
-    "MongoDB 8.0.40 and 7.0.50 carry the three unauthenticated CVSS 8.7 fixes",
-    "Oracle builds MRPs and CSPUs only for the current Release Update and RU-1",
-    "Universal Core drivers do not implement OCSP",
-    "runc 1.6.1 fixes CVE-2026-151720",
-    "LangChain's PIIMiddleware wrote unredacted PII into checkpoints",
-    "Vite 8.1.6 and 8.1.7 ship byte-identical dist",
-    "Patroni 5.0.0 may drop logical replication slots",
-    "Redis shipped four security fixes on 8 Dec with zero CVE ids",
-    "Micron is sold out of HBM for all of calendar 2027",
-    "Fabric on-demand billing ships in preview with an F0 zero-provisioned SKU",
+    "Apple fixes an exploited MobileBackup RCE in iOS 27.3.1 only",
+    "NVIDIA Dynamo ships 13 CVEs",
+    "CAPZ 1.26.3 / 1.27.2 / 1.28.2 / 1.29.0 fix four AzureClusterIdentity",
+    "runc 1.6.1 / 1.5.4 / 1.4.5 (2026-12-18) stop tmpcopyup",
+    "Azure Database for PostgreSQL's built-in pooler is PgBouncer 1.26.1",
+    "Upgrading Vitess does not remediate the ZooKeeper ACL bug",
+    "DuckDB 1.5.6 (2026-09-28) ships a brotli decoder byte-identical",
+    "StarRocks 4.2.1 (2026-12-16) fixes an Arrow Flight bearer-token middleware",
+    "bulletin names 40 MongoDB Server CVEs",
+    "A Specular run against Iceberg core on main reproduced 65 bugs",
+    "expireSnapshots is a no-op that leaks files on every encrypted Iceberg",
+    "First credentials killed by the 14-day default",
+    "Claude Opus 5.6 (claude-opus-5-6) ships at $4/$20 per MTok",
+    "TabFM 1.1 raised the input ceiling to 80,000 training rows",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -59,7 +55,7 @@ PICKS = [
 # 2026-10-23, when 3 of 7 `changed` rows were of this shape. Substring match,
 # same convention as EXCLUDE_ONGOING; resolve fragments with derive_lists.py.
 EXCLUDE_CHANGED = [
-    "Vite CVE-2026-140097 KEV expired.",
+
 ]
 
 EXCLUDE_ONGOING = [
@@ -75,19 +71,20 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "Argo CD CVE-2024-37152 KEV remediation is due today",
-    "Tomcat CVE-2023-45648 KEV deadline is today",
-    "Apache httpd CVE-2024-38474's KEV entry carries forensicTriage",
-    "The Apple KEV pair due today has two different fix builds",
-    "F5 AI Guardrails and Red Team SSRF CVE-2026-144435 is KEV'd",
-    "ClickHouse Cloud freezes all rollouts 2026-12-23 to 2027-01-03, inclusive",
-    "Redshift ODBC 1.x end of support lands 2026-12-31",
-    "Microsoft Copilot in Power BI and Fabric is on by default from 2026-12-18",
-    "CVE-2026-127507 takes over Oracle XML Database unauthenticated at CVSS 9.8",
     "PgBouncer 1.26.2 fixes ten CVEs",
-    "GPUStack CVE-2026-102895 is 37 days past",
-    "parquet-rs writes bloom filters in plaintext",
-    "jackson-databind's polymorphic-deduction gadget path",
+    "CVE-2026-127506 (9.9, Oracle Text) affects the newest Release Update",
+    "Argo CD 3.4.19 / 3.5.13 / 3.6.7 fix two CVSS 9.9 repo-server",
+    "Node.js 26.15.1 fixes an unauthenticated RCE in JSON.parse()",
+    "Apache Tomcat 11.0.30, 10.1.63 and 9.0.125 are published",
+    "Redshift ODBC 1.x end of support",
+    "pymongo 4.20.3 fixes CVE-2026-149921",
+    "Debezium 3.8.0.Final GA on 2026-12-17 rebuilds the Oracle LogMiner",
+    "PostgreSQL moves to six minor releases a year",
+    "CISA KEV remediation due for WhatsApp CVE-2026-23871",
+    "CVE-2026-140097 (Vite) — CISA KEV, forensicTriage: Yes, due 2026-12-14",
+    "GPUStack CVE-2026-102895 is 40 days past its CISA KEV due date",
+    "LiteLLM CVE-2026-40217 is 20 days past its CISA KEV due date",
+    "Lakewatch query page retired and saved queries",
 ]
 
 
