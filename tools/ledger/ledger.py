@@ -126,6 +126,9 @@ BUNDLE_RE = re.compile(r"\b(?:19|20)\d{2}_\d{2}\b")
 PART_RE = re.compile(r"\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{3,}\b", re.I)
 
 
+_DOTTED_VER = re.compile(r'^\d+\.\d')
+
+
 def strong_anchors(title):
     t = title.lower()
     out = set()
@@ -391,11 +394,47 @@ def match_all(today, today_date, keys):
                     idj = len(hid & chid) / float(len(hid | chid) or 1)
                     if not (idj >= 0.34 or r >= 0.35 or pr >= 0.45):
                         shared_id = False
+                # VERSION-CONFLICT GUARD (added 2026-12-23, from a WRONG MERGE that
+                # shipped into the dictionary -- diagnosed by measurement, not guessed).
+                #
+                # Today's aidaily lane wrote "Claude Opus 5.6 (claude-opus-5-6) and
+                # Sonnet 5.6 launched 2026-12-21 at $4/$20 per MTok -- both 1M context,
+                # 128K max output, adaptive thinking always on" and it merged, via the
+                # ANCHOR route at r=0.63 / p=0.60 / j=0.32, into "Claude Fable 5.2 ...
+                # went GA 2026-11-09 -- 1M-token context, 128K max output, always-on
+                # adaptive thinking".  Two DIFFERENT launches six weeks apart, and the
+                # dictionary came away asserting Opus 5.6 was first seen 2026-11-10.
+                #
+                # The anchor sets tell the whole story once you print them:
+                #     today  {'128k', '5.6'}      stored {'128k', '5.2'}
+                #     shared {'128k'}  only-today {'5.6'}  only-stored {'5.2'}
+                # The one shared anchor is the vendor's announcement TEMPLATE (max
+                # output), which is byte-stable across every launch; the anchors that
+                # would actually identify the release -- the version numbers -- DIFFER.
+                # So a plain disjointness test does not catch this (the sets are not
+                # disjoint) and `shared_anchor` is actively misleading.
+                #
+                # This is the lens matcher's `quantity_conflict` rule applied to
+                # versions: same unit, different value => never fold.  A version number
+                # is what names a release, so two sides carrying version anchors that
+                # do not intersect are different releases however much template
+                # vocabulary they share.
+                #
+                # Deliberately narrow, so it cannot suppress a genuine reword:
+                #   * only DOTTED versions count (128k, CVSS scores and bare integers
+                #     are excluded, so "9.9" as a score cannot trigger it);
+                #   * it gates ONLY the anchor route -- r>=0.90, shared_id and the
+                #     pure-jaccard route are untouched;
+                #   * a side carrying no version anchor at all is unaffected.
+                tv = set(x for x in anc if _DOTTED_VER.match(x))
+                cv = set(x for x in canc if _DOTTED_VER.match(x))
+                version_conflict = bool(tv) and bool(cv) and not (tv & cv)
                 ok = (r >= 0.90
                       or shared_id
-                      or (r >= 0.62 and (shared_anchor or j >= 0.50))
-                      or (pr >= 0.78 and (shared_anchor or j >= 0.45))
-                      or (j >= 0.60 and shared_anchor))
+                      or (not version_conflict
+                          and ((r >= 0.62 and (shared_anchor or j >= 0.50))
+                               or (pr >= 0.78 and (shared_anchor or j >= 0.45))
+                               or (j >= 0.60 and shared_anchor))))
                 if not ok:
                     continue
                 score = (max(r, pr * 0.98) + (0.10 if shared_anchor else 0.0)

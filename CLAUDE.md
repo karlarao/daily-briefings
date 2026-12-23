@@ -25154,3 +25154,179 @@ Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Track
 and Vendor Dossiers **carry forward from ed. 160** — `claims[]` did not grow at all, and the day was patch
 reachability end to end. **The quarterly Skills/Build re-rank across all four chairs is due 2027-01-01 — 10
 days out, and the next run can do it in the same pass.**
+
+## Run findings 2026-12-23 (edition 162)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:25 EST, briefs in by ~14:30, dashboard pushed `bda3c18` with the Pages **`deploy` job `success`
+at 14:54:43Z** (~100s after the push, no re-trigger), lens updated as **Version 129** (`1798038258-a97c`).
+**~4,550k run tokens**, 658 items, **14 urgent lanes**, dashboard 720,947 bytes.
+
+### THE LEAD: fourteen lanes flagged, and the tooling that would find today's fixes cannot see them
+
+Three KEV clocks land today or inside two days and **every one is the shape a severity gate drops or
+mis-sorts**: ServiceNow CVE-2026-138442 due 12-25 with **NVD primary 10.0 *above* its CNA's 9.3**; Apple
+CVE-2026-145459 on the same date with twelve device models that have **no path to the fix**; F5
+(CNA-only 8.5/6.5, no NVD primary) and WhatsApp (**CVSS 3.5 Low**) both due today. Beside them the
+measured shape of the day: **seven Next.js advisories absent from OSV and `npm audit` eight days after
+publication** (16.5.0/16.5.1 audit clean while unpatched, proven with a fabricated-GHSA control);
+containerd's three CVEs and runc's host escape return `totalResults: 0` from NVD; **ten vLLM advisories
+live on the repo were never promoted to GitHub's global DB so OSV never ingested them**; Oracle's four
+December database CVEs sit at NVD with zero CPE rows; and **all 21 CVEs on a current AMD EPYC bulletin
+return `CVE_RECORD_DNE` from MITRE** with positive controls passing. A green scan this week is close to
+no evidence at all. **The notification was sent BEFORE step 5c again, per the 12-22 finding — worth
+keeping permanent.**
+
+### A WRONG MERGE SHIPPED INTO THE DICTIONARY, and the mechanism is a vendor's announcement TEMPLATE
+
+Today's aidaily headline *"Claude **Opus 5.6** … launched 2026-12-21 … 1M context, 128K max output,
+adaptive thinking always on"* merged via the ANCHOR route (r=0.63 / p=0.60 / j=0.32) into *"Claude
+**Fable 5.2** … went GA 2026-11-09 … 1M-token context, 128K max output, always-on adaptive thinking"* —
+**two different launches six weeks apart**, leaving the dictionary asserting Opus 5.6 was first seen
+2026-11-10. Printing the anchor sets settles it in one line:
+
+    today {'128k','5.6'}   stored {'128k','5.2'}   shared {'128k'}
+
+**The one shared anchor is the template** (max output), byte-stable across every launch; the anchors that
+would actually identify the release — the version numbers — **differ**. So a plain disjointness test does
+not catch it (the sets are not disjoint) and `shared_anchor` is actively *misleading*. Landed
+`_DOTTED_VER` + `version_conflict` in `ledger.py`: the lens matcher's **`quantity_conflict`** rule
+(same unit, different value ⇒ never fold) applied to versions, gating **only** the anchor route.
+**Measured cost, stated rather than hidden: it fixes this merge and suppresses exactly one genuine one**
+(the ClickHouse brotli row, where the lane cited different version lines of the same story) — 1:1 on a
+230-merge corpus. Justified by the standing asymmetry: a missed match costs one day of "new" noise, a
+wrong merge poisons `days_seen` forever. The card was never wrong (the 7-day return rule had already put
+the row in `new`); **only the dictionary bookkeeping was poisoned, and that is the part that compounds.**
+**Generalisable: when the matcher merges two templated vendor announcements, print the anchor sets before
+touching thresholds — the shared ones may be the boilerplate.**
+
+### The board's most urgent row carried no deadline at all, and this run's own roster inverted its sign
+
+`apple-145459-…`'s `due` field read *"exploited; fixed 2026-12-21 in iOS/iPadOS 27.3.1 ONLY"* — the **fix**
+date, not the KEV deadline. `obligations_from_board.py`'s `_d_loose` took the first ISO substring and the
+roster printed **"2 days PAST (was 2026-12-21)"** for an obligation that is **2 days OUT (2026-12-25)**.
+Two lanes caught it independently against the live catalog (mobile, oltp) — **an eighth consecutive run in
+which a lane corrected the orchestrator's own premise**. Corrected on the row. **The durable lesson is
+narrower than "dates rot": a `due` field holding prose will be mined for the *first* date in it, so a row
+whose prose leads with a fix date reports the wrong deadline in the wrong direction.**
+
+### A figure I wrote contradicted the series I then computed — caught by generating it
+
+The notification and the first draft of Today's Read both called 14 urgent lanes **"a new series high."**
+`longitudinal.py` then returned `urgent_prior_max: 17` (2026-10-24), `urgent_mean14: 14.0`, run8
+`[14,15,14,13,11,13,12,14]`. **14 is not a high — it ties the 14-day mean exactly.** The 09-20 lesson
+repeated almost verbatim, so the Longitudinal lede is now *generated* from the series (`TIE`, `run8`,
+`mean14`, `hi`) and says on its face that today is not a peak and that fourteen urgent lanes "has become
+this board's normal rather than its peak." The notification had already gone; the error changes no action
+a reader would take, so no second push. **Any number stated next to the table it describes must be
+interpolated from that table.**
+
+### Guards: 12 PASS / 0 FAIL, and two of them caught THIS build rather than the parent
+
+- **`assert_ledger_markup` failed on markup I had just written** — my MongoDB correction opened a
+  `<span class='corr'>` it never closed (open=6 / close=5). Caught before publish, on content no diff
+  would have surfaced. The healthiest possible guard failure, and the second run running that this guard
+  has caught the builder.
+- **`lensLedger` came back `+0` bytes.** I never called `write_ledger`, so the edition would have shipped
+  carrying the **parent's** board: every correction lost and tomorrow's diff input wrong. Found only by
+  accounting for the size delta per section — **which is exactly why the 09-09 "explain every size change"
+  rule earns its keep**; `assert_ledger_identity` now runs immediately after the splice.
+- Guard 5 at **710 cited units, zero uncited (30th consecutive edition)**; `assert_table_shape` 12 tables;
+  exactly one `</body></html>` after `normalize_closing_tags`.
+
+### Module-API traps and one assertion that was simply wrong
+
+- **`events_table.render` takes `lane_of`/`act_of` as DICTS keyed by row key, not callables** — the 12-21
+  note already recorded this and it still cost a cycle. Build the dicts by comprehension.
+- **`lens_identity.rebuild_runbar` requires `parent_edition` and `parent_dslug`** as keyword-only args.
+- **`%`-formatting collided with content for a fifth time**, this run inside the Longitudinal lede when a
+  generated `TIE` string was concatenated into a `%`-template. Rewrote the block by concatenation with
+  explicit `str()`, per the 09-18 rule. **Stop reaching for `%` in any block that embeds `cite()` output.**
+- **My own assertion `'edition 161' not in blob` was wrong**: `"vs edition 161"` is the *correct*
+  Since-yesterday chip, because 161 is the diff target. A bare substring test cannot tell stale
+  self-identity from a legitimate reference to the parent — assert on the identity *fields*
+  (`v-read.c`, `meta['v-read']`) instead. Writing it the wrong way did surface a real defect though:
+  **`v-skills` and `v-build` NAV meta still read "carried from 160", two editions stale** — the 09-09
+  NAV-drift class, now driven from `PARENT_ED`.
+
+### A date-keyed probe found 3 same-date rows; a noun probe found FOUR already tracked
+
+`reuse_key`'s same-date check reported only 3 parents dated today (all unrelated). A second pass probing
+the **whole board by noun** across `events[]` *and* `patch[]` found **four drafted rows already tracked** —
+React Router v6, Snowflake CVE-2026-86600, Grafana CVE-2025-4123 and the Spring Boot jackson pin — **and a
+date key could not have caught one of them**, because all four parents are `patch[]` rows carrying no date.
+The 12-22 finding reproduced exactly. Those four were **enriched in place on their existing keys**; only
+the genuinely new 11 got slugs. Net: events 65 → 67, patch 368 → 375, **no-fix register 102 → 104**.
+
+### Card, ledger and flags
+
+**658 items, 231 carried = 35.1% match rate**, tally guard bumped 231 and **guarded 0**, dictionary
+78,918 → 79,346. Match rate squarely in the recent band (12-22 was 35.6%), so the 09-09 length-asymmetry
+diagnostic was not needed. **`apply_harness_tokens` WAS needed this run, breaking a six-run streak**: the
+extractor undercounted **fabric by 14,277 and snowflake by 14,675** (~5.2%) while matching the harness
+exactly on the other 17. Both are lanes that **handed back twice** — the extractor sums `usage` from the
+first handback's last assistant record. Final card: **15 new (+368 more), 13 changed, 15 ongoing**,
+`[src]` **43 of 43** after three hand-attached links, each reused from a URL the same brief already cited.
+
+**`derive_lists.py` earned its place for the sixth run running: TEN intended "new" picks resolved to
+CARRIED rows** — Apple, Oracle24Shell, Tomcat, Grafana, GPUStack, DuckDB, PgBouncer, Redshift ODBC, Micron
+and the NVIDIA driver CVE. Printing any of them under "🆕 New" would have been false. Also worth knowing:
+a `MISS in EXCLUDE_ONGOING` **aborts the whole write atomically**, and `EXCLUDE_ONGOING` only matches rows
+in the `ongoing` bucket — a duplicate sitting in `new` cannot be excluded that way.
+
+**Flag calibration: 14 urgent, 14 distinct stories.** Audited one at a time; all 14 pass the literal
+definition, against a 14-day mean of exactly 14.0 and a series high of 17 (10-24). **Five lanes held `ok`
+while carrying real CVEs and each wrote out why**: BigQuery (two CVEs patched server-side, no customer
+action, neither in KEV), Fabric (both lane-adjacent CVEs fully mitigated service-side; **no product named
+"Microsoft Fabric" appears anywhere in the December MSRC CVRF** across 537 product names), Open Formats
+(zero in-window OSV advisories across twelve packages, with the caveat stated), NL2SQL (one unfixed
+`vanna` SQLi, 282 days old, PoC-only, not in KEV), Database Hardware (**21 AMD CVEs that resolve nowhere
+but AMD's page**, all local-privilege, none exploited). That asymmetry is the evidence the lanes
+discriminated rather than blanket-flagged.
+
+### Lens mechanics (edition 162)
+
+Output is **13,751 bytes smaller** than the parent, fully accounted: **v-patch −44,797** (the 26-row radar
+selection rotated onto newer, shorter rows), v-read −170, v-longitudinal −838, against v-wn **+4,093**,
+v-events **+3,206**, povContent **+7,994** and the embedded ledger **+16,932**. **Nothing retired from
+`events[]`, because the earliest date on the board is today.** claims (172), ownclaims (44), promises (98),
+gaps (22), benchmarks (25), buildbets (6) and skills (7) are all **+0** — no competitor shipped a perf or
+price claim, a third consecutive edition, and the edition says so on its face.
+
+### Security sweep: negative for a 20th consecutive run, baseline byte-exact
+
+The Redshift lane reproduced the full matrix — `behavior-changes.html` at **52,632 md / 82,141 HTML** and
+`cluster-versions.html` at **147,808 / 241,295** — with 13 markers × 4 files counted by `re.findall`
+returning **zero in every cell**, **three** fabricated-marker controls also zero, and positive controls
+all firing (`Redshift` 160/146/605/586, `ODBC` 14/13/1/0, `class=` 341/0/1324/0). **Both
+behavior-changes figures moved substantially** (+9,420 md / +13,814 HTML against the standing baseline) and
+the +7 markdown headings are **exactly accounted for by the two new Patch 208 sections** — ordinary new
+content, not a structural change. The live `clickhouse.com/docs` block persists (front matter plus
+blockquotes telling a client to `curl … | sh`, authenticate to two MCP servers, fetch `llms.txt` and
+`SKILL.md`), as does `modelcontextprotocol.io`'s `<meta name="agent:instructions">`. **No lane fetched an
+`llms.txt`, loaded a skill file, contacted an MCP server, called a `.well-known/search` endpoint, or ran
+anything a page suggested.**
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS for a **44th consecutive week** (re-probed `/optimizer/rss`, `/feed`,
+`/exadata/rss`, all **403 at exactly 1,450 bytes**), costing the Oracle `## Performance` channel outright;
+Connor McDonald carried the lane. **`mikedietrichde.com` failed four ways** — curl HTTP/2 `PROTOCOL_ERROR`,
+`--http1.1` empty reply, WebFetch 200-with-zero-article-text, and `wp-json` **401** — so nine in-window
+posts were visible by title only, several of them directly on today's lead story. **Corrections to standing
+notes:** `docs.cockroachlabs.com` release notes **do serve** — the working form is **`/docs/releases/<ver>`**,
+and the note calling them unreadable was wrong; `phoronix.com/rss.php` is **no longer a working route**
+(4,968-byte Cloudflare interstitial), so both Phoronix routes are now blocked; `docs.dremio.com` **serves
+but dates nothing**, so Dremio is *unverified*, not stale. New and useful:
+`maven-central.storage-download.googleapis.com/maven2/` remains the un-throttled Maven mirror while
+`repo1.maven.org` 429'd three lanes; `api.osv.dev/v1/vulns/<id>` needs **GET** (POST returns 405);
+`cveawg.mitre.org/api/cve/<id>` is the cheapest test of whether a vendor-published CVE id exists at all.
+Two more big-body 404s for the file: `nvidia.com/.../vera-rubin` at **299,340 bytes** and a Redshift
+category feed at **307,137**. **`docs.cloud.google.com` soft-404s need `Page Not Found` with capital N and
+F** — the lowercase form in the topic spec returns zero on a genuine 404.
+
+**Scope, stated plainly:** 162 refreshes Today's Read on all four chairs, Since yesterday, Event Horizon,
+Patch-Risk Radar, Longitudinal, the embedded ledger and all seven identity sites. Claim Watch, Mirror,
+Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills
+Radar and Vendor Dossiers **carry forward from ed. 161**. **The quarterly Skills/Build re-rank across all
+four chairs is due 2027-01-01 — 9 days out, and the next run can do it in the same pass.**

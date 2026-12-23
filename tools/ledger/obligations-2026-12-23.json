@@ -1,0 +1,106 @@
+[
+ [
+  "2026-12-11",
+  "[patch] vite-ghsa-p4f5-91-no-cve-two-fix-versions-404 \u2014 CORRECTED 2026-12-13 on three particulars, and it is now the board's nearest KEV deadline. (1) It DOES have a CVE id \u2014 CVE-2026-140097 (this row previously said \"no CVE\"). (2) The floor is a SIX-ROW per-line table: vite 8.3.7 / 8.2.5 / 8.1.7 / 7.3.8 / 6.4.6 and vite-plus 1.5.1 \u2014 the \"\u22658.2.6 or \u22658.3.7 AND rolldown \u22651.2.18\" floor this row carried misses four lines entirely. (3) Those numbers were real but MIS-ASSIGNED: 8.2.6 and"
+ ],
+ [
+  "2026-12-12",
+  "[patch] dotnet-framework-142748-kev-due-tomorrow-ransomware \u2014 CVE-2026-142748 \u2014 unauthenticated RCE in .NET Framework's ASP.NET runtime-compilation pipeline, CISA KEV, due 2026-12-12 (THREE days from listing). MSRC: CVSS 3.1 base 9.8 / temporal 9.1 with E:F (Exploit Functional), Critical on all 20 affected rows, Exploited:Yes, and one of only 2 of the last 95 KEV additions carrying knownRansomwareCampaignUse: Known plus forensicTriage: Yes. Affects .NET Framework 3.5 and 4.6.2\u20134.8.1 acro"
+ ],
+ [
+  "2026-12-12",
+  "[patch] linux-kernel-52910-bpf-reuseport-kev-due-dec12 \u2014 CVE-2026-52910 frees a reuseport cBPF program without an RCU grace period, giving local root on any node; CISA KEV due 2026-12-12 with forensicTriage: Yes. There is no single floor \u2014 the fix is per-stable-line at 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36, 7.0.13 and 7.1+, affected from 4.5, so a kernel >= 6.12 gate is wrong in both directions (a node on 6.12.90 is exposed, one on 6.6.143 is fine) and the non-LTS l"
+ ],
+ [
+  "2026-12-13",
+  "[patch] teamcity-136858-kev-build-agent-impersonation-due-dec13 \u2014 CVE-2026-136858 lets an unauthenticated attacker impersonate an authorized TeamCity build agent \u2014 every On-Premises version affected, CISA KEV due 2026-12-13, forensicTriage: Yes. Vendor (JetBrains is the CNA) rates it CVSS 3.1 9.1; NVD published 2026-12-02 and is still \u201cUndergoing Analysis\u201d. The consequence is build-secret disclosure plus tampering with build results and artifacts, i.e. treat it as a pipeline compromise, not "
+ ],
+ [
+  "2026-12-14",
+  "[patch] mongodb-118383-preauth-uaf-replication-no-82-no-percona \u2014 SHARPENED 11-20 NVD is now Analyzed with a primary CVSS 3.1 of 10.0 (against the CNA's 4.0 9.5 and 3.1 9.0) for an unauthenticated pre-auth use-after-free in replica-set primary catch-up that reaches every member including shard and config servers. MongoDB backported the fix to 4.4, 5.0 and 6.0 \u2014 three lines already past community EOL \u2014 while shipping nothing to 8.1 or 8.2, and 8.2 does not appear in the CVE's CPE list at all,"
+ ],
+ [
+  "2026-12-15",
+  "[patch] debian12-pgbouncer-1180-ten-cves-no-fix \u2014 FOLDED 2026-12-21 \u2014 three rows for one story, carried under separate slugs since 12-10, 12-17 and 12-20. PgBouncer 1.26.2 fixes ten CVEs and for the entire distro-packaged population there is no reachable fix. The three that decide triage: CVE-2026-145680 (CNA 9.8, automatable: yes) \u2014 with auth_type = scram-sha-256, an empty password is accepted for users whose stored password is empty, which includes users listed in auth_file"
+ ],
+ [
+  "2026-12-15",
+  "[patch] nextjs-dec15-eight-advisories-invisible-to-npm-audit-and-osv \u2014 NEW ROW 12-16. Next.js shipped five High and three Moderate advisories on 2026-12-15 (16.5.2 at 18:55Z, 15.5.31 at 21:16Z): platform credential disclosure via Server Action redirect chains, unsafe distDir exposing build artifacts and Server Action encryption keys (CVSS 4.0 8.2, CWE-552), unauthenticated DoS in automatic HEAD handling of streaming Route Handlers, two image-optimization DoS, cross-origin link-prefetch XSS, a mid"
+ ],
+ [
+  "2026-12-15",
+  "[patch] nextjs-dec15-eight-highs-with-no-patched-version-yet \u2014 ENRICHED 12-10 with the fact that makes the prerequisite actionable: 16.5.1 IS installable now \u2014 the npm registry\u2019s time field dates it 2026-12-07T13:04:29Z while the GitHub releases feed dates it 2026-12-10, and the registry timestamp is the one that tells you when it was installable. Vercel doubled its notice period precisely because 16.5.0 only GA\u2019d 12-02. Two related facts worth carrying: next@16.5.1 declares no react-serv"
+ ],
+ [
+  "2026-12-16",
+  "[patch] nextjs-29927-middleware-kev-due-dec19-vercel-declassifies \u2014 NEW ROW 12-17. CISA added CVE-2025-29927 \u2014 a 21-month-old Next.js middleware authorization bypass via the x-middleware-subrequest header (CWE-285) \u2014 to KEV on 2026-12-16 with a three-day clock and forensic-triage obligations. The mitigation where patching is infeasible is blocking external requests carrying that header. Three authorities disagree about where the flaw starts: NVD's CPE says versionStartIncluding 11.1.4, the CNA"
+ ],
+ [
+  "2026-12-17",
+  "[patch] debezium-oracle-rolled-back-rows-stable-lines-beta-only \u2014 SHARPENED 2026-12-18 \u2014 the fix shipped and the backport did not. Debezium's own throughput test emitted 289,939 of 300,000 rolled-back rows as inserts: Oracle records a multi-row insert as one unit and undoes its rows in an order the connector did not expect, so only the statement's last row was matched and removed. JDBC batch inserts, INSERT \u2026 SELECT, PL/SQL FORALL and INSERT ALL are all affected; multi-row UPDATE and DELETE "
+ ],
+ [
+  "2026-12-17",
+  "[patch] node-26151-jsonparse-rce-only-current-lts-affected \u2014 NEW ROW 12-19 \u2014 currency is the exposure, and try/catch does not help. CVE-2026-143945: V8 14.6 leaves JSON.parse() in an inconsistent state after rejecting deeply nested malformed input \u2014 the call throws SyntaxError and the process keeps running corrupted. Node's own notice records that a working remote code execution exploit against an official 26.15.0 binary running a minimal HTTP app was reported and reproduced by the secu"
+ ],
+ [
+  "2026-12-17",
+  "[patch] spring-boot-boms-pin-jackson-one-patch-below-the-fix \u2014 NEW ROW 12-18 \u2014 inherit your managed versions and you are not patched. Spring Boot 4.0.11, 4.1.4 and 4.2.1 all shipped 2026-12-17 (Last-Modified on the BOM poms: 12:40 and 14:36 GMT) and every one of them pins tomcat.version 11.0.30 \u2014 correctly patched \u2014 while pinning jackson-2-bom.version 2.21.9 and tools.jackson jackson-bom.version 3.1.9, each one patch below the build that carries December's fixes. Override jackson-2-bom.ve"
+ ],
+ [
+  "2026-12-18",
+  "[patch] capz-four-credential-theft-cves-two-99-management-clusters \u2014 NEW ROW 12-19 \u2014 four multi-tenant credential-theft CVEs published the same morning, two of them 9.9. Cluster API Provider Azure: AzureClusterIdentity.spec.clientSecret not validated against its own namespace (CVE-2026-153060, 9.9 \u2014 CAPZ reads a Secret the tenant cannot and copies it into -aso-secret and azure.json in the tenant's namespace), allowedNamespaces enforced in only two controllers (CVE-2026-150035, 9.9), spec.certPa"
+ ],
+ [
+  "2026-12-18",
+  "[patch] runc-161-tmpcopyup-host-escape-no-database-has-it \u2014 NEW ROW 12-19 \u2014 a High container escape that exists at no vulnerability database. CVE-2026-151720: the tmpcopyup option copied mountpoint contents following symlinks, so a container sharing a writable volume could make runc read or write host files, worst case arbitrary host file creation. CVSS 4.0 7.3. Only Podman (by default for --tmpfs) and CRI-O use tmpcopyup; Docker, containerd, nerdctl and BuildKit do not, so a Kubernete"
+ ],
+ [
+  "2026-12-21",
+  "[patch] apple-145459-mobilebackup-rce-exploited-no-fix-below-ios27 \u2014 NEW ROW 12-22 \u2014 the clearest \u201chardware is the remedy\u201d row this board has carried, and it is actively exploited. Apple's own words for CVE-2026-145459: \u201cProcessing a maliciously crafted SQLite database may lead to arbitrary code execution\u2026 Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals.\u201d The flaw is in MobileBackup and the fix is a fo"
+ ],
+ [
+  "2026-12-23",
+  "[events] clickhouse-cloud-rollout-freeze-dec23-jan3 \u2014 ClickHouse Cloud freezes all rollouts from 2026-12-23 to 2027-01-03 (UTC, inclusive). Scheduled upgrade windows are ignored during a freeze; the only exceptions are critical security patches and fixes for issues that could cause data corruption or loss. A freeze already ran 2026-11-24 to 12-01. Consequence for anyone waiting on a Cloud version bump: the window closes tomorrow and reopens on 2027-01-03."
+ ],
+ [
+  "2026-12-23",
+  "[events] f5-ai-guardrails-144435-kev-due-dec23 \u2014 CISA KEV remediation due for CVE-2026-144435 (F5 AI Guardrails and F5 AI Red Team, SSRF/CWE-918). F5's own CVE description says \u201cWe have learned that this vulnerability has been exploited.\u201d NVD is Analyzed with CPE 10.102.0 up to but excluding 10.160.5.1, which is therefore the fix. Two things a gate gets wrong: the same CNA (f5sirt) publishes CVSS 4.0 8.5 HIGH and CVSS 3.1 6.5 MEDIUM \u2014 2.0 points apart, no NVD primary score \u2014"
+ ],
+ [
+  "2026-12-23",
+  "[events] whatsapp-23871-kev-due-dec23 \u2014 NEW ROW 12-18. WhatsApp CVE-2026-23871, improper input validation: a crafted Click-to-WhatsApp ad-reply message rendering attacker-controlled media \u201ccould have caused a target's device to reveal its IP information to an attacker\u201d. KEV remediation due 2026-12-23. Client-side exposure only, remediated by the store update \u2014 carried because it is a dated KEV obligation on a device fleet, not because it asks anything of a developer"
+ ],
+ [
+  "2026-12-30",
+  "[events] grafana-4123-kev-due-dec30-security-suffix-defeats-semver \u2014 NEW ROW 12-18 \u2014 the fixed version is unusable as a version comparison. Grafana CVE-2025-4123 (open redirect \u2192 XSS; vendor-rated 7.6, public exploit-db entry) entered KEV 2026-12-16 with remediation due 2026-12-30. The fixed builds are 10.4.18+security-01, 11.6.1+security-01, 12.0.0+security-01 and five siblings \u2014 and semver \u00a710 mandates that build metadata is ignored in precedence, so 11.6.1+security-01 compares EQUAL to plain"
+ ],
+ [
+  "2026-12-31",
+  "[events] databricks-first-14day-credential-expiry-wave-dec31 \u2014 NEW ROW 12-19 \u2014 the first credentials killed by the 12-17 default die on this date. In any Databricks account created on or after 2026-12-17 (Enterprise tier; Premium on Azure), a PAT or OAuth secret created without an explicit lifetime now defaults to 14 days rather than no expiry \u2014 so anything minted on the cutover day stops authenticating on 2026-12-31. The two rules fail differently, which is the part a script author needs"
+ ],
+ [
+  "2026-12-31",
+  "[events] gemini-38-flash-intro-pricing-ends \u2014 CORRECTED 12-04 \u2014 two things in this row's framing were wrong. (1) Google does not label this introductory or promotional \u2014 the two dates sit inline in the rate cells (\"$0.75 through December 31, 2026\" / \"$1.50 starting January 1, 2027\"), which is why it reads as an expiry only if you came looking for one. (2) Gemini 3.6 Flash carries the identical doubling, and so do the Flash-Lite TTS variants \u2014 so this is a Flash-line repri"
+ ],
+ [
+  "2026-12-31",
+  "[events] redshift-odbc-1x-eos-dec31 \u2014 Redshift ODBC 1.x driver end of support, 9 days out \u2014 extended from 2026-09-30. CORRECTED 2026-12-16 on two points, both measured. (1) AWS's own page names two different days: the heading and body of behavior-changes.html say \u201cBeginning December 31, 2026\u201d while the migration instruction four paragraphs later says \u201cplease migrate \u2026 before December 30, 2026\u201d, so the last safe day is 2026-12-29. (2) Nothing is enforced on the dat"
+ ],
+ [
+  "2026-12-31",
+  "[events] spring-boot-40-oss-support-ends-dec31 \u2014 NEW ROW 12-20. Spring Boot 4.0's OSS support ends 2026-12-31 (ossSupportEndDate from the vendor's own generations API; commercialSupportEndDate: 2027-12-31, latestPatch {oss: 4.0.11, enterprise: 4.0.10.1}). After that date 4.0 behaves the way 3.5 does today \u2014 patches exist only as Enterprise builds, which is exactly the condition that makes CVE-2026-123897 a no-fix on 6.2 this week. 4.1.x runs to 2027-07-31 and 4.2.x to 2027-1"
+ ],
+ [
+  "2027-01-01",
+  "[events] databricks-aws-serverless-private-endpoint-hourly-charges-jan1 \u2014 NEW ROW 12-19 \u2014 a bill change, not a deadline, and it lands beside the control that pushes you toward it. Databricks begins charging for hourly private-endpoint usage on AWS serverless on or after 2027-01-01, having absorbed it until now; per-GB private connectivity, public connectivity and egress are unchanged and nothing is retroactive. Databricks states \u201cNo action is required\u201d, which is true and is also why it is worth a ro"
+ ],
+ [
+  "2027-01-01",
+  "[events] databricks-lakewatch-query-page-retired-jan1-no-migration \u2014 NEW ROW 12-20 \u2014 a retirement whose only warning reaches the people who are already affected. The Databricks Lakewatch query page is retired on 2027-01-01 and saved queries are not migrated for you: the release note says \u201cMigrate any queries you want to keep before that date.\u201d Explorations replace it. The shape worth naming: you only see the query page if you created queries, so the set of people who can observe the thing disap"
+ ],
+ [
+  "2027-01-05",
+  "[events] databricks-unity-gateway-trace-writes-billable-jan5 \u2014 NEW ROW 12-19 \u2014 a new line item on an unchanged configuration. Unity Gateway trace writes become billable on or after 2027-01-05 under feature type UNIFIED_TRACING at inference-table SKUs, covering model service calls, MCP calls, OTLP-ingested spans and feedback traces; nothing before that date is charged. Anyone who switched unified tracing on during the free period starts paying for it without touching a setting. The same da"
+ ]
+]

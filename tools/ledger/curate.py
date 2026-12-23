@@ -27,20 +27,21 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "Apple fixes an exploited MobileBackup RCE in iOS 27.3.1 only",
-    "NVIDIA Dynamo ships 13 CVEs",
-    "CAPZ 1.26.3 / 1.27.2 / 1.28.2 / 1.29.0 fix four AzureClusterIdentity",
-    "runc 1.6.1 / 1.5.4 / 1.4.5 (2026-12-18) stop tmpcopyup",
-    "Azure Database for PostgreSQL's built-in pooler is PgBouncer 1.26.1",
-    "Upgrading Vitess does not remediate the ZooKeeper ACL bug",
-    "DuckDB 1.5.6 (2026-09-28) ships a brotli decoder byte-identical",
-    "StarRocks 4.2.1 (2026-12-16) fixes an Arrow Flight bearer-token middleware",
-    "bulletin names 40 MongoDB Server CVEs",
-    "A Specular run against Iceberg core on main reproduced 65 bugs",
-    "expireSnapshots is a no-op that leaks files on every encrypted Iceberg",
-    "First credentials killed by the 14-day default",
-    "Claude Opus 5.6 (claude-opus-5-6) ships at $4/$20 per MTok",
-    "TabFM 1.1 raised the input ceiling to 80,000 training rows",
+    "ServiceNow AI Platform CVE-2026-138442 is in CISA KEV",
+    "Ops Manager CVE-2026-155101 resets the Global Owner",
+    "seven Next.js advisories published 2026-12-15 has reached OSV",
+    "React Router shipped six advisories on 2026-12-01",
+    "containerd shipped 2.4.4, 2.3.9 and 2.0.15",
+    "CVE-2026-86600 lets a driver mint a workload-identity attestation",
+    "Lakewatch query page is retired 2027-01-01",
+    "Spring Boot 4.2.1 pins jackson-2-bom.version",
+    "Kubernetes v1.38.0 shipped 2026-12-16",
+    "Iceberg v4 adds column files",
+    "Claude Opus 5.6 (claude-opus-5-6) and Sonnet 5.6",
+    "Amazon EC2 P7 (Vera Rubin) is GA",
+    "Three privilege changes landed 8",
+    "Linux 7.4 adds dma-buf read/write through io_uring",
+    "32 features became Baseline Newly available",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -59,7 +60,8 @@ EXCLUDE_CHANGED = [
 ]
 
 EXCLUDE_ONGOING = [
-
+    "TODAY (2026-12-23) — CISA KEV remediation due for CVE-2026-144435",
+    "2026-12-23 (TODAY) — CISA KEV remediation due for CVE-2026-144435",
 ]
 
 
@@ -71,20 +73,17 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "PgBouncer 1.26.2 fixes ten CVEs",
-    "CVE-2026-127506 (9.9, Oracle Text) affects the newest Release Update",
-    "Argo CD 3.4.19 / 3.5.13 / 3.6.7 fix two CVSS 9.9 repo-server",
-    "Node.js 26.15.1 fixes an unauthenticated RCE in JSON.parse()",
-    "Apache Tomcat 11.0.30, 10.1.63 and 9.0.125 are published",
-    "Redshift ODBC 1.x end of support",
-    "pymongo 4.20.3 fixes CVE-2026-149921",
-    "Debezium 3.8.0.Final GA on 2026-12-17 rebuilds the Oracle LogMiner",
-    "PostgreSQL moves to six minor releases a year",
-    "CISA KEV remediation due for WhatsApp CVE-2026-23871",
-    "CVE-2026-140097 (Vite) — CISA KEV, forensicTriage: Yes, due 2026-12-14",
-    "GPUStack CVE-2026-102895 is 40 days past its CISA KEV due date",
-    "LiteLLM CVE-2026-40217 is 20 days past its CISA KEV due date",
-    "Lakewatch query page retired and saved queries",
+    "Apple CVE-2026-145459 (MobileBackup) is KEV-due 2026-12-25",
+    "Oracle24Shell\") gives unauthenticated OS command execution",
+    "Apache Tomcat CVE-2023-45648 is in CISA KEV",
+    "Grafana CVE-2025-4123 is CISA KEV with remediation due 2026-12-30",
+    "F5 AI Guardrails CVE-2026-144435 is fixed in 10.160.5.1",
+    "GPUStack's KEV'd CVE-2026-102895 needs 2.3.1",
+    "DuckDB 1.5.6 still ships the unpatched Brotli decoder",
+    "PgBouncer CVE-2026-145680 accepts a SCRAM login",
+    "Redshift ODBC 1.x end of support is 2026-12-31",
+    "Micron is sold out of HBM for all of calendar 2027",
+    "CVE-2026-65152 lets an unprivileged local process",
 ]
 
 
