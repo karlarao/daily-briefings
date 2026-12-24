@@ -25330,3 +25330,217 @@ Patch-Risk Radar, Longitudinal, the embedded ledger and all seven identity sites
 Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar, Skills
 Radar and Vendor Dossiers **carry forward from ed. 161**. **The quarterly Skills/Build re-rank across all
 four chairs is due 2027-01-01 — 9 days out, and the next run can do it in the same pass.**
+
+## Run findings 2026-12-24 (edition 163)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:14 EST, briefs in by ~09:36, dashboard pushed `a334bf8` with the Pages **`deploy` job `success`
+at 14:44:03Z** (~70s after the push, no re-trigger), lens updated as **Version 130** (`1798124190-d96b`).
+**~4,790k run tokens, a record** (prior high ~4,620k on 12-22), 783 items, **15 urgent lanes**, dashboard
+762,106 bytes.
+
+### THE LEAD: the advisory databases have stopped describing what is running, and twelve lanes measured it
+
+Fifteen lanes flagged act-now and converged on one sentence a reader is about to hear: *"our scanners are
+green, so we are fine."* **Twelve lanes independently measured a Critical or High that is 404 in OSV, carries
+zero CPE rows at NVD, has no NVD primary score, or was never minted at MITRE — each with a passing positive
+control**, which is what makes it a measurement rather than an anecdote. The sharpest instance is first-party
+and dated 12-23: Microsoft revised **.NET Framework CVE-2026-142748** (9.8, KEV 12 days past,
+ransomware-linked, `forensicTriage: Yes`) to disclose that December's updates **"were not being offered to
+Hyper-V systems"** — so a December patch scan on those hosts was a false green on an actively-exploited RCE.
+Beside it: LiteLLM's **9.9** master-key disclosure with no CVE id, no OSV record and no GitHub global entry;
+Next.js's eight 12-15 advisories absent from `npm audit`, OSV, GitHub, NVD **and** MITRE nine days on, so
+`next@16.5.1` scans clean while unpatched; MongoDB's 40-CVE batch returning **zero** hits from a CPE query
+that returns 48 results for the same version; Apache Polaris's six authorization CVEs carrying OSV records
+with `package: null` and GIT ranges only; Snowflake's driver CVEs reaching GitHub's database **103 days**
+after the maintainer published them. **The notification was sent BEFORE step 5c again, per the 12-22 finding
+— keep it permanent.**
+
+### `derive_lists` caught ELEVEN false "new" picks, including the day's own lead
+
+Seventh consecutive run it has earned its place, and the largest catch yet: **eleven** intended PICKS resolved
+to CARRIED rows — the .NET Hyper-V item (the day's lead), Apple 145459, PgBouncer, ADOdb, Next.js, LiteLLM's
+9.9, Argo CD, DuckDB brotli, vanna, Node `JSON.parse`, Safari Baseline. Printing any of them under "🆕 New"
+would have been false. The habit that makes this cheap: **probe every candidate for its BUCKET before writing
+the pick list**, not just for a matching row.
+
+### A noun probe found 49 of 56 candidates already tracked; a date probe would have found almost none
+
+The `reuse_key` same-date advisory reported two parents on 2027-01-01, both Databricks and both unrelated —
+a clean board by that test. The **whole-board noun probe across `events[]` *and* `patch[]`** then found
+**49 of 56 drafted candidates already tracked**, and most of those parents are `patch[]` rows carrying no
+date at all, so a date-keyed check could not have reached them. The 12-22 and 12-23 findings reproduced a
+third time: **draft → probe by date → probe by noun across both sections → only then mint a key.** Net:
+1 new event, 6 new patch rows.
+
+### Lanes corrected the board twice, and one correction explains why the board was wrong
+
+Tenth consecutive run in which a lane corrected the orchestrator's own premise.
+- **Apple CVE-2026-86950: the board said "no fix at all for the iOS 18.7 train" and that is wrong.** 18.7.11
+  (2026-10-26) lists CoreGraphics / CVE-2026-86950 for iPhone XS, XS Max, XR and iPad 7th gen; 26.7.1 covers
+  the 26.7 devices. The genuinely unfixed rung is **iPadOS 17.7 only** — three iPad models, not a train.
+  **Why it was missed is worth more than the fix: CISA's own `notes` field for this CVE lists advisories
+  149226/149228/149229 and NOT 149225**, which is the legacy-train advisory carrying the fix. A reader
+  following the KEV entry's own references could not have found it.
+- **MongoDB CVE-2026-118383's reachable fix is 8.0.37 / 7.0.48, not the 8.0.40 / 7.0.50 the board carried.**
+  All seven vendor-named builds download today. Carry forward for every future reachability check on that
+  vendor: **`fastdl.mongodb.org` answers 403, not 404, for a build that does not exist** — so a 403 on a
+  named fix build means "no such build", not "blocked".
+
+### My own SHARED_RULES.md contradicted itself three ways and the Oracle lane said so
+
+The file carried **"35 consecutive weeks as of 12-13"**, **"45th consecutive week as of today"** and
+**"a 31st consecutive week"** for the same `blogs.oracle.com` block — ten weeks apart in ten days. The lane
+declined to assert any count and re-measured the 403 instead, which was the right call. Cause: I appended a
+newest-measurements block without reconciling the older ones, and a hand-maintained streak counter rots
+exactly like a hand-typed countdown. **Fixed at source by deleting the counter from all three lines** and
+stating the measurement instead ("every probe since 2026-09 has returned exactly 1,450 bytes"). The 11-08
+rule generalises: *if a number in the shared rules is not generated, do not put a number there.*
+
+### Corrections, countdowns and the guard that knows which figures are real
+
+Seven corrections applied to the ledger **before any section was generated** (the 09-14 rule): the two above
+plus the ClickHouse freeze (**"nothing ships" is wrong — the vendor holds major releases and new features
+while continuing to apply security and bug fixes**), the Databricks credential wave (its Enterprise/Premium
+qualifier belongs to a *different* change, and **no Databricks surface publishes 2026-12-31** — it is 12-17 +
+14, a rolling wave, existing accounts untouched to 2027-03-15), Lakewatch (**a migration path does exist and
+this row's own key overstates the loss** — it is lossy, not absent), and DuckDB brotli (**2.0.0 LTS is
+unpatched too**, verified by symbol: `BLOCK_SWITCH` 1.5.6→0, 2.0.0→0, 2.0.1→1).
+
+`countdowns.refresh_rows` made **82 adjacency-safe edits** and correctly declined the rest; hand-reading the
+declined set found **four genuine stale countdowns** (Grafana 7→6, Redshift ODBC 8→7, Bedrock Opus 17→15,
+DuckDB 68→67) and **four look-alike figures that must never be rewritten** (a 14-day credential *lifetime*,
+a 30-day pricing window, a 79-day gap between two dates, a 96-day gap between vendor surfaces). Fourth
+consecutive run where the broad default produced findings needing judgement rather than obedience — and
+the four it caught would have shipped. **Do not narrow it; budget the read.**
+
+**`patch_radar.count_no_fix` is the canonical predicate and my ad-hoc one was wrong by 27.** A quick
+`'no fix' in due` gave **77**; the module gives **104**, matching 12-23. The module's docstring records
+exactly this failure from 2026-12-07 ("it was derived, and it was still wrong"). **Never re-derive a figure
+a module already derives** — the 09-16 "one source per figure" rule applied to code rather than prose.
+
+### Module-API traps: five more, and two of them are the same shape as 12-21's
+
+- **`patch_radar.assert_must_show(shown, must_show)` takes the ROWS, not their keys.** Passing keys raises
+  `TypeError: string indices must be integers`.
+- **`patch_radar.annotations` is `from __future__ import annotations`, not a function** — a name collision
+  that makes `inspect.signature` raise on a plain `dir()` sweep.
+- **`lens_extra.assert_not_parent_identity(html, parent_ed, parent_date)` takes three positional args**, and
+  `lens_identity.assert_no_stale_identity(html, parent_edition, parent_dslug)` three or four. I passed five
+  to both. Both guards then pass.
+- **`povContent["meta"]` covers only the EIGHT chair-flipped views plus `v-wn`, not all fifteen sections.**
+  `rewrite_pov_meta` refused my fifteen-key dict by name — which is the 09-20 improvement ("a guard that can
+  match zero things and still pass is not a guard") working exactly as intended. Pass `v-read`, `v-wn`,
+  `v-claims`, `v-mirror`, `v-questions`, `v-gaps`, `v-skills`, `v-build`; drive `refresh_nav` with all fifteen.
+- **A string literal following a NAME across a line break is a `SyntaxError`, and I hit it three times in one
+  build.** `"..."+C+"..."+E` then a bare `" more"` on the next line parses as `E " more"`. The house answer
+  already exists in `corrections_163.py`: a `join(*parts)` helper used everywhere, never bare `+` chains
+  across lines and never `%`-formatting (five content collisions with literal `%` are on record).
+
+### Guards: 8 PASS / 0 FAIL
+
+Guard 5 at **742 cited units with zero uncited (31st consecutive edition)** — mechanism unchanged since
+09-15: every row generator calls `cite()` inline as it emits. `assert_table_shape` 10 tables,
+`assert_structure` 15 sections, `assert_markup_sane` clean, `assert_ledger_markup` 0 defects,
+`assert_ledger_identity` OK immediately after the splice (the 12-23 "+0 bytes" lesson), exactly one
+`</body></html>` after `normalize_closing_tags`, and the alias-aware regression check clean across nine
+sections with retirements accounted.
+
+**Output is +77,184 bytes against the parent, fully accounted**: v-patch **+39,671** (the 26-row radar
+rotated onto today's longer, newly-written rows), povContent **+15,781** (four chair bodies), the embedded
+ledger **+15,370** (7 corrections, 7 new rows), v-longitudinal +4,951, v-read +2,437, v-events +1,220,
+against v-wn **−2,351**. A size change against an inheritance parent still needs explaining in both directions.
+
+### I nearly called 15 urgent lanes a record. The series said otherwise.
+
+`longitudinal.py` returns `urgent_prior_max: 17`, `urgent_mean14: 13.93`, run8 `[15,14,13,11,13,12,14,15]`
+and **9 earlier runs already at 15**. Fifteen ties the figure from eight runs ago and sits 1.1 above the
+fourteen-day mean — **not a peak**. The Longitudinal lede is generated from the series and says so on its
+face, and the notification says it too. The 09-20 and 12-23 lesson held because I checked before writing:
+**any number stated next to the table it describes must be interpolated from that table.**
+
+### Card, ledger and flags
+
+**783 items, 274 carried = 35.0% match rate**, tally guard bumped 274 and **guarded 0**, dictionary
+79,346 → 79,855. Match rate squarely in the recent band (35.6%, 35.1%), so the 09-09 length-asymmetry
+diagnostic was not needed. **`apply_harness_tokens` was not needed: the extractor's per-lane figures matched
+the harness EXACTLY on all 19 lanes (4,789,069)**, breaking the 12-23 fabric/snowflake undercount. Final
+card: **15 new (+441 more), 14 changed, 15 ongoing**, `[src]` **44 of 44** after one hand-attached link
+(F5 CVE-2026-144435), reused from a URL two briefs already cited for that exact fact. `curate.py`'s fatal
+"pin not found" did not fire; all 15 picks and all 15 pins landed on the first `derive_lists write`.
+
+**Flag calibration: 15 urgent, 15 distinct stories.** Audited one at a time; all 15 pass the literal
+definition. **Four lanes held `ok` while carrying real CVEs and each wrote out why**: BigQuery (one CVE
+patched server-side 2026-10-01, no customer action, not in KEV), Fabric (its only in-lane CVE marked
+`Customer Action Required: No` and already mitigated service-side), Oracle (its 9.9 Oracle Text takeover has
+a reachable CSPU patch, no exploitation reported, and **no Oracle KEV entry carries a due date on or after
+today**), Database Hardware (**no CVE at all against a CPU, DIMM, SSD, NIC or BMC this window**, measured
+against the live catalog and reported as an absence rather than padded). That asymmetry is the evidence the
+lanes discriminated. Worth recording what Oracle's lane did: it named CVE-2026-127506 as "the item I came
+closest to flagging" and explained the downgrade — which is the behaviour the calibration rule wants.
+
+### A lane wrote a scratch file into the REPO root, not the scratchpad
+
+`osv_urllib3.json` appeared at `/home/user/daily-briefings/osv_urllib3.json` — untracked, so it never reached
+a commit, and `git status` caught it before the push. This is worse than the 2026-11-23 case (scratchpad
+root): the shared rules say to write helper files to `<scratchpad>/<topic>/`, and this one landed in the
+**public repo's working tree**, where a `git add -A` would have published it. Deleted. **The rule needs the
+repo named explicitly, not just the scratchpad**, and that is a stored-prompt change.
+
+### Security sweep: negative for a 21st consecutive run, baseline byte-exact
+
+The Redshift lane reproduced the full matrix — `behavior-changes.html` at **52,632 md / 82,141 HTML** and
+`cluster-versions.html` at **147,808 / 241,295**, **byte-exact against the standing baseline**, with the
+12-23 growth now settled and accounted for (the two new Patch 208 sections contribute 7 of the 37 markdown
+headings). 13 markers × 4 files by `re.findall` returned **zero in every cell**, with **three** fabricated
+controls also zero and positive controls firing (`Redshift` 146/160/586/605, `ODBC` 13/14/0/1,
+`class=` 0/341/0/1324). Heading parity is complete: the only HTML-exclusive headings are the pages' own
+`Topics` nav blocks. The three `hidden` hits per HTML file resolve again to the doc-feedback form's
+`hidden_service_name` parameter. One reproduction worth keeping: **`odbc20-install-config-linux.html` serves
+942 bytes of markdown against 14,426 of HTML — a 15.3× ratio that looks exactly like content loss and is
+not**; all 8 content markers match 1:1 and the extracted-body ratio is 1.74. **Test by content marker, not
+by byte ratio, on a thin hub page.**
+
+**Affordance sightings keep widening first-party** and every lane treated them as data: `mongodb.com/docs`
+serves an `llms.txt` pointer as **line 3 of every markdown variant**, `docs.percona.com` opens with "For AI
+agents:", `developer.android.com` puts a documentation-index line **at byte 0** and rewrites in-page links
+into `.md.txt` form so a fetching client never lands on the human page, `clickhouse.com/docs` still ships
+front matter telling a client to `curl … | sh` and authenticate to two MCP servers, and
+`modelcontextprotocol.io` serves `<meta name="agent:instructions">` pointing at `.well-known/search`. New
+this run: **PlanetScale shipped auto-loading MCP "Skills" for a production database control plane** (its own
+text says compatible clients "automatically discover and load them when connected"), Oracle's SQLcl ships a
+`skills_sync` tool that installs skills from a GitHub repo, Databricks' CLI reports skills installed via
+`claude plugin install` and checks for new releases every 24 hours, and Next.js stabilised `/_next/mcp` while
+restricting it to loopback peers. **No lane fetched an `llms.txt`, loaded a skill file, contacted an MCP
+server, called a `.well-known/search` endpoint, or ran anything a page suggested.** One lane also recorded a
+page-summarisation step surfacing an `llms.txt` suggestion and declined it — correctly, since the suggestion
+originates in page content regardless of which component relays it.
+
+### Source access
+
+`blogs.oracle.com` 403s HTML *and* RSS again (1,450 bytes on `/database/rss`, `/optimizer/rss`,
+`/exadata/rss`, `/feed` and the site's JSON API), so the Oracle Performance channel remains a structural gap
+and the brief says so on its face; Connor McDonald carried the lane. `mikedietrichde.com` failed both ways.
+**New and worth carrying: `git.kernel.org` AND `lore.kernel.org` are now both behind the Anubis
+proof-of-work interstitial** — HTTP 200 with a 7,366/7,390-byte challenge body to curl and 403 to WebFetch —
+and the working route for kernel commit messages is `github.com/torvalds/linux/commit/<sha>` via WebFetch.
+**`cveawg.mitre.org` cannot be negative-controlled with a high sequence number in the current year**: a
+lane probed `CVE-2026-99999` expecting `CVE_RECORD_DNE` and got a real PUBLISHED Linux-kernel record, because
+the Linux CNA allocates in very large blocks. Use an impossible *year* (`CVE-2099-00001`). Other
+measurements: `python.org` release pages serve a JavaScript fallback to curl (~53KB, parses as a plausible
+page with no release date); `docs.databricks.com`'s 404 baseline is exactly **13,054 bytes** and
+`docs.databricks.com/azure/en/<path>` 301s to a malformed path that 404s, so Azure Databricks docs exist only
+at `learn.microsoft.com`; `docs.snowflake.com` 404s are exactly **30,238 bytes**; `oracle.com` 404s are
+exactly **2,847 bytes**; `fibrechannel.org/press-releases/` 404s under **1,628,884 bytes**; TrendForce's
+`/pricedetail/dram/*` paths serve a byte-identical 141,568-byte login wall, so only `/price/` carries numbers.
+`maven-central.storage-download.googleapis.com/maven2/` served every POM first try while `repo1.maven.org`
+429'd three lanes — but it does **not** serve directory indexes, so publication dates still need `repo1`.
+
+**Scope, stated plainly:** edition 163 refreshes Today's Read on all four chairs, Since yesterday, Event
+Horizon, Patch-Risk Radar, Longitudinal, the embedded ledger and all seven identity sites. Claim Watch,
+Mirror, Question Forecast, Gap Ledger, Perf Signals, Benchmark Scoreboard, Promise Tracker, Build Radar,
+Skills Radar and Vendor Dossiers **carry forward from ed. 162 and the edition says so on its face** —
+`claims[]` did not grow for a **fourth** consecutive edition, because no competitor shipped a perf or price
+claim and the day was patch reachability end to end; the depth went into the seven corrections instead.
+**The quarterly Skills/Build re-rank across all four chairs is due 2027-01-01 — 8 days out, and this was the
+last run before the holiday gap. It is inside a single run's reach and should not slip again.**
