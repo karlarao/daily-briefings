@@ -1,0 +1,50 @@
+[
+ [
+  "2026-10-13",
+  "**Apple CoreGraphics CVE-2026-86950** KEV, exploited — **no fix at all for the iOS 18.7 train**. A passed KEV date on an unfixable rung converts into a triage/replace obligation, not a discharged one."
+ ],
+ [
+  "2026-12-07",
+  "**Azure API Management CVE-2026-139934** KEV — remediation is credential rotation, not a patch. Rotate every secret the gateway could read."
+ ],
+ [
+  "2026-12-12",
+  "**.NET Framework CVE-2026-142748** KEV — unauthenticated RCE in the ASP.NET runtime-compilation pipeline, ransomware-linked."
+ ],
+ [
+  "2026-12-13",
+  "**TeamCity CVE-2026-136858** KEV — unauthenticated build-agent impersonation; every On-Premises version affected."
+ ],
+ [
+  "2026-12-14",
+  "**Vite GHSA-p4f5-… ** KEV (added 12-11, due 12-14) — `forensicTriage: Yes`; advisory names fix versions that 404 on npm. Verify the fix version RESOLVES before reporting it."
+ ],
+ [
+  "2026-12-19",
+  "**Apache Tomcat CVE-2026-45648** KEV overdue — NVD primary 5.3 drops it from a High-and-above gate; the fix is three years old."
+ ],
+ [
+  "2026-12-23",
+  "**ClickHouse Cloud rollout freeze IN FORCE** 2026-12-23 .. 2027-01-03 (UTC, inclusive) — scheduled upgrade windows are IGNORED during the freeze. Nothing ships; plan around it."
+ ],
+ [
+  "2026-12-25",
+  "**ServiceNow AI Platform CVE-2026-138442** KEV — 308 CPE rows carrying ZERO version ranges, so a version comparison cannot evaluate it. NVD primary 10.0 sits ABOVE the CNA's 9.3. || **Apple CVE-2026-145459** (MobileBackup RCE, exploited, `forensicTriage: Yes`) KEV — fixed in **iOS/iPadOS 27.3.1 ONLY**; twelve device models have no path to the fix. The row's own prose leads with the FIX date (2026-12-21) — the DEADLINE is 12-25."
+ ],
+ [
+  "2026-12-30",
+  "**Grafana CVE-2025-4123** KEV — the vendor's fixed build carries a `+security` suffix that defeats semver comparison, so a dependency check reads it as older."
+ ],
+ [
+  "2026-12-31",
+  "**Databricks: first 14-day credential-expiry wave** — credentials created under the 12-17 default start dying today. || **Redshift ODBC 1.x EOS.** || **Spring Boot 4.0 OSS support ends.** || **Gemini 3.8 Flash introductory pricing ends.**"
+ ],
+ [
+  "2027-01-01",
+  "**Databricks begins charging hourly for AWS serverless private endpoints.** || **Databricks Lakewatch query page retired with NO migration path.** || **Quarterly Skills/Build Radar re-rank falls due (lens-side).**"
+ ],
+ [
+  "2027-01-05",
+  "**Databricks Unity Gateway trace writes become billable** on an unchanged configuration."
+ ]
+]

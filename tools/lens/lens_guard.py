@@ -254,6 +254,16 @@ def splice_sections(html: str, sections: dict, chips: dict | None = None,
     The class match is deliberately tolerant: an edition that marks the landing
     section class="view active" must still be spliced. A literal class="view"
     pattern skips it silently and the section keeps yesterday's text.
+    
+    CHIPS ONLY REACH THE SECTIONS YOU SPLICE (2026-12-25). A chair-flipped
+    section whose body you seed directly -- `v-read` is the usual one -- never
+    passes through here, so its own `data-chips` attribute keeps the PARENT's
+    edition. That attribute is what FIRST PAINT renders, before `setPov()` runs,
+    so the stale value is the one a reader sees first. `assert_not_parent_identity`
+    catches it; the fix is to rewrite the shell attribute by hand for every
+    section you did not splice. This is the eighth identity site: title,
+    masthead, GEN/ED/DSLUG, runbar, `var NAV`, povContent `meta`, povContent
+    `.c`, and every chair-flipped section shell's `data-chips`.
     """
     chips = chips or {}
     seen = []

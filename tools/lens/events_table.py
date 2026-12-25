@@ -62,6 +62,14 @@ def facts(rows, today):
 
 def render(rows, today, *, horizon=60, lane_of=None, act_of=None):
     """Return (html, shown_count). Rows beyond `horizon` days are not shown.
+
+    THE RETURN IS A TUPLE, and that bit on 2026-12-25 in the same build as the
+    `lane_of` trap below. Assigning it whole gives a 2-element tuple, so a later
+    `len(ev_html)` reads 2 -- which looks exactly like a section that generated
+    nothing, not like a type error. Unpack it:
+        ev_table, ev_shown = render(rows, today, ...)
+    Everything else in this toolkit takes a value and returns one; this function
+    is the exception in both directions (tuple out, mappings in).
     
     `lane_of` and `act_of` are DICTS keyed by row key, not callables --
     render() calls .get() on them. Passing a function is accepted at the

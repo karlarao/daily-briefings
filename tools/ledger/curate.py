@@ -27,21 +27,21 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "Grafana CVE-2026-142621 is a Critical",
-    "40 MongoDB Server CVEs published",
-    "Quarkus 4.0.2.1, 3.33.5.1 and 3.40.2.1",
-    "gosnowflake v1 has no patched release",
-    "Six Apache Polaris authorization CVEs",
-    "Cluster API Provider Azure shipped four credential-theft",
-    "Ops Manager 9.0.3 / 8.0.29 fix a CVSS 9.3 Global Owner",
-    "parquet-java writes DataPageV2 rep/def levels in plaintext",
-    "Vitess v24.0.6 and v23.0.9 ship a seven-advisory",
-    "Redshift ODBC 1.x end of support holds at December 31",
-    "Lakewatch's query page is retired on 2027-01-01",
-    "Kubernetes v1.38.0 shipped 2026-12-16",
-    "Google Play will enforce 90th-percentile memory thresholds",
-    "Micron's fiscal Q1 2027 says DRAM will be tighter",
-    "block: skip redundant flush for O_DSYNC direct writes",
+    "Micron 5x00 SATA SSDs throttle after 65,535 power-on hours",
+    "Pinot CVE-2026-136456 (9.8 Critical) is an authentication bypass of broker administration",
+    "HCP Terraform extended audit-log retention expires 2026-12-28",
+    "Linux kTLS CVE-2026-145930 is a node-level container escape",
+    "Lakewatch query page retires 2027-01-01",
+    "14-day PAT/OAuth-secret default applies to accounts created on or after 2026-12-17",
+    "Redshift ODBC 1.x driver support ends 2026-12-31",
+    "Amazon Redshift ODBC 2.3.2.0 is the current driver build",
+    "mongoose@8.24.15, published 2026-12-15, still pins",
+    "Ops Manager 7.0 reached EOL 2026-02-28",
+    "PgBouncer 1.26.2 is in PGDG apt but not in either released Debian suite",
+    "Fabric on-demand billing multipliers range 1× to 3×",
+    "Specular formal-verification run on Iceberg core",
+    "Apache Pinot services require Java 25",
+    "Ops Manager CVE-2026-159120",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -56,7 +56,15 @@ PICKS = [
 # 2026-10-23, when 3 of 7 `changed` rows were of this shape. Substring match,
 # same convention as EXCLUDE_ONGOING; resolve fragments with derive_lists.py.
 EXCLUDE_CHANGED = [
-
+    "2026-12-31 (6 days out) — Spring Boot 4.0.x OSS support ends",
+    "Alabama HB161 takes effect 2027-01-01 and Apple has paused",
+    "Google Play's Japan Payment Services Act authorization was due 2026-12-01",
+    "7 days out (2027-01-01) — California: parent/guardian age confirmation",
+    "Xcode 27.3 fixes a repo-clone RCE",
+    "F5 AI Guardrails / AI Red Team CVE-2026-144435 passed its KEV date",
+    "CVE-2026-4229 reads MEDIUM or HIGH depending on which record you open",
+    "No reachable fix for Vanna CVE-2026-4229",
+    "⚑ 11 days PAST (was 2026-12-14) — Vite CVE-2026-140097",
 ]
 
 EXCLUDE_ONGOING = [
@@ -72,21 +80,21 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "December fix was not offered to Hyper-V",
-    "Apple CVE-2026-145459 (MobileBackup SQL injection",
+    "Apple CVE-2026-145459 (MobileBackup SQL-injection",
+    "Microsoft's December updates for .NET Framework CVE-2026-142748",
+    "LiteLLM GHSA-6g5v-v6mm-qqfv (CVSS 9.9, no CVE id) lets any virtual key",
+    "Node.js 26.15.1 fixes a critical JSON.parse",
+    "NVIDIA UFM CVE-2026-47607",
+    "GPUStack CVE-2026-102895 is 43 days past its KEV date",
+    "CVE-2026-86600: Snowflake drivers request a workload-identity attestation",
+    "gosnowflake 1.x is permanently unpatched",
+    "Grafana CVE-2025-4123 is KEV with remediation due 2026-12-30",
+    "Apache Pinot 1.6.1 fixes 25 CVEs",
+    "Ops Manager CVE-2026-155101",
+    "Patch 208 changes 13 Text and OpenCSV",
     "PgBouncer 1.26.2 fixes ten CVEs",
-    "ADOdb CVE-2025-46337",
-    "Next.js 16.5.2 and 15.5.31 fix eight advisories",
-    "GHSA-6g5v-v6mm-qqfv",
-    "Argo CD CVE-2024-37152 is in CISA KEV",
-    "DuckDB 1.5.6 and 2.0.0 both ship the unpatched Brotli",
-    "vanna 2.0.2 is the final release",
-    "Node.js 26.15.1 fixes CVE-2026-143945",
-    "runc 1.6.1 / 1.5.4 / 1.4.5",
-    "Kubernetes CVE-2026-126533",
-    "Patroni 5.0.0 (2026-12-16) can drop logical replication slots",
-    "NVIDIA Dynamo CVE-2026-67467",
-    "Apache Arrow 27.0.0 shipped 21 Dec",
+    "containerd 2.4.4 / 2.3.9 / 2.0.15 name three CVE ids that do not exist",
+    "Chrome 159.0.8154.107 shipped 236 security fixes",
 ]
 
 
