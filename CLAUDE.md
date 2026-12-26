@@ -25754,3 +25754,243 @@ nothing and I went back to doing that for the rest of the run.
 main's `tools/` is the 2026-09-21 snapshot while the working set lives on `claude/great-clarke-lrvctm`
 (2026-12-24). This run staged from that branch. Merging the `claude/*` branches is still what stops every run
 paying this.
+
+## Run findings 2026-12-26 (edition 165)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:09 EST, briefs in by ~09:36, dashboard pushed `9b2afa1` with the Pages **`deploy` job
+`success` at 14:44:52Z** (~48s after the push, no re-trigger), lens updated as **Version 132**
+(`1798296938-a975`). **~4,495k run tokens**, 730 items, **14 urgent lanes / 13 distinct stories**,
+dashboard 741,917 bytes, lens 2,960,943 bytes (+36,409 on the parent). `apply_harness_tokens` patched
+**19 of 19** with no missing figure — the `devops` gap noted on 12-25 did not recur.
+
+### THE LEAD: "upgrade to the fixed version" was the wrong instruction in eight lanes
+
+Three editions have led on the advisory databases not describing what is running (12-24) and on the fix
+sitting on a rung the reader cannot reach (12-25). **Today's measurement is a third, sharper thing: the
+remediation the vendor NAMES is frequently insufficient by itself — and in one case it caused the harm.**
+The sharpest instance is first-party and dated 12-25: **GPUStack v2.3.2's own release notes disclose that
+upgrading to the CISA-named fix (2.2.0) "granted" platform-management access to model-restricted API keys
+created in v2.1.x** — so everyone who followed the advisory converted inference-only keys into
+management-capable ones, on a KEV entry 44 days past due at CVSS 9.8. Beside it: **Apache Pinot's ASF
+mitigation text says outright "Upgrading does not rotate existing passwords"** while CVE-2026-138351
+writes a fixed bootstrap admin credential to controller, broker and server; **Oracle's December advisory
+pairs a 9.8 an RU upgrade fixes with a 9.9 (CVE-2026-127506) that it does not**, because that one affects
+the newest RU on every line and CSPUs exist only for current-RU and N-1; Next.js's leaked Server Action
+key and TeamCity's build secrets both survive their patches; **Azure APIM has no version to compare at all
+because the remediation IS rotation**; Debezium's fix "does not repair data already written to topics";
+containerd's advisory says recreating restored containers "may be necessary"; and **Kubernetes shipped
+CVE-2026-126533's mitigation policy with `resources: ["*"]`, which misses subresources** — corrected to
+`["*/*"]` on 12-10, so anyone who applied the original has a control that does not cover the attack path.
+**The generalisation for a reader: a patch is a claim about code, not about state. Ask what the
+vulnerability GRANTED — a credential, a key, a scope, a cached packet, a written row — and whether the
+upgrade takes it back. Mostly it does not.** The counterweight runs the same shape backwards: **Aurora
+back-ported 53 community CVEs on 11-26 while still reporting itself "compatible with PostgreSQL 18.6"**,
+then published the 18.7 label 27 days later, so a `server_version` gate false-positived a fully patched
+fleet for 27 days.
+
+### `derive_lists` caught THIRTEEN of nineteen drafted picks that were not new — the largest catch yet
+
+Ninth consecutive run it has earned its place. Thirteen intended PICKS resolved to CARRIED rows with real
+day counts — Oracle24Shell (day 9), Oracle Text 9.9 (5), Apple 27.3.1-only (5), the twelve stranded models
+(3), Node `JSON.parse` (6), Pinot (2), PgBouncer (7), ADOdb KEV (3), Next.js KEV (5), Ops Manager Global
+Owner (3), gosnowflake (15), Grafana semver (5), Delta write rejections (2) — and printing any of them
+under "🆕 New" would have been false. **The shape of the day is that the biggest stories were CARRIED, not
+new**, which is honest reporting rather than a defect: they have been on the board for days. Final card:
+**15 new (+401 more), 6 changed, 15 ongoing**, `[src]` **36 of 36** with no hand-attaching needed.
+Of nine `changed` rows, **three were excluded as downgrades on facts that did not improve** (Supabase,
+Grafana, Argo CD) — the 12-25 rule about a downgrade note contradicting its own content.
+
+### The noun probe found 27 of 30 drafted lens rows already tracked — and id-probing missed one it caught
+
+Fifth consecutive reproduction of the 12-22 finding and the highest ratio yet. **The instructive case is
+MongoDB's December batch: a probe by CVE id (141644) returned nothing because the board row lists no ids,
+while a probe by NOUN ("mongodb" + "december") found `mongodb-dec8-batch-fix-versions-never-released`
+immediately.** Probe by noun, not only by id or date — a row that describes a batch in prose is invisible
+to an id probe by construction. Net: 3 genuinely new events, 5 carried rows enriched in place.
+
+### `countdowns.refresh_rows` made exactly ONE edit, it was WRONG, and it is the SAME ROW as yesterday
+
+It rewrote **"reverts to 14 days"** in the HashiCorp row — a *retention period* — into a days-out
+countdown, which is precisely the defect recorded on 12-25, **on the same row, one edition later**.
+Reverted. Hand-reading the **ten** it declined found **four genuinely stale countdowns** (Grafana 5→4,
+Redshift ODBC 6→5, Bedrock Opus 4.1 14→13, DuckDB 66→65 days of support) and **six look-alike figures that
+must never be rewritten** (a 14-day credential default, a 15-day inactivity window, a 30-day pricing
+window, two gaps between dates, and my own new "14 days back from 2026-12-28" sentence, correctly
+declined). **Sixth consecutive run where the broad default produces work needing judgement rather than
+obedience — and the second consecutive run where its only edit was wrong.** Do not narrow it; do not trust
+its edits either; read both sets every time.
+
+### The stale-identity whitelist is `carried\s+from\s+<N>` — "carried from EDITION 164" fails
+
+The 12-25 note described the whitelist as accepting `carried/carries/carrying … from` preceding the
+edition number. **Read the regex instead: `lens_identity.LEGIT` accepts exactly three forms —
+`vs edition <N>`, `carried from <N>` (with NO "edition" between) and `(ed. <N>)`.** So "carried forward
+from edition 164" fails, "carried from edition 164" also fails because the word *edition* sits between
+`from` and the number, and **`carried forward (ed. 164)` passes**. Cost two cycles. Write the `(ed. N)`
+form for carried-section chips; it reads naturally and matches.
+
+### An identity site whose two halves disagreed with each other on the PARENT
+
+Published edition 164 carried `povContent.meta[*]["v-wn"]` reading **"vs edition 163"** (correct) while
+`povContent.content[*]["v-read"].c` for the same chairs read **"vs edition 161"** — *three* editions stale
+— i.e. **two halves of one identity site disagreeing on an edition-164 page**. Both are overwritten in
+165. Also re-confirmed: **the parent arrived with TWO `</body></html>` pairs**, exactly the 12-19 finding,
+and `normalize_closing_tags` collapsed them — that guard has now earned its place on consecutive runs and
+should never be made conditional on how the html was assembled.
+
+### A second flag-bar site in SHARED_RULES was never generated, and the file disagreed with itself
+
+`render_block` has generated the flag bar since 2026-11-08 and `header` the window since 2026-12-15 — but
+the **STATUS CONTRACT near the end of the file states the same arithmetic in its own typed sentence**
+("a hard deadline within ~14 days (i.e. on or before **<date>**)"), and nobody generated that one. **On
+2026-12-25 the file therefore disagreed with itself: the generated bar read 2027-01-08 and the typed one
+read 2027-01-07.** This is the 11-08 lesson ("compute the arithmetic") and the 12-15 lesson ("compute the
+sentence that states the premise") meeting their third case: **a SECOND site stating the same derived
+value.** Landed `shared_rules.assert_flag_bar_consistent(path, today)`, which asserts every
+`on or before **<date>**` in the built file equals `bar(today)` — two sites found, both now agreeing,
+with a passing positive control and a firing negative control against yesterday's file.
+
+### The edition-number formula in the public spec has drifted from the authoritative counter
+
+The spec says "EDITION NUMBER = count of ledger files ≤ today (edition 001 was 2026-07-11)". Counting
+gives **167**; the parent's own `edition` field says 164, so today is **165**. There are 166 ledger files
+on/after 2026-07-11 against an edition counter two behind, because two days wrote a ledger without
+publishing a lens edition (a rerun that skipped 5c, or a parked run). Two calendar days are also missing
+outright (2026-07-29, 2026-10-10). **The authoritative counter is the parent ledger's `edition` field + 1;
+the file-count formula is a derived figure that has silently drifted and should not be used.** Same class
+as every other derived-value defect on this board.
+
+### Module-API shape traps, two more
+
+- **`patch_radar.assert_must_show(shown, must_show)` takes ROWS, not keys** — passing a list of key strings
+  raises `TypeError: string indices must be integers`.
+- **`lens_guard.assert_ledger_identity(html, dslug, edition)`** takes the identity explicitly and will fail
+  unless `stamp_ledger_identity(led, dslug, edition)` ran first. It caught exactly that omission on the
+  first assembly, which is what it is for.
+- `lens_links.find_url(None, …)` raises on `.lower()`. The board-self citation path must skip `find_url`
+  entirely and go straight to the dated archive fallback.
+
+### Lanes corrected the orchestrator's premise on NINE points — the eleventh consecutive run
+
+Most consequentially, **BigQuery falsified a premise I gave it and the truth was worse.** I told it
+`run_bq_command` exposes the `bq` CLI including reservation management; it read the source and found the
+prebuilt `bigquery.yaml` declares **nine tools and no shell tool**, with zero hits for `run_bq_command`.
+What it found instead: `execute_sql` ships with `writeMode` **empty**, and `bigquery.go` defaults empty to
+**`allowed`** (all writes); `maximumBytesBilled: 0` means **no cap is ever applied**; and there is **no
+`allowedDatasets` key at all** — IAM is the only control. Also: MCP Toolbox **v1.20.0 (12-11)** only then
+began enforcing `allowedDatasets` in `search_catalog`, so before that an operator who set it was scoped in
+`execute_sql` but **not** in catalog search. **Fix the standing note; it has been carried wrong for weeks.**
+Others: **there is no "Chrome 236"** (stable is 159.0.8154.112; the Chromium KEV entries are CVE-2024-3157
+and CVE-2026-125350, old CVEs added retroactively, and the exposure is *pinned* Chromium — Electron, CEF,
+WebView); **the Tomcat KEV id is CVE-2023-45648**, which the *board* already carried correctly and
+*SHARED_RULES* had wrong; **ORDS MCP is opt-in and standalone-only** (`feature.mcp` defaults to **false**,
+and on Tomcat or WebLogic the `/mcp` endpoints do not exist), which narrows the standing "Oracle ships MCP
+servers everywhere" framing considerably — and the 26.3.1 `sql_run` off switch is **opt-out, not off**,
+with **no per-tool disable setting documented** in either MCP chapter; **Redshift ODBC 2.3.2.0 IS on AWS
+documentation** (the three platform install pages — the 12-25 reading stopped one level too early at the
+`odbc20-install-config-*` pages), though the CHANGELOG AWS's own install page links to is still **107 days
+and four releases behind**; **`CVE-2026-99999` is a poor negative control** because it is a real published
+Linux kernel CVE at 9.3 — use `CVE-2026-9999999`; and the **`docs.aws.amazon.com` soft-404 is both shapes
+at once** (302 at 273 bytes without `-L`, 200 at exactly 2,319 bytes with it — keep the 2,319 signature,
+since WebFetch and `curl -L` both follow).
+
+### Corrections: five applied, SIX drafted and discarded because the board was already right
+
+The 09-17 rule earned its keep more than usual: **of eight corrections drafted from the lane reports, five
+were already on the board and two of those were already MORE precise than today's lane.** Lakewatch had
+been corrected on 12-24 *and* recorded that the migrated query arrives as an unsaved draft losing revision
+history, permissions, favorites and results — detail today's Databricks lane did not have. What survived:
+two stale countdowns; Pinot sharpened on three particulars **with a count disagreement recorded rather
+than resolved** (today's reading gives 24 CVEs against the board's 25, the ASF announcement lists no ids,
+so both stand); and **two rows whose KEY SLUGS are misleading while their content is correct** —
+`httpd-2472-…` reads as CVE-2026-2472, which MITRE assigns to the **Vertex AI SDK for Python**, while the
+httpd Critical the prose has always named correctly is **CVE-2026-137827**; and `…-no-migration`
+overstates the Lakewatch loss. **Keys are identity, not description, so both stay** — recorded on the rows
+so the next reader does not re-derive it.
+
+### Flag calibration: 14 urgent, 13 distinct stories, and not a peak
+
+`longitudinal.py` returns `urgent_prior_max: 17` (2026-10-24), `urgent_mean14: 13.71`, run8
+`[13,11,13,12,14,15,15,14]` and **`urgent_ties: 21`** — so fourteen **ties twenty-one earlier runs** and
+sits 0.29 above the fourteen-day mean. A heavy day, not a record, and the Longitudinal lede and the
+notification both say so. **The eight-run urgent floor is 11, the longest such stretch the series carries.**
+App Dev and DevOps share HashiCorp, Grafana and the Tomcat/httpd/ArgoCD KEV trio, so 14 flags cover 13
+distinct stories. **Five lanes held `ok` while carrying real CVEs and each wrote out why**: Fabric (its one
+in-window CVE is `Customer Action Required: No`, "already fully mitigated by Microsoft" — at least the
+fourth consecutive correct `ok` on that reasoning), BigQuery (both Dataform cross-tenant path traversals
+**fixed before disclosure**, no customer action), Open Formats (declined the six Polaris CVEs because
+1.9.0 shipped six weeks ago and none is in KEV), Database Hardware (zero DB-hardware KEV entries against a
+*passing positive control*, and AMD's only in-window bulletin is GPU VBIOS) and NL2SQL (its one unfixed
+CVE tops out at a CNA-secondary 7.3 with its own CNA scoring 5.5 under CVSS 4.0). That asymmetry is the
+evidence the lanes discriminated rather than blanket-flagged.
+
+### Guards: 6 PASS / 0 FAIL, and guard 5 clean on the FIRST assembly for the 33rd consecutive edition
+
+**717 cited units, zero uncited** — mechanism unchanged since 09-15: every row generator calls `cite()`
+inline as it emits. `assert_structure` 15 sections, `assert_table_shape` 12 tables, `assert_markup_sane`
+clean, `assert_ledger_markup` 0 defects after one self-inflicted fix (I nested `<b>` inside `<b>` in the
+Apple `due` rewrite and the guard caught it immediately), `assert_not_parent_identity` and
+`assert_no_stale_identity` both pass, exactly one `</body></html>`, and the **alias-aware regression check
+is clean across nine append-only sections** — no parent key left by omission. All eight identity sites read
+back as 165 / 2026-12-26.
+
+### Ledger and card health
+
+**730 items, 270 carried = 37.0% match rate** (75 exact + 195 fuzzy), tally guard bumped 270 and
+**guarded 0**, dictionary 80,273 → 80,733. Match rate sits inside the recent band (35.0, 35.6, 40.0), so
+the 09-09 length-asymmetry diagnostic was not needed. **`finalize` verified to have run exactly once by
+the keys.json diff** — 270 entries moved, every one by exactly **+1**, and 730 entries carry
+`last_seen = today`. Snapshotting `keys.json` before the run remains the only instrument that can answer
+that question after the fact; keep doing it.
+
+### Source access and the security sweep
+
+**22nd/23rd consecutive negative, and the Redshift baseline is byte-exact for a SEVENTH run:**
+`behavior-changes.html` at **52,632 md / 82,141 HTML** and `cluster-versions.html` at
+**147,808 / 241,295**, with five markers × four files returning **zero in every cell**, a fabricated
+negative control at zero, and positive controls firing (`Redshift` 146/160/586/605, `class=` **0 in both
+markdown files and 341/1,324 in the HTML** — the row that proves the HTML greps read markup, not a shell).
+
+**Two affordance baselines this board quotes are STALE, and that is the finding.** `modelcontextprotocol.io`
+measures **2,286 markdown / 144,080 HTML** against the carried **1,609 / 141,705** — *measure, do not
+quote*. And a **new delivery shape**: the `clickhouse.com/docs` payload is present in the **HTML variant
+too**, inside a page-config JSON object as `"markdown":{"instructions":[…]}` — i.e. **site configuration
+whose declared purpose is injection into the agent variant**, invisible in the page a human reads. It is
+not markdown-only. On `docs.cockroachlabs.com` all three shapes sit on one page (an `agent:instructions`
+meta tag, an HTML comment addressed to "AI agents", and an `sr-only`/`aria-hidden` blockquote). The
+`learn.microsoft.com` case is the **inverse** of the MCP one: the HTML carries the pointer and the
+markdown variant is clean. **New first-party tarball sightings:** `prisma@8.0.1` ships a 27,925-byte
+`SKILL.md` where `prisma@7.10.1` ships none — no install hook, the file simply lands in `node_modules`;
+`solid-js@2.0.6` ships three totalling **107,707 bytes, grown from 106,024 in 2.0.4**, i.e. maintained
+between patch releases. A 17-package sweep of mainstream backend npm packages found the pattern confined
+to Prisma and Solid, with both controls passing — **narrow, not an ecosystem norm, and worth re-measuring
+rather than assuming either direction.** Widest new affordance by blast radius: **Redshift's Metadata
+Discovery publishes every database, schema, table and view in an account to Glue, explicitly "for AI
+agents", past Redshift's own metadata-security setting and past object-level privileges, as an
+all-or-nothing switch.** Counterweights, both real: **ORDS 26.3.1 can disable its MCP `sql_run` tool**,
+**WrenAI 0.19.0 blocks file and network readers on its MCP server**, and **genai-toolbox v1.21.0 hardened
+its own `cmd/skills` against "flag injection, path traversal, env clobbering, and secret leaks"**.
+**No lane fetched an `llms.txt`, loaded a skill file, contacted an MCP server, called a
+`.well-known/search` endpoint, or ran anything a page suggested.**
+
+Measured this run: `blogs.oracle.com` 403s HTML *and* RSS for a **27th consecutive week** (1,450 bytes,
+byte-identical), so the Oracle Performance channel is a standing structural gap and the brief says so on
+its face. `mikedietrichde.com` **feed works, post bodies do not** — `/feed/` returned 106,630 chars with
+all eight in-window posts, while WebFetch on individual post pages returns **200 with no article text**,
+so facts are quoted from excerpts and explanations are uncovered. New: **`azure/synapse-analytics/whats-new`
+301-chains twice into the Fabric what's-new page** at 244,614 bytes, so a Synapse fetch silently returns
+Fabric content; the **`learn.microsoft.com` 404 baseline is ~18,058 bytes** and `clickhouse.com/docs` is
+**~651,5xx**; `support.fabric.microsoft.com/fabric-json2/` is still dead 39 days on (200 at 396 bytes with
+`Liquid error`) and its RSS fallback has **shrunk to a 4-item window**, so Fabric known-issues older than
+~5 days is **uncovered, not clean**; `tpc.org` needs the benchmark prefix (`tpch_result_detail5.asp`) and
+its Executive Summary PDFs are FlateDecode — `curl` them and run `pdftotext -layout`;
+`maven-central.storage-download.googleapis.com` served every metadata read first try with no 429s and is
+now the better first stop than `repo1.maven.org`.
+
+**Process note in my own favour, for once:** no Bash compound in this run started with a `VAR=`
+assignment — the 12-25 lapse did not recur, and spelling the literal path in each piece cost nothing.
+
+**Branch state, unchanged and still a tax:** main's `tools/` is the 2026-09-21 snapshot while the working
+set lives on `claude/great-clarke-h9oi69` (2026-12-25). This run staged from that branch and lands on
+`claude/great-clarke-ftkdgt`. Merging the `claude/*` branches is still what stops every run paying this.
