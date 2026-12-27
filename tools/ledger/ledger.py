@@ -128,6 +128,38 @@ PART_RE = re.compile(r"\b(?=[a-z]*\d)(?=\d*[a-z])[a-z0-9]{3,}\b", re.I)
 
 _DOTTED_VER = re.compile(r'^\d+\.\d')
 
+# AMBIENT VERSIONS -- dotted numbers that name an ENVIRONMENT, not a release.
+# Added 2026-12-27 from a WRONG MERGE that the 2026-12-23 version-conflict guard
+# let through, diagnosed by printing the anchor sets rather than guessed.
+#
+# Today's aihw lane wrote "NeMo Automodel: the floor is 0.7.0, and Python 3.10
+# cannot install it." and it merged, via the ANCHOR route at r=0.63 / p=0.57 /
+# j=0.40, into "vLLM 0.32.0 is the floor that closes nine open advisories, and
+# Python 3.10 ...". Two different products. The anchor sets:
+#     today {'0.7.0', '3.10'}   stored {'0.32.0', '3.10'}
+#     shared {'3.10'}  only-today {'0.7.0'}  only-stored {'0.32.0'}
+# The version-conflict guard requires the dotted sets to be DISJOINT, and they
+# are not -- they share 3.10. But 3.10 is the Python interpreter floor, which is
+# this month's boilerplate: every "pip install -U resolves the older build and
+# exits 0" bullet carries it, across unrelated packages. The versions that
+# actually name the subject (0.7.0 vs 0.32.0) differ.
+#
+# This is exactly the 2026-12-23 lesson ("the shared words may be the
+# boilerplate") with a different shared token: there it was the announcement
+# template '128k', here it is an interpreter version. So the fix is the same
+# shape -- discount the ambient token and compare what is left.
+#
+# Deliberately narrow: only interpreter/runtime floors that this board has
+# actually seen used as boilerplate, and the guard still fires only when BOTH
+# sides carry a subject version after the discount. A row whose ONLY version is
+# an ambient one is therefore unaffected in either direction.
+_AMBIENT_VER = {
+    # CPython lines, which appear as `requires_python` floors in many lanes
+    "3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15",
+    # CVSS vector version, which prefixes a score rather than naming a release
+    "3.0", "3.1", "4.0",
+}
+
 
 def strong_anchors(title):
     t = title.lower()
@@ -426,8 +458,10 @@ def match_all(today, today_date, keys):
                 #   * it gates ONLY the anchor route -- r>=0.90, shared_id and the
                 #     pure-jaccard route are untouched;
                 #   * a side carrying no version anchor at all is unaffected.
-                tv = set(x for x in anc if _DOTTED_VER.match(x))
-                cv = set(x for x in canc if _DOTTED_VER.match(x))
+                tv = set(x for x in anc
+                         if _DOTTED_VER.match(x) and x not in _AMBIENT_VER)
+                cv = set(x for x in canc
+                         if _DOTTED_VER.match(x) and x not in _AMBIENT_VER)
                 version_conflict = bool(tv) and bool(cv) and not (tv & cv)
                 ok = (r >= 0.90
                       or shared_id

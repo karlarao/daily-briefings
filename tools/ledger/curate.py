@@ -27,21 +27,21 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    "Micron 5x00 SATA SSDs throttle after 65,535 power-on hours",
-    "Pinot CVE-2026-136456 (9.8 Critical) is an authentication bypass of broker administration",
-    "HCP Terraform extended audit-log retention expires 2026-12-28",
-    "Linux kTLS CVE-2026-145930 is a node-level container escape",
-    "Lakewatch query page retires 2027-01-01",
-    "14-day PAT/OAuth-secret default applies to accounts created on or after 2026-12-17",
-    "Redshift ODBC 1.x driver support ends 2026-12-31",
-    "Amazon Redshift ODBC 2.3.2.0 is the current driver build",
-    "mongoose@8.24.15, published 2026-12-15, still pins",
-    "Ops Manager 7.0 reached EOL 2026-02-28",
-    "PgBouncer 1.26.2 is in PGDG apt but not in either released Debian suite",
-    "Fabric on-demand billing multipliers range 1× to 3×",
-    "Specular formal-verification run on Iceberg core",
-    "Apache Pinot services require Java 25",
-    "Ops Manager CVE-2026-159120",
+    "built-in PgBouncer is 1.26.1",
+    "extended audit retention expires 2026-12-28",
+    "revokes platform-management access that the v2.2.0",
+    "Third-party exploit repositories and sensor probes for CVE-2026-127507",
+    "Next.js published SEVEN advisories",
+    "CVE-2026-147582 lets an unauthenticated client",
+    "Apache Pinot 1.6.1 (16 Dec 2026) closes 24",
+    "Spring Boot 4.0.x OSS support ends",
+    "Debian bookworm and trixie carry no fix for the ten PgBouncer",
+    "wrote object-storage credentials in clear text",
+    "Debezium's Oracle connector also silently dropped 107 consecutive rows",
+    "Compromised credential protection for PATs and OAuth secrets is on by default",
+    "on-demand billing publishes per-operation",
+    "17.2% of peak Tensor Core",
+    "32GB DDR5 RDIMM spot",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -56,15 +56,15 @@ PICKS = [
 # 2026-10-23, when 3 of 7 `changed` rows were of this shape. Substring match,
 # same convention as EXCLUDE_ONGOING; resolve fragments with derive_lists.py.
 EXCLUDE_CHANGED = [
-    "2026-12-31 (6 days out) — Spring Boot 4.0.x OSS support ends",
-    "Alabama HB161 takes effect 2027-01-01 and Apple has paused",
+    "Amazon EKS's standard-support page now lists only Kubernetes",
+    "The ADOdb KEV entry is CVE-2025-46337, fixed in ADOdb 5.22.9",
+    "2026-12-19 — ADOdb CVE-2025-46337 KEV due date",
+    "gosnowflake v1 has no CVE-2026-86600 fix",
+    "Search optimization went GA on 2026-12-17 for UC managed tables",
+    "Custom constraints for BigQuery routines, models, row access policies",
+    "BigQuery Storage API v1beta1 access has been restricted",
+    "OpenAI shuts down tts-1, tts-1-hd and the gpt-4o-mini-tts family",
     "Google Play's Japan Payment Services Act authorization was due 2026-12-01",
-    "7 days out (2027-01-01) — California: parent/guardian age confirmation",
-    "Xcode 27.3 fixes a repo-clone RCE",
-    "F5 AI Guardrails / AI Red Team CVE-2026-144435 passed its KEV date",
-    "CVE-2026-4229 reads MEDIUM or HIGH depending on which record you open",
-    "No reachable fix for Vanna CVE-2026-4229",
-    "⚑ 11 days PAST (was 2026-12-14) — Vite CVE-2026-140097",
 ]
 
 EXCLUDE_ONGOING = [
@@ -80,21 +80,16 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    "Apple CVE-2026-145459 (MobileBackup SQL-injection",
-    "Microsoft's December updates for .NET Framework CVE-2026-142748",
-    "LiteLLM GHSA-6g5v-v6mm-qqfv (CVSS 9.9, no CVE id) lets any virtual key",
-    "Node.js 26.15.1 fixes a critical JSON.parse",
-    "NVIDIA UFM CVE-2026-47607",
-    "GPUStack CVE-2026-102895 is 43 days past its KEV date",
-    "CVE-2026-86600: Snowflake drivers request a workload-identity attestation",
-    "gosnowflake 1.x is permanently unpatched",
-    "Grafana CVE-2025-4123 is KEV with remediation due 2026-12-30",
-    "Apache Pinot 1.6.1 fixes 25 CVEs",
-    "Ops Manager CVE-2026-155101",
-    "Patch 208 changes 13 Text and OpenCSV",
-    "PgBouncer 1.26.2 fixes ten CVEs",
-    "containerd 2.4.4 / 2.3.9 / 2.0.15 name three CVE ids that do not exist",
-    "Chrome 159.0.8154.107 shipped 236 security fixes",
+    "affects Oracle Database Server 19.3",
+    "Twelve Apple device models have no reachable fix",
+    "unauthenticated RCE in JSON.parse",
+    "Redshift ODBC 1.x end of support",
+    "Lakewatch retires the query page",
+    "ship the unpatched Brotli decoder",
+    "Upgrading does not rotate existing administrator passwords",
+    "still pins mongodb",
+    "Chromium CVE-2024-3157 entered CISA KEV",
+    "CVE-2026-124275 is a kube-apiserver RCE",
 ]
 
 

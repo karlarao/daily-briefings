@@ -25,6 +25,7 @@ Authored prose stays authored; numbers are generated.
 import argparse
 import datetime
 import json
+import re
 import sys
 
 
@@ -117,6 +118,38 @@ def _d(v):
     return datetime.date.fromisoformat(str(v)[:10])
 
 
+
+def assert_flag_bar_consistent(path, today, days=14):
+    """Every stated flag-bar date in a built SHARED_RULES.md must equal bar(today).
+
+    WHY (2026-12-26, edition 165): `render_block` has generated the flag bar since
+    2026-11-08 and `header` the window since 2026-12-15 -- but the STATUS CONTRACT
+    near the end of the file states the SAME arithmetic in its own typed sentence
+    ("a hard deadline within ~14 days (i.e. on or before **<date>**)"), and nobody
+    generated that one.  On 2026-12-25 the file therefore disagreed with ITSELF:
+    the generated bar read 2027-01-08 and the typed one read 2027-01-07.
+
+    This is the 11-08 lesson ("compute the arithmetic") and the 12-15 lesson
+    ("compute the sentence that states the premise") meeting their third case: a
+    SECOND site stating the same derived value.  A derived value stated twice is
+    a derived value that will disagree with itself eventually, so assert instead
+    of proofreading.
+
+    Returns the list of dates found, so a caller can log how many sites exist --
+    a NEW site appearing is itself worth noticing.
+    """
+    txt = open(path, encoding="utf-8").read()
+    want = bar(today, days)
+    found = re.findall(r"on or\s+before \*\*(\d{4}-\d{2}-\d{2})\*\*", txt)
+    if not found:
+        raise AssertionError("no flag-bar site found in %s -- render_block did not run?" % path)
+    bad = sorted({d for d in found if d != want})
+    if bad:
+        raise AssertionError(
+            "flag bar disagreement in %s: %r stated, but today+%d is %s"
+            % (path, bad, days, want))
+    return found
+
 # --------------------------------------------------------------------- tests --
 def _selftest():
     T = "2026-11-09"
@@ -158,6 +191,23 @@ def _selftest():
     chk("⚑ TOMORROW" in lines[2], True, "tomorrow marked")
     chk(lines[3].startswith("- 3 days out"), True, "future row unmarked")
     chk("2026-11-23" in blk, True, "bar rendered into block")
+    # assert_flag_bar_consistent: positive control, negative control, missing-site control
+    import tempfile, os as _os
+    def _tmp(body):
+        fd, p = tempfile.mkstemp(suffix=".md"); _os.write(fd, body.encode()); _os.close(fd); return p
+    good = _tmp("blah on or\n  before **%s** blah\n...on or before **%s**." % (bar(T), bar(T)))
+    chk(len(assert_flag_bar_consistent(good, T)), 2, "two agreeing bar sites pass")
+    bad = _tmp("on or before **%s** ... on or before **%s**" % (bar(T), bar("2026-11-08")))
+    try:
+        assert_flag_bar_consistent(bad, T); raise SystemExit("negative control did not fire")
+    except AssertionError as e:
+        chk("disagreement" in str(e), True, "disagreeing bar sites fail")
+    none = _tmp("no bar here at all")
+    try:
+        assert_flag_bar_consistent(none, T); raise SystemExit("missing-site control did not fire")
+    except AssertionError as e:
+        chk("no flag-bar site" in str(e), True, "missing bar site fails")
+    for _p in (good, bad, none): _os.unlink(_p)
     print("shared_rules selftest: %d/%d PASS" % (ok, ok))
 
 
