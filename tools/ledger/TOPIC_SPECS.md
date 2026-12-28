@@ -206,7 +206,7 @@ preview vs GA, Direct Lake/Import/DirectQuery.
 SOURCE NOTES: `community.fabric.microsoft.com` RSS is INTERMITTENT (403 on one
 attempt, 200 with full post bodies on another in the same run) — retry before
 declaring it blocked:
-`curl -sSL -A "<browser UA>" "https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_fabricupdatesblogs&count=60"`.
+`curl -sSL "https://community.fabric.microsoft.com/t5/s/rss/board?board.id=fbc_fabricupdatesblogs&count=60"` — the feed returns 200 with full post bodies.
 `learn.microsoft.com/en-us/fabric/release-plan/` 301s to `roadmap.fabric.microsoft.com`
 (navigation chrome only) — `fundamentals/whats-new` and `data-engineering/lifecycle`
 are the live ones. MSRC: `api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Nov` returns full

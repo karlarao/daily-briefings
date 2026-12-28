@@ -91,6 +91,7 @@ def _has_contract(txt):
 def final_text(path):
     """Last assistant message's concatenated text blocks, plus token usage."""
     last, handback, usage = None, "", 0
+    hands = []            # every SubagentHandback payload, in order (2026-12-28)
     with open(path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             line = line.strip()
@@ -118,6 +119,7 @@ def final_text(path):
                         hb = (c.get("input") or {}).get("message") or ""
                         if hb.strip():
                             handback = hb
+                            hands.append(hb)
                 u = m.get("usage") or {}
                 if u:
                     usage = max(usage, (u.get("input_tokens", 0) or 0)
@@ -127,6 +129,30 @@ def final_text(path):
     # Prefer the handback when it actually carries the contract, or when the
     # trailing text block is clearly just a stub. Never silently drop a longer
     # real brief in favour of a shorter one.
+    # 2026-12-28 (edition 167): AN AGENT CAN HAND BACK MORE THAN ONCE, AND THE
+    # LAST ONE CAN BE THE SMALLEST. The 2026-12-19 note established `hands[-1]`
+    # as right because a Fabric agent's second handback was RICHER than its
+    # first. The inverse happened today and it cost the whole brief: appdev
+    # returned a complete 27,454-char brief with no STATUS trailer, the run
+    # asked it (via SendMessage) for the three contract lines alone, and that
+    # 943-char reply became `handback` -- so the lane parsed as a 943-char
+    # "brief" that still carried a valid STATUS and therefore tripped no guard.
+    # A follow-up question to a lane is a NORMAL part of this routine, so this
+    # is not a rare shape. The rule is the 2026-09-18 one applied to handbacks
+    # rather than to text blocks: LENGTH is the reliable discriminator of which
+    # payload is the brief, RECENCY is not -- but the CONTRACT may legitimately
+    # arrive in a later, shorter payload. So: take the longest handback as the
+    # body, and if it carries no contract, splice the contract off the newest
+    # payload that has one. Neither half is discarded.
+    if len(hands) > 1:
+        longest = max(hands, key=len)
+        if not _has_contract(longest):
+            tail = next((h for h in reversed(hands)
+                         if h is not longest and _has_contract(h)), None)
+            if tail:
+                longest = longest.rstrip() + "\n\n" + tail.strip()
+        handback = longest
+
     if handback:
         # 2026-11-26: prefer the handback when it carries EITHER contract shape --
         # the `BRIEF:` header marker OR a trailing `STATUS: <ok|slow|urgent>` line.
@@ -373,6 +399,14 @@ def _selftest():
                             "message": {"role": "assistant", "content": content,
                                         "usage": {"input_tokens": 1, "output_tokens": 1}}})
 
+    def _run2(hb1, hb2):
+        """Two handbacks in sequence -- the 2026-12-28 follow-up-reply shape."""
+        import json as _j, os as _o, tempfile as _t
+        d = _t.mkdtemp(); p = _o.path.join(d, "t2.jsonl")
+        open(p, "w", encoding="utf-8").write("\n".join([_rec("handing back", hb1),
+                                                        _rec("ok", hb2)]) + "\n")
+        return final_text(p)[0]
+
     def _run(recs):
         d = _tf.mkdtemp()
         p = _os.path.join(d, "t.jsonl")
@@ -446,6 +480,25 @@ def _selftest():
             ok += 1
         else:
             print("  FAIL %-40s wanted=%s got=%s" % (label, want, got))
+
+    # 2026-12-28: TWO handbacks, the second short and contract-only (the shape a
+    # follow-up SendMessage produces). Both directions, so the merge cannot be a
+    # rule that only ever fires one way.
+    two_cases = [
+        ("long body first, contract-only reply second",
+         "X" * 9000, "STATUS: urgent\nFLAG_REASON: a KEV clock expires tomorrow",
+         9000, "urgent"),
+        ("short stub first, full brief second (the 2026-12-19 shape)",
+         "handing back", "Y" * 9000 + "\n\nSTATUS: ok\n", 9000, "ok"),
+    ]
+    for label, hb1, hb2, min_len, want_status in two_cases:
+        body = _run2(hb1, hb2)
+        total += 1
+        st = split_contract(body or "")[0]
+        if body and len(body) >= min_len and st == want_status:
+            ok += 1
+        else:
+            print("  FAIL %-50s len=%s status=%s" % (label, len(body or ""), st))
 
     print("extract_briefs selftest: %d/%d %s"
           % (ok, total, "PASS" if ok == total else "FAIL"))
