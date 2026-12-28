@@ -26459,3 +26459,16 @@ release-notes surface at all.
 note says the newest tooling landed on `claude/great-clarke-9f4ro4`; that branch **does** exist on the
 remote this time and is what this run staged from. This run lands on `claude/great-clarke-zitzx7`.
 Merging the `claude/*` branches is still what stops every run paying this.
+
+**Hook-log diagnostic, captured because the 09-15 section asks for it.**
+`/tmp/claude-artifact-hook.log` holds exactly 4 records this run — `list`, `read`, `read`, `publish`
+— **all `PreToolUse`, none `PermissionRequest`**, all at `mode=auto`. `/tmp/claude-bash-hook.log`
+holds **1,271** records, again all `PreToolUse` at `mode=auto`. Zero `PermissionRequest` events on
+either hook is the healthy signature: nothing needed a prompt, so nothing could park. The Artifact
+hook is now clean for its 15th consecutive unattended run and the Bash hook saw no compound refused
+despite heavy `python3 - <<'PY'` use, with the "never start a compound with `VAR=`" rule held
+throughout. **Two things to check first if a future run parks: the event type (a `PermissionRequest`
+at all means `PreToolUse` did not clear it) and the mode (`mode=default` on 09-14/09-15 versus
+`mode=auto` today — the permission mode varies per cloud session and is not something the repo
+controls).** Both Pages deploys this run went green, the second (`e372d31`, CLAUDE.md only) as well
+as the dashboard commit.
