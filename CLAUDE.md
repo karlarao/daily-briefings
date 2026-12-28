@@ -26214,3 +26214,248 @@ that push did not land and the newest tooling was `claude/great-clarke-h9oi69` (
 from there and lands on `claude/great-clarke-9f4ro4`. Merging the `claude/*` branches is still what stops
 every run paying this — and a note claiming a branch landed is worth verifying with `git branch -r`
 before trusting it.
+
+## Run findings 2026-12-28 (edition 167)
+
+**Clean run: all 19 lanes completed first try, no suspension, no parked prompt, both hooks clean.**
+Launched 09:12 EST, briefs in 09:22 → 09:49 (the slowest lane, oltp, ran 24.7 min and 121 tool
+calls), dashboard pushed `d9ed7ce` with the Pages **`deploy` job `success` at 14:47:08Z** (~39s
+after the push, no re-trigger), lens updated as **Version 134** (`1798469727-62a2`). **~4,790k run
+tokens — a record** (prior high ~5,236k on 12-27 is higher; this is the second-highest), 811 items,
+**13 urgent lanes / 10 distinct stories**, dashboard 757,743 bytes, lens 2,953,879 bytes.
+
+### THE LEAD: two of yesterday's count corrections failed to reproduce, and one rested on a list that does not exist
+
+Edition 166 corrected the Next.js December batch from **eight advisories to seven** and Apache
+Pinot's December batch from **25 CVEs to 24**. **Today both re-corrected back, each by a lane that
+showed its method.** Next.js is **eight**, counted twice off the same Vercel page — 8 unique
+`*-severity` heading slugs and 8 unique GHSA ids each appearing 4× in the payload — and the vendor's
+own teaser arithmetic closes on eight (8 high + 1 medium + 1 low, minus the 2 it says were
+reclassified as bugs; the severity *mix* still does not close, 8 High promised against 5 High + 3
+Moderate shipped). Pinot is **25**, and yesterday's "24 distinct ids on each of three independent ASF
+lists" is the instructive failure: `announce@pinot.apache.org` returns a **0-byte mbox** and
+`stats.lua` reports `hits: 0, firstYear: 1970` — **it is not a list at all**, so that count read one
+real surface twice and an empty one once. Today: `dev@` 24, `users@` 25, union 25, the
+list-asymmetric id being **CVE-2026-140125** (row-level security bypass) on `users@` only.
+**Neither vendor publishes a number in the artefact**, which is why two careful readings of one page
+disagreed. Three rules fall out, and the third is new:
+- **A count is a measurement: record the METHOD beside it, not just the figure.** Both re-corrections
+  were decidable only because the lane stated how it counted.
+- **A 0-byte response from a list surface is "no such list", not "no advisories".** Check
+  `stats.lua`'s `hits`/`firstYear` before treating an empty mbox as evidence.
+- **A CORRECTION IS ITSELF A MEASUREMENT, and the next run should try to reproduce it rather than
+  inherit it.** This board has treated yesterday's correction as settled fact; two of them were wrong
+  within 24 hours. The 09-17 rule ("check the board before drafting a correction") still holds — most
+  of today's drafted corrections *were* already applied — but it now needs a sibling: **a row whose
+  prose says "CORRECTED <yesterday>" is the least settled thing on the board, not the most.**
+
+### EXTRACTOR BUG: asking a lane for its missing contract destroyed its brief, and `hands[-1]` is why
+
+`appdev` returned a complete 27,454-char brief with **no STATUS/FLAG_REASON trailer**, so
+`assemble.py` correctly parsed it as `pending` (the 2026-11-24 "pick the LOUD value" rule working).
+I asked the lane, via `SendMessage`, for the three contract lines alone. It replied with exactly
+that — **943 characters** — and `final_text()`, which keeps only the newest `SubagentHandback`
+payload, took it: the lane re-extracted as a 943-char "brief" that still carried a valid `STATUS:
+urgent` and therefore **tripped no guard**. The 2026-12-19 note established `hands[-1]` as right
+because a Fabric agent's *second* handback was richer than its first; the inverse happened today, and
+a follow-up question to a lane is a **normal** part of this routine, not a rare shape.
+**Fixed at source in `tools/ledger/extract_briefs.py`:** collect every handback, take the **longest**
+as the body, and if it carries no contract, splice the contract off the newest payload that has one —
+neither half is discarded. Two selftest controls added, both directions (long body first + contract
+reply second; short stub first + full brief second), 15/15 PASS. This is the 2026-09-18 lesson —
+**length is the reliable discriminator of which payload is the brief, recency is not** — applied to
+handbacks rather than to text blocks.
+
+### The Promise Tracker's computed column had been frozen since September, and only arithmetic found it
+
+`v-promises` has been carried verbatim for many editions. Its **Days open** column — which the
+section's own contract says is "computed from announced date to today" — disagreed with
+`today − announced` on **every one of the 57 parseable rows**, by up to **108 days** (Parquet:
+announced 2026-08-25, rendered 17, real 125), and its lede claimed **103 rows against a ledger
+holding 98**. Nothing in the guard set looks at a carried section's arithmetic, and no chip or NAV
+figure was wrong, so this was invisible until someone recomputed the column. **Rebuilt this edition
+from the ledger** (`lens/gen.py:promises_body`): 82 rows shown of 98, 8 slipped/pulled, 16 delivered
+rows retired from display, every figure generated. **General rule: a CARRIED section with a COMPUTED
+column is a STALE column.** The same question is now worth asking of every other carried section —
+the claim cards' `day N` chips are the obvious next one (a first pass measured 61 of 94 chips
+disagreeing with the ledger, though the parse crossed card boundaries and needs redoing properly).
+
+### The published parent's NAV and its section chips disagreed with each other
+
+Measured on the edition-166 parent: NAV said `v-events` "56 dated rows · 70 on the board" where the
+chips said "57 dated rows · 69"; NAV `v-patch` "26 of 384 · 105 no reachable fix" against chips
+"26 of 387 · 107"; NAV `v-longitudinal` "170 runs · 14 urgent · ties 21" against chips "171 · 13 ·
+16"; NAV `v-bench` 25 against chips 26. The chip figures match the 12-27 findings, so **the NAV
+drifted by one edition while the chips were refreshed** — `refresh_nav` was not called, or was called
+with the prior run's numbers. Edition 167 drives **both** from a single `nav_meta` dict whose every
+numeric value is `len(ledger[section])` or a figure returned by the generator that rendered the
+section, so the two cannot disagree again without the dict being wrong once.
+
+### countdowns.refresh_rows: 44 applied, 78 declined, one wrong edit on the SAME ROW for a fourth run
+
+It rewrote **"reverts to 14 days"** in the HashiCorp HCP Terraform row — a *retention period* — into
+a days-out countdown, which is the exact defect recorded on 12-25, 12-26 and 12-27, **on the same
+row, four editions running**. Reverted. Hand-reading the 78 it declined found **five genuinely stale
+countdowns** (Grafana 3→2, Redshift ODBC 4→3, Bedrock Opus 4.1 12→11, DuckDB 64→63 days of support,
+and the `nextjs-29927` *due* field still reading "TOMORROW, 1 day out" for a date 9 days past) and
+the rest correctly declined — frozen `ENRICHED <date>` snapshots, measured lags, retention windows,
+policy intervals. **Eighth consecutive run where the broad default needs judgement rather than
+obedience, and the fourth consecutive run where its only wrong edit is this row.** Do not narrow it;
+do not trust its edits either; read both sets every time.
+
+### Three guards fired on real defects during this build, all of them mine, and two are new shapes
+
+- **`assert_ledger_markup` caught a nested `<span class='corr'>`.** Both the MongoDB and GPUStack
+  rows already *open* with a correction span, so injecting a new correction at the row's first `<b>`
+  put a span inside a span. **Prepend a correction to the field instead of injecting at a tag** — now
+  a `prepend()` helper in the builder, with the reason in its docstring.
+- **`assert_ledger_markup` then caught an unbalanced `<b>`** left by a half-applied edit of my own
+  builder: the string replacement that was supposed to drop a trailing `</span> <b>` did not match
+  (leading whitespace differed) and **failed silently**, which is the 2026-09-17 ".replace() that does
+  not match is a no-op" lesson arriving inside the fix for a different bug. Assert the match.
+- **`assert_markup_sane` caught a bare `<` in authored promise prose** — "Pin <26 until tested" —
+  which was harmless for as long as the Promise Tracker was carried as frozen HTML and became an
+  unbalanced angle bracket the moment the section was regenerated from the ledger. **Regenerating a
+  carried section re-exposes its prose to the markup guards for the first time**; budget for that.
+
+**Guard tally: 19 PASS / 0 FAIL on the final assembly.** `assert_structure` 15 sections,
+`assert_table_shape` 12 tables, `assert_markup_sane`, `assert_ledger_markup`,
+`assert_identity_consistent`, `assert_ledger_identity`, `assert_no_stale_identity`,
+`assert_not_parent_identity`, exactly one `</body></html>`, and the alias-aware regression check clean
+across **nine** append-only sections. **Guard 5 clean on the FIRST assembly for the 35th consecutive
+edition — 735 cited units, zero uncited**, mechanism unchanged since 09-15 (every row generator calls
+`cite()` inline). The parent again arrived with **zero** closing pairs after `strip_host_wrapper` and
+`normalize_closing_tags` put exactly one back.
+
+**Two API notes for whoever builds next:** `lens_identity.rewrite_pov_meta` now **refuses** a
+`chairs=` argument and tells you to use `lens_extra.rewrite_pov_meta`, which drives every chair from
+one dict — a guard against re-introducing per-chair divergence. And `pov['meta']` carries **only the
+eight flipped views**, so passing the full 15-entry `nav_meta` raises `unknown povContent meta
+viewid(s)`; subset it.
+
+### Size accounting: +1,692 bytes, and the biggest component is a shrink
+
+`v-promises` **−6,737** (82 generated rows against 104 frozen ones, and the generated rows are terser
+than the hand-authored prose they replace), `v-patch` **−1,173**, `v-read` **−809**, against
+`lensLedger` **+6,914** (3 new patch rows + 5 corrections), `povContent` **+2,186**, `v-wn` **+497**,
+`v-longitudinal` **+483**, `v-events` **+229**, residual **+102**. The 09-09 rule — a size drop
+against an inheritance parent must be explained every time — is what makes a −6,737 in the section
+I deliberately rebuilt reassuring rather than alarming.
+
+### Flag calibration: 13 urgent, 10 distinct stories, equal to yesterday and below the 14-day mean
+
+`longitudinal.py` returns `urgent_prior_max: 17` (2026-10-24), `urgent_mean14: 13.64`,
+`urgent_ties: 17` and run8 `[13,12,14,15,15,14,13,13]`, so thirteen **ties seventeen earlier runs**
+and sits 0.64 *below* the fourteen-day mean — heavy, not a peak. Three stories are shared across
+lanes (Grafana by App Dev + DevOps, the OpenAI TTS shutdown by AI Daily + AI App Dev, Vite by App Dev
++ Frontend), so 13 flags cover **10 distinct stories**. **Six lanes held `ok` while carrying real
+CVEs and each wrote out why**: MongoDB (every High/Critical in window has a downloadable fix, and the
+one no-reachable-fix case sits behind an interpreter that is itself EOL — the lane weighed flagging
+and said so), BigQuery (both in-window CVEs fixed server-side with no customer action possible),
+Fabric (its single CVE mitigated server-side with no version to compare), Databricks (no Databricks
+CVE in window and none in KEV), Database Hardware (its one CVE is an unfixable Zen 1/Zen+ boot-ROM
+bug on 2017 silicon, not in KEV, requiring SPI-flash write access) and NL2SQL. That asymmetry is the
+evidence the lanes discriminated rather than blanket-flagged.
+
+**And one lane falsified a premise this board has leaned on for weeks.** The DevOps lane counted
+`Customer Action Required` across the whole December MSRC CVRF: **`Yes` on 4,322 of 4,336 records,
+`No` on 14**. This board has repeatedly cited `Customer Action Required: No` as the reason a lane
+correctly held a Critical at `ok` — the Fabric lane used it again today and the 12-27 notes call it
+"at least the fifth consecutive correct `ok` on that reasoning". The *reasoning* may still be right,
+but **that field is not the evidence**: it discriminates fourteen records in four thousand. Read the
+FAQ note and the Remediations block instead.
+
+### Ledger and card health
+
+**811 items, 327 carried = 40.3% match rate** (exact + fuzzy), squarely in the recent band, so the
+09-09 length-asymmetry diagnostic was not needed. Tally guard bumped 327 and **guarded 0**;
+dictionary 81,110 → **81,594**. `finalize` verified to have run exactly once by the keys.json diff:
+**327 entries moved, every one by exactly +1**, 811 carrying `last_seen = today`, 484 created.
+Snapshotting `keys.json` before the run remains the only instrument that can answer that after the
+fact. Final card: **15 new (+458 more), 8 changed, 15 ongoing**, `[src]` **38 of 38** after
+hand-attaching two links already cited in their own brief for that exact fact (runc GHSA, HCSEC-2026-64).
+
+**One operator error worth recording: `ledger.py --out` must be `whatsnew.raw.json`, not
+`whatsnew.json`.** `curate.py` reads the former and writes the latter; passing the final name makes
+the raw file masquerade as the curated card, and the tell is a `new` list of 567 where a curated card
+holds ~15. Renaming the file was the whole fix — do **not** re-run `ledger.py`, which would re-stamp
+`keys.json` (the tally guard catches the same-day case, but restoring the snapshot first is the habit
+that makes a re-run free).
+
+**`derive_lists` again found the biggest stories were carried, not new — eleventh consecutive run.**
+Grafana (day 2–11 across four rows), the DuckDB/Brotli KEV entry (day 16), PgBouncer's ten CVEs (day
+9), Apple's MobileBackup RCE (day 5–7), Azure APIM (day 6), LiteLLM (day 14), Node 26.15.1 (day 8),
+GPUStack (day 4 and 22), NVIDIA UFM (day 3–4) and the HashiCorp window (day 3) all resolved to
+CARRIED rows with real day counts, so they went in as PIN_ONGOING and the fifteen PICKS were drafted
+fresh from the genuinely-new set. Of 24 `changed` rows, **16 were excluded as downgrades whose own
+content contradicts the note** or as same-story duplicates — httpd and Tomcat both "urgent → high" on
+rows announcing that the FIX shipped, Ops Manager "urgent → high" on a row announcing it is fixed,
+Alabama HB161 "urgent → normal" on a row saying the law binds with no mechanism to comply through.
+
+### The noun probe earned its place twice and produced one honest non-answer
+
+Of three drafted lens rows, the probe returned **no same-story parent** for all three (WhatsApp
+CVE-2026-23871, Spring LDAP CVE-2026-59455, the `vuln.go.dev` freeze) — but reading its candidates
+mattered anyway: for Spring LDAP it surfaced `spring-sse-59313-fix-behind-support-contract`, the
+**same paywall mechanism on a different component and CVE**, which is a sibling rather than a
+duplicate and is now cross-referenced on the new row. Two of them in one quarter makes "the fix
+exists and is behind a support contract" a Spring-ecosystem pattern rather than an incident. The
+third probe is the honest non-answer: `['govulncheck','go']` returned **51** candidates because "go"
+is an ambient token in this corpus — the 12-23 and 12-27 ambient-token lesson, now in the probe's
+noun list rather than in the matcher.
+
+Everything else today's lanes drafted as a correction was **already on the board**: the Vite row
+already said it has CVE-2026-140097 (corrected 12-13), the DuckDB row already said 2.0.0 ships the
+unpatched decoder (12-24), the Databricks row already said no vendor surface publishes 2026-12-31
+(12-24), and the Redshift ODBC row already recorded AWS contradicting itself on the day (12-16).
+**Four for four — the 09-17 rule is now the normal case, not the exception.**
+
+### Source access and the security sweep
+
+**25th consecutive negative, and the Redshift baseline is byte-exact for a NINTH run:**
+`behavior-changes.html` at **52,632 md / 82,141 HTML** and `cluster-versions.html` at
+**147,808 / 241,295**, five markers × four files returning **zero in all 20 cells**, broadened to
+eight markers for 32 of 32 zero, a fabricated marker at 0/0/0/0, and positive controls firing
+(`Redshift` **146/160/586/605**, identical to the carried figures; `class=` 0 in both markdown files
+and 341/1,324 in the HTML). **No lane fetched an `llms.txt`, loaded a skill file, called a
+`.well-known/search` endpoint, contacted an MCP server or ran anything a page suggested.**
+
+**The affordance keeps widening and the HTML-vs-markdown asymmetry now runs both ways, which is the
+reason to measure rather than assume.** `docs.snowflake.com` serves an `<aside class="sr-only">`
+addressed to AI agents in HTML *and* opens its `.md` variant at byte 0 with the same pointer;
+`docs.cockroachlabs.com` carries `agent:instructions` + `agent:endpoint` in **HTML** while its
+markdown variant is clean (the inverse of `modelcontextprotocol.io`); `learn.microsoft.com` hides its
+pointer in a `visually-hidden aria-hidden` paragraph the HTML carries and the agent variant does not,
+and **a Learn 404 fetched with `Accept: text/markdown` returns the HTML 404 page, so a markdown-variant
+miss hands you the affordance and no content**. `clickhouse.com/docs`'s markdown variant carries a
+block instructing a client to `curl … | sh`, authenticate to two MCP servers and run
+`clickhousectl skills --detected-only`. New first-party sightings: Databricks' CLI now points coding
+agents at `databricks skills list` from the help of commands no skill covers, Storybook 11 ships
+agent skills in its published tarball, and Apache Iceberg is **proposing to commit agent review
+skills into its own repository** ("distilled from the most active PMC members", plus a `skeptical-review`
+pass whose job is to disprove the earlier reviews' findings).
+
+Measured this run: `blogs.oracle.com` 403s HTML *and* RSS for a **29th consecutive week** (1,450
+bytes, byte-identical), so the Oracle Performance channel is a standing structural gap and the brief
+says so on its face; Connor McDonald carried the lane and **two individual `mikedietrichde.com` post
+pages returned 200 with no article text — the thin bodies are Jetpack related-posts JSON, and other
+posts on the same host served fully, so that failure is per-post, not per-host**. `phoronix.com/rss.php`
+works (20,929 bytes, current to today) but **every article page returns a 5,089-byte Cloudflare
+interstitial**, so the feed's titles are citable and its bodies are not — five Linux 7.5 boot-time
+claims were dropped for want of a primary source. New big-body 404s for the file:
+`aws.amazon.com`'s generic marketing 404 is **exactly 307,137 bytes** (so the Redshift-feed figure was
+never a Redshift quirk) and sits **204 bytes** from a real page at 306,933 — byte count alone cannot
+separate them; `amd.com`'s 404 baseline is **156,603**; `docs.databricks.com`'s is **exactly 13,054**;
+`learn.microsoft.com`'s markdown-variant 404 is **exactly 17,682** against the HTML baseline of 18,059;
+`docs.snowflake.com`'s is **exactly 30,238**; `clickhouse.com/docs`'s is **652,984–653,002**;
+`fibrechannel.org`'s real press release is 1,646,973 against a 404 baseline of 1,628,884, ~18 KB apart.
+`vercel.com/security/advisories` returns **1,994,008 bytes with zero advisories in it**. Stale feeds
+that are coverage gaps rather than quiet periods: `airbytehq/airbyte-platform/releases.atom` (frozen
+at 2025-10-15), FerretDB's tags (nothing since 2025-11-10), Azure DocumentDB's service release notes
+(nothing since 2025-11-18), Teradata, and TiDB's `v26.3.x` train, which appears on no public
+release-notes surface at all.
+
+**Branch state, unchanged and still a tax:** main's `tools/` is the 2026-09-21 snapshot. The 12-27
+note says the newest tooling landed on `claude/great-clarke-9f4ro4`; that branch **does** exist on the
+remote this time and is what this run staged from. This run lands on `claude/great-clarke-zitzx7`.
+Merging the `claude/*` branches is still what stops every run paying this.
