@@ -271,6 +271,77 @@ def rewrite_identity(html: str, edition: str, dslug: str, gen: str) -> str:
     return html
 
 
+def normalize_closing_tags(html: str) -> str:
+    """Collapse to EXACTLY one </body></html> pair, then assert it.
+
+    Why this exists (2026-09-20, re-proven 2026-12-29): the 09-19 note reasoned
+    that re-appending one pair inside strip_host_wrapper is idempotent "so this
+    cannot compound". That holds only for a builder that routes through the
+    strip. A builder that appends to STORED source -- which already has exactly
+    one pair -- gets two, and every later edition inherits them. The 09-20 note
+    recorded the fix as landed; it was not, and the edition-167 parent was found
+    carrying two pairs on 2026-12-29. Browsers ignore the second, so it stays
+    invisible until someone counts.
+
+    Safe on any input and idempotent, so call it immediately before write
+    regardless of how the html got there.
+    """
+    out = re.sub(r"(?:\s*</body>\s*</html>\s*)+\s*$", "", html)
+    out = out.rstrip() + "\n</body></html>"
+    if out.count("</html>") != 1 or out.count("</body>") != 1:
+        raise LensBuildError(
+            "closing tags not normalized: %d </body>, %d </html>"
+            % (out.count("</body>"), out.count("</html>")))
+    return out
+
+
+def rewrite_pov_meta(html: str, navmeta: dict, bodies: dict | None = None) -> str:
+    """Rewrite povContent identity values, and optionally per-chair bodies.
+
+    povContent's meta is FLAT -- {chair: {viewid: "<string>"}}. A guard written
+    for the plausible nested shape {viewid: {"meta": ...}} matched nothing,
+    raised nothing, and let an edition render the PREVIOUS edition's left-rail
+    labels on every chair (2026-09-20). Two values per view are identity:
+
+      * meta[chair][viewid]            -- the left-rail label
+      * content[chair][viewid]["c"]    -- the panel chip, which setPov() writes
+                                          over the <section> shell's data-chips
+                                          the moment a reader clicks a chair
+
+    `bodies` optionally maps {viewid: {chair: html}} for views the build
+    refreshes per chair (v-read, v-wn).
+
+    Raises if it changed nothing: a guard that can match zero things and still
+    pass is not a guard.
+    """
+    m = re.search(r'(<script type="application/json" id="povContent">)(.*?)(</script>)',
+                  html, re.S)
+    if not m:
+        raise LensBuildError("povContent block not found")
+    pov = json.loads(m.group(2))
+    sample = pov.get("meta", {}).get("oracle")
+    if not isinstance(sample, dict) or not all(isinstance(v, str) for v in sample.values()):
+        raise LensBuildError("povContent meta is not {chair:{viewid:str}} -- shape changed")
+
+    changed = 0
+    for chair in pov.get("meta", {}):
+        for vid in pov["meta"][chair]:
+            if vid in navmeta and pov["meta"][chair][vid] != navmeta[vid]:
+                pov["meta"][chair][vid] = navmeta[vid]
+                changed += 1
+    for chair in pov.get("content", {}):
+        for vid, blk in pov["content"][chair].items():
+            if vid in navmeta and blk.get("c") != navmeta[vid]:
+                blk["c"] = navmeta[vid]
+                changed += 1
+            if bodies and vid in bodies and chair in bodies[vid]:
+                blk["h"] = bodies[vid][chair]
+                changed += 1
+    if not changed:
+        raise LensBuildError("rewrite_pov_meta changed nothing -- identity already stale?")
+    return html[:m.start(2)] + json.dumps(pov, ensure_ascii=False) + html[m.end(2):]
+
+
 def assert_identity_consistent(html: str, edition: str, dslug: str, gen: str) -> None:
     """Read back every identity site and refuse a page where they disagree.
 

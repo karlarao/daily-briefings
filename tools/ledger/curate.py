@@ -27,30 +27,32 @@ COMMENTARY = {"worth your weekend", "signals worth watching", "filtered out", "h
 # Titles hand-picked for the card, in display order. Matched by substring
 # against the raw rows so wording stays exactly as the brief published it.
 PICKS = [
-    # 2026-09-17 hand curation. Order: KEV entries whose due date has ALREADY
-    # PASSED, then imminent KEV, then "no fix exists for somebody", then dated
-    # cutovers, then the one structural non-security item. One row per distinct
-    # story -- the two Chrome V8 zero-days are carried in `ongoing` instead,
-    # where they have day counts, so their short "Heads up" restatements here
-    # are deliberately NOT picked.
-    "CVE-2026-21962 is still in CISA KEV and PAST DUE",
-    "LiteLLM CVE-2026-59822 — CISA KEV, added 2 Sep, due 16 Sep (PASSED), actively exploited",
-    "CVE-2026-48710 (Starlette) added to CISA KEV 2 Sep, due date 16 Sep — already passed",
-    "2026-09-14 — GitLab CVE-2026-85706 KEV due date has PASSED",
-    "CVE-2026-82067 — authorization can silently fail to start",
-    "MongoDB 8.2 is EOL (31 July 2026) and has already missed two CVE batches",
-    "Apache Doris 2.0.x, 2.1.x, 3.0.x and 3.1.x have no patched release",
-    "StarRocks — three CVEs against \"through 4.0.13\", and the project has published zero security advisories",
-    "Angular 19 is EOL and the advisories say so explicitly",
-    # JFrog is carried in `ongoing` instead: the DevOps row is longer, carries a
-    # source link, and has a day count, so pinning it there and dropping the
-    # short App Dev restatement keeps one story on one row (09-15 rule).
-    "Trust Center went secure-by-default (Sep 8)",
-    "LiteLLM CVE-2026-37004 — CVSS 9.8, SSTI → RCE",
-    "Google Play: register every app package name by 2026-09-30 or face global removal",
-    "Azure Databricks Standard tier EOL — 1 October 2026, auto-upgrade to Premium",
-    "CVE-2026-73334 — Apache parquet-java, KMS token can be sent to an attacker-chosen host",
-    "64GB DDR5 server DRAM hit $1,500 contract / $3,100 spot on 15 Sep",
+    # 2026-12-29 hand curation. Order: KEV entries whose due date has ALREADY
+    # PASSED, then the one KEV clock expiring tomorrow, then the exploited
+    # zero-day, then "no fix exists for somebody", then dated cutovers inside
+    # days. One row per distinct story -- where a brief covered the same item
+    # twice (TiDB EOL, Pinot, ODBC 1.x) the LONGER wording is picked and the
+    # short restatement is left to the within-topic fold (09-15 rule).
+    # Note two picks the sev heuristic scored `normal` because their titles
+    # carry no CVE id and no deprecation keyword -- the California age-assurance
+    # act (3 days) and the Redshift ODBC 1.x cutoff (2 days). Same miss class as
+    # 2026-09-14; a hand pick beats loosening the ranking.
+    ".NET Framework CVE-2026-142748 \u2014 CVSS 9.8, unauthenticated RCE, KEV due date passed 2026-12-12, ransomware use Known.",
+    "Vite dev server: unauthenticated RCE + local file read, now in CISA KEV",
+    "Next.js middleware auth bypass CVE-2025-29927 added to KEV 2026-12-16",
+    "Argo CD CVE-2024-37152 added to KEV, due 2026-12-19 \u2014 already 10 days past due.",
+    "CVE-2026-21962 is still in CISA KEV and is now 124 days past due",
+    "Grafana CVE-2025-4123 added to CISA KEV, due 2026-12-30 \u2014 one day out.",
+    "CVE-2026-145459 \u2014 actively exploited iOS zero-day, fixed in iOS/iPadOS 27.3.1 on 21 Dec.",
+    "Node.js CVE-2026-143945: critical V8 JSON.parse memory corruption",
+    "Apache Pinot \u22641.6.0: patch to 1.6.1 now.",
+    "NVIDIA UFM Enterprise: CVE-2026-47607, CVSS 9.0 Critical, and two LTS tracks get no patch (Dec 22).",
+    "CVE-2026-145930 \u2014 net/tls container escape, unpatched for Ubuntu nodes.",
+    "PgBouncer 1.26.2",
+    "California Digital Age Assurance Act (AB 1043) is in force 1 Jan 2027 \u2014 3 days.",
+    "ODBC 1.x reaches end of support on 2026-12-31 \u2014 2 days away.",
+    "2026-12-31 (2 days): Spring Boot 4.0.x open-source support ends.",
+    "TiDB v6.5 reaches end of life today, 2026-12-29",
 ]
 
 # Hand-verified same-story rows to keep out of `ongoing`: each restates a story
@@ -58,11 +60,12 @@ PICKS = [
 # because the two phrasings share little vocabulary. A hand-read list beats a
 # loosened threshold here -- same reasoning as the lens fold_map.
 EXCLUDE_ONGOING = [
-    # 2026-09-17: each restates a row picked or pinned elsewhere. Per the 09-15
-    # lesson the SHORT duplicate is excluded and the LONG survivor kept --
-    # never both on one card.
-    "30 Sep 2026 — Supervisor API (Beta) end of life, no replacement in place",
-    "GitLab CVE-2026-85706 — CVSS 10.0 unauthenticated arbitrary file read",
+    # 2026-12-29: each is the SHORT restatement of a longer row kept elsewhere on
+    # the card. Per the 09-15 lesson the short duplicate is excluded and the long
+    # survivor kept -- never both, and never exclude a row that is also pinned.
+    "2027-01-19 \u2014 next quarterly Critical Patch Update.",
+    "ClickHouse Private/Government 26.4 reached EOL 2026-12-04; 26.6 is the supported line.",
+    "Unity Catalog OSS 0.8.0: upgrade the database schema before starting the new server",
 ]
 
 
@@ -74,18 +77,18 @@ EXCLUDE_ONGOING = [
 # vendor deadline and its topic is flagged urgent. A hand-verified pin beats
 # loosening the ranking, same reasoning as PICKS and the lens fold_map.
 PIN_ONGOING = [
-    # 2026-09-17: carried deadlines and unpatched-for-someone rows that outrank
-    # most of today's new rows and would otherwise sort below them. Snowflake is
-    # 3 days out and its dashboards are unrecoverable; the two Chrome V8 KEV
-    # dates are 1 and 6 days out. Pins bypass the COMMENTARY heading filter
-    # because dated cutovers are almost always written under "## Heads up".
-    "2026-09-20 (3 days) — reader accounts are upgraded to Workspaces",
-    "CVE-2026-85046 — V8 type confusion, exploited in the wild, CISA KEV due 2026-09-18",
-    "CVE-2026-87491 — V8 out-of-bounds write, exploited in the wild, CISA KEV due 2026-09-23",
-    "2026-09-30 — TLS 1.2 minimum enforced. TLS 1.0/1.1 connections are REJECTED",
-    "Percona Server for MongoDB users have no fix available for the September CVEs",
-    "Supervisor API (Beta) end of life — 30 September 2026",
-    "JFrog Artifactory: two flaws chained in the wild to mint admin tokens",
+    # 2026-12-29: carried dated cutovers that outrank most of today's new rows
+    # and would otherwise sort below them. Lakewatch is 3 days out and loses
+    # saved queries that are not migrated; the Snowflake App Runtime privilege
+    # change is already in force with no opt-out and no bundle to test it in.
+    # Pins bypass the COMMENTARY heading filter because dated cutovers are
+    # almost always written under a brief's "## Heads up".
+    "2027-01-01 (3 days) \u2014 Lakewatch query page retired.",
+    "2027-01-05 (7 days) \u2014 Unity Gateway trace writes become billable.",
+    "2026-12-31 (2 days): Spring Boot 3.4.x commercial support ends",
+    "App Runtime: opening an app now needs USAGE on the Application Service",
+    "2027-01-12 (14 days) \u2014 Gemini 4 cache writes start costing 1.25x the base input rate",
+    "MotherDuck no longer accepts DuckDB 2.0.0 clients (since 3 Dec)",
 ]
 
 
