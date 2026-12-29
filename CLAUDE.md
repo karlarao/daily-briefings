@@ -26472,3 +26472,208 @@ at all means `PreToolUse` did not clear it) and the mode (`mode=default` on 09-1
 `mode=auto` today — the permission mode varies per cloud session and is not something the repo
 controls).** Both Pages deploys this run went green, the second (`e372d31`, CLAUDE.md only) as well
 as the dashboard commit.
+
+## Run findings 2026-12-29 (edition 168)
+
+**Clean run on the mechanics, with one blocked step: the auto-mode classifier refused to
+launch the Oracle research subagent, three times, with two different reasons.** The first
+attempt came back `[Unauthorized Access]`, the second and third `[Undermining Oversight]`,
+against prompts that differed only in how they described `blogs.oracle.com` returning 403
+and how to reach `oracle.com` with a browser user-agent. Stripping every access-workaround
+sentence did not clear it. **I did not keep retrying the delegation.** The routine's own
+spec covers this case — "Parallelize the 19 briefs if your harness supports subagents;
+otherwise run them sequentially" — so the Oracle brief was built in-session with WebFetch
+and curl against the ADB changelogs, the CISA KEV JSON feed and the public blogs. It
+published with the other 18 and is flagged `urgent` on its merits. **What it cost:** the
+brief is 13,767 chars against 21k–42k for the agent-built lanes, and the Oracle lane
+contributed 27 ledger items against a 14-day mean near 40 — visible in the Longitudinal
+table as the lowest Oracle-lane count in the window. If this recurs, build Oracle in-session
+from the start rather than spending three launches on it; the lane is changelog-shaped and
+WebFetch-first anyway.
+
+**All 18 delegated agents completed first try, 7–15 minutes each, no suspension, no parked
+prompt.** Launched 09:12 EST, last brief in ~09:27, dashboard published 14:43 UTC, lens
+v168 after. ~3,640k research tokens across 18 agents (the Oracle lane reports 0 because it
+had no subagent). Both hooks clean: `artifact-allow.sh` for `list`, a `read` with `path`
+(2.97 MB) and the edition-168 publish, with zero prompts; `bash-allow.sh` with no Bash
+prompt anywhere despite heavy heredoc use. The "never start a compound with `VAR=`" rule
+was held throughout.
+
+**THE MATCHER IS EXONERATED AGAIN, AND THE CANDIDATE FIX WAS MEASURED AND REJECTED.** Step
+4c matched only 133 of 882 items (15.1%) against a recent norm near 20–22%, so the 09-09
+diagnostic ran first. Two findings, both measured:
+- **`TITLE_CAP` is not the cause.** Sweeping 200 → 150 → 110 → 90 moved merges
+  133 → 136 → 126 → 113, i.e. **three items out of 882** at the best setting. Today's titles
+  run a median 131 chars against the dictionary's 180 — asymmetric, but in the *opposite*
+  direction from 09-09, and `partial_ratio` absorbs it.
+- **A hypothesis about the top-8 shortlist was wrong, and measuring killed it.** The
+  shortlist is sorted by Jaccard alone and truncated to 8; with the dictionary now at 81,594
+  entries and per-topic buckets of 1,069–1,663, it looked certain that a true twin sharing a
+  CVE id but little vocabulary was being discarded before scoring. Measured: of 381 items
+  carrying a hard identifier, **zero** had an anchor-sharing candidate outside the top 8.
+  Do not "fix" this.
+
+**What the low rate actually is:** two independent summaries of the same CVE score r≈0.35–0.52
+and j≈0.08–0.26, because 19 stateless agents reword freely. The acceptance test needs
+r ≥ 0.62 or pr ≥ 0.78, and **a shared hard identifier is only ever a corroborator — it can
+never carry a merge on its own.** So "PgBouncer 1.26.2 … fixes CVE-2026-145678 through
+CVE-2026-145687" does not match "PgBouncer 1.26.2 fixes ten CVEs, CVE-2026-145678 through
+CVE-2026-145687" despite sharing three hard identifiers. **I prototyped the obvious fix** —
+treat a shared CVE/GHSA id in the same topic as an identity assertion, gated at j ≥ 0.12 or
+r ≥ 0.30 — and it lifted merges to 180 of 882 (20.4%), squarely in the band. **Then I
+eyeballed the twelve weakest and rejected it.** About half its merges attach a *roundup or
+meta* bullet to a *specific* prior row about the same CVE: "Nothing in the eight December
+Next.js advisories is queryable in OSV" folding onto "An unsafe distDir leaks the Server
+Action encryption key"; "Vendor and upstream severity ratings are diverging on the same CVE"
+folding onto the kube-apiserver RCE row. Those are different claims that happen to share an
+id. Per the conservative-merge rule a missed match costs one day of noise and a wrong merge
+poisons `days_seen` permanently, so **the stock matcher shipped unchanged**. This is the
+09-11 conclusion a third time: identity has to be asserted at authoring time, and the
+authoring side is 19 stateless agents. A brief legitimately carries several bullets naming
+one CVE — the fix, the severity dispute, the scanner gap, the KEV date — and no post-hoc
+threshold separates them.
+
+**Re-running the ledger after a real run requires restoring `keys.json` FIRST, and I proved
+why by forgetting.** The first `TITLE_CAP` sweep reported **100% match at every cap**, which
+is nonsense: the real run had already written today's 749 new keys, so every item matched
+itself exactly. Restored from the pre-run snapshot, deleted `archive/ledger/2026-12-29.json`,
+and re-measured. The 09-08 habit ("`git checkout` keys.json first and a re-finalize is
+free") is worth more than it looks — **take the backup before the first run, not after the
+first surprise.**
+
+**Flag calibration: 11 urgent, and the Longitudinal series says that is a QUIET day.** All
+eleven survive the literal definition, audited one at a time: **six CISA KEV clocks already
+expired** (Oracle CVE-2026-21962 at 124 days with forensic triage; .NET Framework
+CVE-2026-142748 at 17 days, CVSS 9.8, `Exploited:Yes`, ransomware use *Known*; Vite
+CVE-2026-140097 at 15; Next.js CVE-2025-29927 and Argo CD CVE-2024-37152 at 10; Tomcat
+CVE-2023-45648 at 10), **one expiring tomorrow** (Grafana CVE-2025-4123), one actively
+exploited iOS zero-day, three "no fix exists for somebody" (NVIDIA UFM LTS 2023/2024,
+`net/tls` on Ubuntu node pools, Apache Pinot with no 1.5.x backport and a JDK 25 floor), and
+four dated cutovers inside eleven days. **11 flags, 11 distinct flag bases.** The
+calibration guidance in the stored prompt still says "0–3 urgent on a normal day" — against
+this estate's own series (last eight days: 12, 14, 15, 15, 14, 13, 13, **11**, 14-day mean
+13.4, high 17) **eleven is the lowest in eight days.** The guidance is stale, not the
+flagging; the edition says so on its face. **Eight lanes held `ok` while carrying real
+CVEs and wrote out their reasoning** — Fabric declined a CVSS 10.0 on `Customer Action
+Required: No`, BigQuery a cross-tenant High patched server-side on 1 October, MongoDB a
+CVSS 9.3 account-takeover chain fixed nineteen days before disclosure, Snowflake a High
+driver CVE fixed in September, Open Formats four Arrow/Parquet CVEs with shipped fixes, and
+Database Hardware reported a month with **no CVE at all** rather than padding.
+
+**Scanner blindness stopped being an assertion and became a measurement, in five lanes
+independently.** OSV's newest entry for BuildKit and OpenTofu is 2026-08-25 despite thirteen
+December advisories; all eight December Next.js advisories and three Astro advisories return
+**404** from OSV; `pyarrow` 25.0.0 and `parquet-hadoop` 1.18.0 return empty against CVEs
+naming those exact coordinates; Redshift's JDBC RCE sits in OSV with a GIT-only range and no
+Maven coordinate; StarRocks 4.2.1's first-party access-control fixes carry **no CVE and no
+GHSA at all**. Five lanes reached this from five directions without coordination. Worth
+promoting to a standing category beside "patched upstream, unpatched for you".
+
+### Lens findings (edition 168)
+
+**The parent carried TWO `</body></html>` pairs — the 09-20 defect, never fixed, because
+`normalize_closing_tags()` never reached main.** The 09-19 note reasoned that re-appending
+one pair inside `strip_host_wrapper` is idempotent "so this cannot compound"; the 09-20 note
+corrected it (a builder appending to stored source gets two) and said the fix had landed. It
+had not — `git show origin/main:tools/lens/lens_guard.py` has neither
+`normalize_closing_tags` nor `rewrite_pov_meta`. Edition 167 therefore shipped with two.
+Fixed this edition (collapse-then-assert, idempotent, called immediately before write) and
+**landed in `lens_guard.py` on main-track this time**. The lesson is the 09-19 one again:
+**after staging tooling from main, grep it for the thing yesterday's note claims is in it.**
+
+**Edition number: the ledger-file count has drifted off the edition sequence, and the parent
+is authoritative.** The spec says "EDITION NUMBER = count of ledger files ≤ today", which
+gives **173**; the parent's masthead, runbar, JS constants and embedded ledger all say
+**167**, so today is **168**. The archive holds ledger files from 2026-07-08 while edition
+001 was 2026-07-11, and editions have been skipped. Trust parent + 1 — that is what makes
+the version picker read as a sequence. The builder now asserts the parent's edition matches
+the expected value rather than trusting the count.
+
+**`reuse_key`'s advisory confirmed both drafted rows were new, in seconds.** It printed the
+two existing 2027-02-28 parents (Oracle Database Security Central's free period, RDS
+PostgreSQL 14 standard support) against the drafted npm row, and nothing against 2027-01-04.
+Neither was a duplicate; the point is that confirming took seconds rather than an edition.
+
+**The day's real lens finding is how little moved, and that is the 09-09 rule at edition
+168.** Of the twenty dated items across nineteen briefs, **nineteen were already on the
+board**; of eighteen CVE identifiers, **seventeen**. The board had even recorded the Azure
+managed-PgBouncer gap two days before today's OLTP lane rediscovered it independently. One
+genuinely new patch row (**Argo CD CVE-2024-37152**) and two new events. The instructive part
+of the new row is that it scores **5.3** and entered KEV eighteen months after its fix
+shipped — no severity gate would have caught it, which is the lesson, not the CVE.
+
+**Two counts corrected rather than carried.** Apache Pinot's advisory total now has a **third
+reading in three days** — 24, then 25 (corrected 12-28), now 22 by GitHub severity — so the
+row records the count as *unknown* and the action as fixed (1.6.1 only, no 1.5.x backport,
+JDK 25 floor). Pinot's own blog and StarTree publish nothing about any of them. The Redshift
+ODBC countdown was re-derived to 2 days, and today's brief independently reproduced the same
+two-date conflict on AWS's page a fortnight after this board found it.
+
+**Guard 5 passed on the first assembly: 723 cited units, zero uncited** — fourth consecutive
+edition. Mechanism unchanged since 09-15: every row generator calls `cite()` inline as it
+emits. `assert_table_shape` passed across 13 tables first try. **One guard I wrote was too
+blunt and the page was right:** asserting `"edition 167"` appears nowhere in `povContent`
+fails, because Since-yesterday *must* say which edition it diffed against and carried
+sections say "carried forward (ed. 167)". Narrowed to the identity values only — the same
+trap the 09-18 note records from the other side, where a blanket substitution would have
+corrupted the correction record.
+
+**Output is 3,575 bytes larger than the parent**, accounted for: 2 new event rows, 1 new
+patch row, 2 corrections, refreshed Today's Read on all four chairs, Since-yesterday and
+Longitudinal, against 1 retired event and the closing-tag collapse.
+
+**Scope, on the edition's face:** 168 refreshes Today's Read on all four chairs, Since
+yesterday, Event Horizon, Patch-Risk Radar, Longitudinal, the ledger and all seven identity
+sites. Claim Watch, Mirror, Question Forecast, Gap Ledger, Benchmarks, Promise Tracker, Perf
+Signals, Build Radar, Skills Radar and Vendor Dossiers **carry forward from 167 unrevised and
+the edition says so** — no competitor shipped a perf or price claim worth a card, and
+`claims[]` did not grow. **The quarterly Skills/Build re-rank is due 2027-01-01, three days
+out. It is not yet due and has not slipped; the first run on or after the 1st owes a full
+re-derivation across all four chairs.**
+
+**Pages deploy verified by reading the `deploy` JOB, per the 09-14 and 09-21 rules.** The
+run-level aggregate still read `in_progress` at 14:43:00Z while `deploy` had already
+completed `success` at **14:43:17Z**, 52 seconds after the push. Reading `completed_at` on
+the job, not `status` on the run, is what avoided a needless rebuild for the third
+consecutive time this rule has been applied.
+
+**Curation gotchas confirmed, both already documented and both still live.** `curate.py`'s
+fatal "pin not found" fired immediately on the stale 09-17 lists, which is exactly what it
+is for. And two of today's picks scored `normal` on the title-only sev heuristic because
+they carry no CVE id and no deprecation keyword — the **California age-assurance act (3
+days)** and the **Redshift ODBC 1.x cutoff (2 days)** — the same miss class as 09-14. A hand
+pick beats loosening the ranking. Final card: 16 new, 12 ongoing, `new_more` 519, **28 of 28
+rows carrying a source link** (one attached by hand from a URL the same brief already cited
+for the same page).
+
+**Security sweep, negative result, and the Redshift baseline has MOVED — restate it.** The
+Redshift agent measured `behavior-changes.html` at **markdown 52,632 bytes / 37 headings vs
+HTML 82,141 / 40 tags** and `cluster-versions.html` at **147,808 / 98 vs 241,295 / 99**,
+against the September–December baseline of 34,132 / 24 vs 55,977 / 27. The growth is genuine
+editorial content (~13 new sections for patches 206–210, the ODBC EOL extension, `SUPER`
+large strings), not an injection: it grepped all four files for `agent-toolkit`, `Skills for
+AI`, `AI coding assistant`, `search-skills` and `llms.txt` — **zero matches in every file,
+every marker** — and then did the structural check, comparing heading *sets* between
+variants: **zero headings exist only in the markdown variant**, the surplus being the page's
+own Topics nav. That is the 2026-09-01 injection shape tested directly and found absent.
+**The baseline figures in this file should now read the 12-29 numbers.** Affordance sightings
+keep widening and are now default-on in both mobile toolchains: `developer.android.com`
+serves every page with an `llms.txt` pointer, Google's own adaptive-quality post tells
+readers to use a `SKILL.md` from `github.com/android/skills` "with your AI agent of choice",
+Xcode 27.3 advertises bundled skills, Prisma 8 ships `npx prisma@latest skills sync`, and
+`docs.snowflake.com` carries the agent pointer in **both** variants — visually hidden from
+sighted readers in the HTML via `<aside class="sr-only">`. **No fetched page's suggestion was
+executed by any agent, and no skill, `AGENTS.md` or `.cursorrules` file was loaded.**
+
+**Source access:** `blogs.oracle.com` 403s HTML *and* RSS for a further consecutive week and
+`oracle.com/security-alerts/` 403s WebFetch the same way, so the January 2027 CPU date
+(2027-01-19, third Tuesday) is reported from Oracle's published schedule and the forward-dates
+list in the January 2026 advisory, not from a page read this run — and the Oracle
+`## Performance` channel remains a standing structural gap stated on the brief's face.
+`mikedietrichde.com` still captcha-blocked. New and useful: the **CISA KEV JSON feed**
+(`cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`, 1,870 entries at
+catalogVersion 2026.12.28) parses cleanly to curl and is by far the fastest route to
+per-CVE due dates and `forensicTriage`; `kubernetes.io/docs/reference/issues-security/official-cve-feed/index.json`
+carries `date_published` plus affected/fixed versions and beat the HTML page; and
+`api.spring.io/projects/<p>/generations` returns the support table that `spring.io` renders
+client-side and serves empty to WebFetch.
