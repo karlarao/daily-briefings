@@ -43,6 +43,23 @@ for s in base:
     s["flag_reason"] = flag
     out.append(s)
 
+# An urgent lane MUST carry a flag_reason. Found 2026-12-31 by diffing published
+# editions: the 2026-12-30 run shipped 12 of its 13 flagged lanes with an EMPTY
+# flag_reason, so the dashboard rendered a red dot and the red "why this is
+# flagged" banner heading with nothing underneath. No existing check caught it --
+# build.py verifies encoding, and this file deliberately BLANKS flag_reason for
+# non-urgent lanes, so nothing anywhere asserted the mandatory direction. A field
+# that is optional for most rows and mandatory for a few is exactly where a
+# pipeline stops checking.
+blank = [s["id"] for s in out if s["status"] == "urgent" and not s.get("flag_reason", "").strip()]
+if blank:
+    raise SystemExit(
+        "ERROR: urgent with no flag_reason (the 2026-12-30 defect): %s\n"
+        "       The agent set STATUS: urgent but emitted no FLAG_REASON, or the\n"
+        "       extractor dropped it. Fix the brief's .status file or downgrade\n"
+        "       the lane -- an urgent status with no reason is worse than no flag."
+        % ", ".join(blank))
+
 json.dump(out, open(os.path.join(SP, "sections.json"), "w"), ensure_ascii=False, indent=1)
 built = [s["id"] for s in out if s["status"] != "pending"]
 missing = [s["id"] for s in out if s["status"] == "pending"]

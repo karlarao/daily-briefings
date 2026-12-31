@@ -97,6 +97,31 @@ def strip_host_wrapper(html: str, anchor: str = "<title>Oracle Competitive Lens"
 
 
 # ---------------------------------------------------------------- ledger ---
+def normalize_closing_tags(html: str) -> str:
+    """Collapse trailing </body></html> pairs to exactly one, then assert it.
+
+    Why this exists (2026-09-20, and it has now been claimed-as-landed twice
+    without actually landing -- 2026-12-29 and again measured on 2026-12-31,
+    where `grep normalize_closing_tags` over main returned 0). The 09-19 note
+    reasoned that re-appending one pair inside strip_host_wrapper is idempotent
+    against the strip "so this cannot compound". That is true only for a builder
+    that routes through the strip. A builder that appends directly to STORED
+    source -- which already carries one pair -- gets two, and the next edition
+    inherits them. Browsers ignore the second, so it is invisible until someone
+    counts.
+
+    Safe on any input, idempotent, and meant to be called immediately before
+    write regardless of how the html got there.
+    """
+    out = re.sub(r"(?:\s*</body>\s*</html>\s*)+\Z", "\n</body></html>\n", html)
+    if out.count("</html>") != 1 or out.count("</body>") != 1:
+        raise LensBuildError(
+            "closing tags not normalized: %d </html>, %d </body> -- a pair is "
+            "probably nested inside the document rather than trailing it"
+            % (out.count("</html>"), out.count("</body>")))
+    return out
+
+
 def load_ledger(html: str) -> dict:
     m = _LEDGER_RE.search(html)
     if not m:
