@@ -82,6 +82,12 @@ def main():
             assert "\n" in s["md"], (
                 "md for %s is double-escaped: literal backslash-n and no real newlines" % s["id"])
     assert len(back["sections"]) == len(secs)
+    # An urgent lane MUST carry a reason: the dashboard renders the banner
+    # heading from the status and the body from flag_reason, so an empty
+    # reason ships a red header with nothing under it (2026-12-30: 12 of 13).
+    _nr = [s["id"] for s in back["sections"]
+           if s["status"] == "urgent" and not (s.get("flag_reason") or "").strip()]
+    assert not _nr, "urgent lane(s) with an empty flag_reason: %s" % ", ".join(_nr)
 
     block = MARK_A + "\nwindow.BRIEFINGS = " + blob_js + ";\n" + MARK_B
     html = head + block + tail

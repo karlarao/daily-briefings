@@ -43,6 +43,21 @@ for s in base:
     s["flag_reason"] = flag
     out.append(s)
 
+# --- CONTRACT (landed 2027-01-01, the 12-30 defect) ----------------------
+# An "urgent" status with an empty flag_reason renders a red dot and a red
+# banner heading with NOTHING underneath. On 2026-12-30 twelve of thirteen
+# flagged lanes shipped that way and no assertion anywhere caught it: this
+# file blanks flag_reason for non-urgent lanes and never checked the inverse.
+# A field that is optional for most rows and mandatory for a few is exactly
+# where a pipeline stops checking -- so check it, loudly, before writing.
+_noreason = [s["id"] for s in out if s["status"] == "urgent" and not s["flag_reason"].strip()]
+if _noreason:
+    raise SystemExit(
+        "FATAL: urgent lane(s) with an empty flag_reason: %s\n"
+        "An urgent status with no reason is worse than no flag at all. "
+        "Write briefs/<id>.status with a 'flag_reason:' line, or downgrade the status."
+        % ", ".join(_noreason))
+
 json.dump(out, open(os.path.join(SP, "sections.json"), "w"), ensure_ascii=False, indent=1)
 built = [s["id"] for s in out if s["status"] != "pending"]
 missing = [s["id"] for s in out if s["status"] == "pending"]

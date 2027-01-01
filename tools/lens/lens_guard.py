@@ -75,6 +75,7 @@ ACCUMULATING = ("benchmarks", "promises", "gaps", "patch")
 _LEDGER_RE = re.compile(r'(<script type="application/json" id="lensLedger">)(.*?)(</script>)', re.S)
 _SECTION_RE = re.compile(r'(<section class="view[^"]*"[^>]*id="([^"]+)"[^>]*>)(.*?)</section>', re.S)
 _NAV_RE = re.compile(r'\{id:"([^"]+)",\s*name:"([^"]+)",\s*meta:"([^"]*)"')
+_POV_RE = re.compile(r'(<script type="application/json" id="povContent">)(.*?)(</script>)', re.S)
 
 
 # --------------------------------------------------------------- wrapper ---
@@ -94,6 +95,120 @@ def strip_host_wrapper(html: str, anchor: str = "<title>Oracle Competitive Lens"
     if "__FRAME_PREAMBLE" in body:
         raise LensBuildError("host frame-runtime survived the strip")
     return body
+
+
+def normalize_closing_tags(html: str) -> str:
+    """Collapse the document's trailing </body></html> pairs to exactly one.
+
+    Two ways this goes wrong, both observed live:
+      * strip_host_wrapper() removes *every* trailing closing pair, including the
+        single legitimate one a STORED source carries, and nothing puts it back
+        (2026-09-19: a built file shipped with zero).
+      * a builder that appends directly to stored source -- which already has one
+        pair -- and re-appends one "to be safe" gets two, and the next edition
+        inherits them (2026-09-20: the published parent carried two).
+    Browsers ignore the extra pair, so this is invisible until someone counts.
+    Collapse-then-assert is safe on any input and idempotent, so call it
+    immediately before write regardless of how the html was assembled.
+    """
+    # Strip to EMPTY and re-append the separator with the pair, so a second call
+    # is a genuine no-op: substituting "\n" then appending the pair leaves a
+    # newline the next strip would re-consume, which is not idempotent.
+    out = re.sub(r"(?:\s*</body>\s*</html>\s*)+$", "", html) + "\n</body></html>\n"
+    nb, nh = out.count("</body>"), out.count("</html>")
+    if (nb, nh) != (1, 1):
+        raise LensBuildError(
+            f"closing-tag normalisation left </body>×{nb} </html>×{nh}, expected 1 and 1")
+    return out
+
+
+# ------------------------------------------------------------ pov meta ---
+def rewrite_pov_meta(html: str, meta: dict | None = None,
+                     chips: dict | None = None,
+                     eyebrows: dict | None = None) -> str:
+    """Rewrite the per-chair povContent fields that rewrite_identity does NOT cover.
+
+    povContent is {meta:{<chair>:{<viewid>:"<navmeta string>"}},
+                   content:{<chair>:{<viewid>:{t,e,c,h}}}}.
+    NOTE THE SHAPE: `meta` is FLAT -- chair -> viewid -> string. A guard written
+    against the plausible-but-wrong {viewid:{"meta":...}} nesting matched nothing,
+    raised nothing, and let two stale editions ship (2026-09-20).
+
+    Covers three identity/consistency sites, each passed as {viewid: value} and
+    applied to EVERY chair:
+      meta      -> povContent["meta"][chair][viewid]        (left-rail label)
+      chips     -> povContent["content"][chair][viewid]["c"] (data-chips)
+      eyebrows  -> povContent["content"][chair][viewid]["e"] (panel-head eyebrow --
+                   the EIGHTH identity site, found 2026-12-31 reading "EDITION DIFF
+                   · 165 vs 164" on a published edition-169 page)
+
+    Raises when it changed nothing: a guard that can match zero things and still
+    pass is not a guard.
+    """
+    m = _POV_RE.search(html)
+    if not m:
+        raise LensBuildError("no #povContent block found")
+    pov = json.loads(m.group(2))
+    if not isinstance(pov.get("meta"), dict) or not isinstance(pov.get("content"), dict):
+        raise LensBuildError("povContent is not {meta:{...}, content:{...}}")
+
+    changes, misses = 0, []
+    for vid, val in (meta or {}).items():
+        hit = 0
+        for chair, views in pov["meta"].items():
+            if vid in views:
+                views[vid] = val
+                hit += 1
+        changes += hit
+        if not hit:
+            misses.append(f'meta[{vid}]')
+    for field, src in (("c", chips or {}), ("e", eyebrows or {})):
+        for vid, val in src.items():
+            hit = 0
+            for chair, views in pov["content"].items():
+                if vid in views and isinstance(views[vid], dict):
+                    views[vid][field] = val
+                    hit += 1
+            changes += hit
+            if not hit:
+                misses.append(f'content[*][{vid}].{field}')
+    if misses:
+        raise LensBuildError(f"rewrite_pov_meta found no chair carrying: {misses}")
+    if not changes:
+        raise LensBuildError("rewrite_pov_meta changed nothing — check the shape")
+
+    out, n = _POV_RE.subn(
+        lambda mm: mm.group(1) + json.dumps(pov, ensure_ascii=False) + mm.group(3), html)
+    if n != 1:
+        raise LensBuildError(f"povContent write touched {n} blocks, expected 1")
+    return out
+
+
+def assert_pov_fields(html: str, want: dict) -> None:
+    """Read back povContent fields and refuse a page where a chair disagrees.
+
+    `want` is {(\"meta\"|\"c\"|\"e\"): {viewid: expected}}. Asserting the FIELD
+    VALUE is the right shape of check: asserting that a stale string appears
+    nowhere in the page fails whenever the edition legitimately quotes it while
+    documenting the defect (2026-12-29 and 2026-12-31, both ways round).
+    """
+    m = _POV_RE.search(html)
+    if not m:
+        raise LensBuildError("no #povContent block found")
+    pov = json.loads(m.group(2))
+    bad = []
+    for vid, exp in (want.get("meta") or {}).items():
+        for chair, views in pov["meta"].items():
+            if vid in views and views[vid] != exp:
+                bad.append((chair, f"meta[{vid}]", views[vid]))
+    for field in ("c", "e"):
+        for vid, exp in (want.get(field) or {}).items():
+            for chair, views in pov["content"].items():
+                got = (views.get(vid) or {}).get(field)
+                if vid in views and got != exp:
+                    bad.append((chair, f"content[{vid}].{field}", got))
+    if bad:
+        raise LensBuildError(f"povContent fields disagree after rewrite: {bad}")
 
 
 # ---------------------------------------------------------------- ledger ---
@@ -336,7 +451,6 @@ LINK_POLICY = {
     "v-dossiers":     "tr",
 }
 
-_POV_RE = re.compile(r'(<script type="application/json" id="povContent">)(.*?)(</script>)', re.S)
 
 
 def archive_link(date: str, base: str = ARCHIVE_BASE) -> str:
