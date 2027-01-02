@@ -49,5 +49,15 @@ missing = [s["id"] for s in out if s["status"] == "pending"]
 flagged = [s["id"] for s in out if s["status"] == "urgent"]
 slow = [s["id"] for s in out if s["status"] == "slow"]
 tot = sum(s["tokens"] for s in out)
+# 2026-12-30 defect: an urgent lane whose flag_reason never made it through the
+# extractor ships a red banner with no text under it. Surface it here (where the
+# statuses are first assembled) as well as fataling in build.py, so the operator
+# sees WHICH lane to go fix while the briefs are still in hand.
+noreason = [s["id"] for s in out if s["status"] == "urgent" and not s["flag_reason"].strip()]
+if noreason:
+    print("ERROR: urgent with EMPTY flag_reason -> %s  (build.py will refuse this)"
+          % ", ".join(noreason))
+reasons = {s["id"]: len(s["flag_reason"]) for s in out if s["status"] == "urgent"}
 print("built %d/19  flagged=%s  slow=%s  missing=%s  tokens=%d"
       % (len(built), flagged or "-", slow or "-", missing or "-", tot))
+print("flag_reason bytes: %s" % (reasons or "-"))

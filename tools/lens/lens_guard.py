@@ -296,6 +296,156 @@ def assert_identity_consistent(html: str, edition: str, dslug: str, gen: str) ->
         raise LensBuildError(f"identity sites disagree after rewrite: {bad}")
 
 
+
+# --------------------------------------------------- closing-tag hygiene ---
+def normalize_closing_tags(html: str) -> str:
+    """Collapse trailing </body></html> pairs to exactly one, then assert it.
+
+    Why this exists (landed on main 2027-01-02, after three runs re-implemented
+    it inline). The 2026-09-19 note observed that ``strip_host_wrapper`` removes
+    the trailing pair from a *stored* source too, leaving zero, and reasoned that
+    re-appending one inside that function was safe because the strip made it
+    idempotent. The 2026-09-20 run disproved that: a builder that appends to
+    stored source *without* routing through the strip starts with one pair and
+    ends with two, and the next edition inherits them. Browsers ignore the second
+    pair, so it is invisible until someone counts -- edition 069's published
+    parent carried two.
+
+    The durable answer is not to fix either producer but to normalise at the
+    single point every builder passes through: call this immediately before
+    writing, whatever route the html arrived by. Safe on zero, one or many
+    pairs, and idempotent.
+    """
+    body = re.sub(r"(?:\s*</body>\s*</html>\s*)+$", "", html).rstrip()
+    out = body + "\n</body></html>\n"
+    n_body, n_html = out.count("</body>"), out.count("</html>")
+    if (n_body, n_html) != (1, 1):
+        raise LensBuildError(
+            "closing tags not normalised: %d </body>, %d </html>" % (n_body, n_html))
+    return out
+
+
+# ------------------------------------------------- povContent identity ---
+def rewrite_pov_meta(html: str, nav_meta: dict) -> str:
+    """Rewrite the per-chair nav-meta strings in <script id="povContent">.
+
+    THE SHAPE IS FLAT: povContent["meta"] is {chair: {viewid: "<string>"}}, not
+    {viewid: {"meta": ...}}. A guard written against the plausible nested shape
+    matched nothing, raised nothing, and passed for editions while the published
+    page rendered two-edition-stale left-rail labels (2026-09-20 finding). That
+    is why this function raises when it changes nothing: a guard that can match
+    zero things and still pass is not a guard.
+
+    nav_meta maps viewid -> the string every chair should carry for that view.
+    Values are driven from one source (normally len(ledger[section])) so the
+    chips, the NAV block and these labels cannot disagree -- the 2026-09-19 and
+    2026-12-31 drift class.
+    """
+    m = re.search(r'(<script type="application/json" id="povContent">)(.*?)(</script>)',
+                  html, re.S)
+    if not m:
+        raise LensBuildError('povContent script block not found')
+    pov = json.loads(m.group(2))
+    meta = pov.get("meta")
+    if not isinstance(meta, dict) or not meta:
+        raise LensBuildError("povContent['meta'] missing or not a dict")
+    changed = 0
+    for chair, views in meta.items():
+        if not isinstance(views, dict):
+            raise LensBuildError(
+                "povContent['meta'][%r] is %s, expected the FLAT "
+                "{chair:{viewid:str}} shape" % (chair, type(views).__name__))
+        for vid, want in nav_meta.items():
+            if vid in views and views[vid] != want:
+                views[vid] = want
+                changed += 1
+    if changed == 0:
+        raise LensBuildError(
+            "rewrite_pov_meta changed nothing -- either the labels were already "
+            "correct (prove it explicitly) or nav_meta's view ids do not match "
+            "povContent's: nav_meta=%s pov=%s"
+            % (sorted(nav_meta), sorted(next(iter(meta.values())))))
+    blob = json.dumps(pov, ensure_ascii=False)
+    return html[:m.start(2)] + blob + html[m.end(2):]
+
+
+def rewrite_pov_identity(html: str, edition: str, dslug: str,
+                         prev_edition: str | None = None) -> str:
+    """Rewrite the chair-level identity strings inside povContent["content"].
+
+    THREE sites live here and each was found by reading the parent's own fields
+    rather than by any guard:
+      * ``[chair]["v-read"]["c"]``  -- "edition NNN · YYYY-MM-DD"  (found 2026-09-14,
+        one edition stale on all four chairs)
+      * ``[chair]["v-wn"]["e"]``    -- "EDITION DIFF · NNN vs NNN" (found 2026-12-31,
+        FOUR editions stale on a published page; the eighth identity site)
+      * ``[chair]["v-wn"]["c"]``    -- the same diff rendered as a chip
+    Raises when a site exists and could not be rewritten. Do NOT assert that a
+    stale string is absent from the page: an edition that documents the defect
+    legitimately quotes it in prose (2026-12-29 and 2026-12-31 both tripped on
+    that). Assert what the FIELD holds.
+    """
+    m = re.search(r'(<script type="application/json" id="povContent">)(.*?)(</script>)',
+                  html, re.S)
+    if not m:
+        raise LensBuildError('povContent script block not found')
+    pov = json.loads(m.group(2))
+    content = pov.get("content")
+    if not isinstance(content, dict) or not content:
+        raise LensBuildError("povContent['content'] missing or not a dict")
+    read_c = "edition %s · %s" % (edition, dslug)
+    diff = ("EDITION DIFF · %s vs %s" % (edition, prev_edition)
+            if prev_edition else None)
+    touched = 0
+    for chair, views in content.items():
+        if not isinstance(views, dict):
+            continue
+        vr = views.get("v-read")
+        if isinstance(vr, dict) and "c" in vr:
+            vr["c"] = read_c
+            touched += 1
+        vw = views.get("v-wn")
+        if isinstance(vw, dict) and diff:
+            if "e" in vw:
+                vw["e"] = diff
+                touched += 1
+            if "c" in vw and re.search(r"\bvs\s*\d+", str(vw["c"])):
+                vw["c"] = diff
+                touched += 1
+    if touched == 0:
+        raise LensBuildError("rewrite_pov_identity found no v-read/v-wn identity "
+                             "fields to rewrite across %d chairs" % len(content))
+    blob = json.dumps(pov, ensure_ascii=False)
+    html = html[:m.start(2)] + blob + html[m.end(2):]
+    assert_pov_identity_consistent(html, edition, dslug, prev_edition)
+    return html
+
+
+def assert_pov_identity_consistent(html: str, edition: str, dslug: str,
+                                   prev_edition: str | None = None) -> None:
+    """Read the povContent identity fields back and refuse disagreement."""
+    m = re.search(r'<script type="application/json" id="povContent">(.*?)</script>',
+                  html, re.S)
+    if not m:
+        raise LensBuildError('povContent script block not found on read-back')
+    content = json.loads(m.group(1)).get("content") or {}
+    want_read = "edition %s · %s" % (edition, dslug)
+    want_diff = ("EDITION DIFF · %s vs %s" % (edition, prev_edition)
+                 if prev_edition else None)
+    bad = {}
+    for chair, views in content.items():
+        if not isinstance(views, dict):
+            continue
+        vr = views.get("v-read")
+        if isinstance(vr, dict) and vr.get("c") not in (None, want_read):
+            bad["%s/v-read.c" % chair] = vr.get("c")
+        vw = views.get("v-wn")
+        if isinstance(vw, dict) and want_diff and vw.get("e") not in (None, want_diff):
+            bad["%s/v-wn.e" % chair] = vw.get("e")
+    if bad:
+        raise LensBuildError("povContent identity sites disagree: %s" % bad)
+
+
 # -------------------------------------------------------- link coverage ---
 # Guard 5: VERIFIABILITY DRIFT. The lens's citation rule (every factual item
 # carries a primary link, an "archive MM-DD" fallback, or an explicit unsourced

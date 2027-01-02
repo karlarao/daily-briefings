@@ -83,6 +83,21 @@ def main():
                 "md for %s is double-escaped: literal backslash-n and no real newlines" % s["id"])
     assert len(back["sections"]) == len(secs)
 
+    # ---- the urgent/flag_reason contract (landed 2027-01-02) ----
+    # 2026-12-30 shipped 12 of its 13 flagged lanes with an EMPTY flag_reason, so
+    # the dashboard rendered a red dot and a red banner heading with nothing under
+    # it. No existing assertion could see it: build.py checked encoding, and
+    # assemble.py only ever BLANKS flag_reason for non-urgent lanes -- nothing
+    # anywhere checked the other direction. A field that is optional for most rows
+    # and mandatory for a few is exactly where a pipeline stops checking.
+    # An urgent status with no reason is worse than no flag at all, so this is
+    # fatal, not a warning.
+    _noreason = [s["id"] for s in back["sections"]
+                 if s.get("status") == "urgent" and not (s.get("flag_reason") or "").strip()]
+    assert not _noreason, (
+        "urgent lanes with an empty flag_reason (renders a red banner with no text): %s"
+        % ", ".join(_noreason))
+
     block = MARK_A + "\nwindow.BRIEFINGS = " + blob_js + ";\n" + MARK_B
     html = head + block + tail
     open(a.out, "w", encoding="utf-8").write(html)
