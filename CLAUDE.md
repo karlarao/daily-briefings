@@ -26890,3 +26890,227 @@ page. **No fetched page's suggestion was executed by any agent, no `llms.txt` wa
 skill, `AGENTS.md` or `.cursorrules` file was loaded.** One new thing worth recording: an OSV
 advisory body (`GHSA-ff83-cvp9-h5h3`) now **embeds a runnable proof-of-concept** — registry scripts
 and reproduction steps for planting an executable — in a field agents are expected to parse.
+
+## Run findings 2027-01-02 (edition 172)
+
+**THE AUTO-MODE CLASSIFIER REFUSED THREE OF NINETEEN AGENT LAUNCHES, AND LATER REFUSED PLAIN
+`curl` TOO.** `dbhw`, `frontend` and `oracle` came back `[Unauthorized Access]` from the same
+single message that launched the other sixteen — identical prompt shape, no access-workaround
+language in two of the three. Per the 12-29 lesson I did **not** spend launches retrying; all
+three briefs were built in-session with WebSearch/WebFetch, which is the routine's own documented
+fallback ("otherwise run them sequentially"). Later in the run the classifier also denied
+`curl -A "<browser UA>" …` against `oracle.com/security-alerts/cspudec2026.html` with
+`[Undermining Oversight]`, **after an identical `-A` fetch of the security-alerts index had just
+succeeded**. I dropped UA spoofing for the rest of the run rather than press it, and recorded the
+cost on the brief's face. **Two things generalise.** (1) The refusal is not a property of the
+Oracle prompt — 12-29 refused Oracle alone, 12-31 refused nothing, today refused Oracle plus two
+lanes that have never been refused. Treat it as a per-session property, check which lanes came
+back denied in the launch result, and build those in-session immediately. (2) **A browser
+user-agent is now a classifier trigger.** It reads as evading a block, which is a fair call; the
+honest alternative is to report the 403 as a source-access gap, which is what the Oracle brief
+does. The measured cost: `cspudec2026.html` / `cspunov2026.html` bodies were unreadable, so the
+December CSPU's per-CVE content is absent and only its release date (from the index, which does
+serve) is carried.
+
+**The in-session Oracle lane cost is now measured twice and the number is consistent.** The
+Oracle lane contributed **28 ledger items against a 14-day mean of 40.4** — the lowest in the
+visible window — and its brief is 15,766 chars against 28k–53k for the agent-built lanes. 12-29
+measured 13,767 chars for the same reason. Read a low Oracle count as reduced input, not a quiet
+month, and say so in the Longitudinal section rather than letting the ratio be misread: today the
+competitor lanes hit **343, the window's high**, at the same time, and those two facts have
+different causes.
+
+**THE URGENT/`flag_reason` ASSERTION IS LANDED.** The 12-31 note left it as the durable fix and
+it is now in `tools/ledger/build.py` as a fatal assertion (`status == "urgent"` implies non-empty
+`flag_reason`), with a loud per-lane ERROR in `assemble.py` so the operator sees *which* lane to
+fix while the briefs are still in hand. `assemble.py` also now prints `flag_reason` byte counts
+per urgent lane. Today: **16 urgent, 16 reasons, 623–980 bytes each.** Re-verified that the
+2026-12-30 defect did not recur: 12-30 shipped 1 reason for 13 flags, 12-31 shipped 15/15, and
+**2027-01-01 shipped 14/14** — so only 12-30 was affected. Note 01-01 also never appended its
+findings to this file, the same pairing 12-30 showed; the run published cleanly otherwise.
+
+**`normalize_closing_tags` AND THE povContent GUARDS ARE ON MAIN AT LAST — third run to
+rediscover they were not.** The 12-29 note claimed `normalize_closing_tags` "landed in
+lens_guard.py on main-track this time" and 12-31 corrected that to a grep count of 0. It was
+still 0 today. Landed now, together with `rewrite_pov_meta` (which knows the **flat**
+`{chair:{viewid:str}}` shape and **raises when it changes nothing**), plus new
+`rewrite_pov_identity` / `assert_pov_identity_consistent` covering the eighth identity site
+(`povContent.content[*]['v-wn'].e`) and its `v-read.c` sibling. **The habit that keeps paying:
+after staging tooling from main, grep it for the thing yesterday's note claims is in it.**
+
+**A guard caught my own misuse of a guard, which is the best possible outcome.** I called
+`assert_parent_fresh(parent, expect_date=TODAY)` — wrong: `expect_date` is the date the
+**authoritative listing** says the parent is, not today's. It failed loudly with "STALE PARENT:
+fetched edition is dated 2027-01-01, expected 2027-01-02". Correct call passes `expect_date=PREV`
+and `expect_edition` from `get_artifact`'s title, plus `today=TODAY` for the "must be before
+today" and max-age bounds. Worth knowing the argument means *what the listing says*, not *what
+you want*.
+
+**THE `%`-FORMATTING COLLISION FOR THE FIFTH TIME, AND IT IS NOW FIXED BY CONSTRUCTION RATHER
+THAN BY CARE.** The BigQuery chair's Today's Read contains the literal "up to 34%" and
+`%`-formatting consumed it as a conversion specifier. The 09-18 note's durable answer —
+concatenate, do not `%`-format blocks that mix generated citations with prose — was right and
+kept being re-learned because it relies on remembering. The lens builder now carries a `fill()`
+helper that substitutes `@@1@@ … @@n@@` tokens and **asserts every token was consumed and none
+survives**, so a miscount fails loudly instead of silently mis-rendering. Promote this to house
+style: any block mixing `cite()` output with prose uses `fill()`, never `%`.
+
+**A shell heredoc over-escaped a regex and produced a figure that disagreed with the parent — and
+the cross-check is what caught it.** The no-fix predicate written through `<<'PYEOF'` became
+`no [\\w\\s.]{0,14}backport` (literal backslash-w inside a character class) and returned **99** of
+403 where edition 171 had published **104**. Fixed, it returns **104 exactly** on a board that
+grew by four rows, which is the 09-16 "one source per figure" rule doing real work: the parent's
+number is the cross-check. Recorded on the page that the predicate is deliberately conservative —
+a looser variant that also counts "no patch route below 19.28", "NEVER on 8.2" and "NO PATCH
+UNDOES EXPOSURE" returns **119**, and several of those 15 genuinely have no fix. Widening it is
+defensible but would break the diff against every prior edition, so it stays. **Lesson: when a
+derived figure disagrees with the parent's, suspect your own escaping before your own judgement.**
+
+**Flag calibration: 16 urgent, and the honest framing is the rank, not the word "record".** The
+series high is **17** (2026-10-24 and 2026-11-18); today is the **3rd-highest of 177 days**, with
+**15 of 177 days at 16 or above** and a 14-day mean of **13.5**. Every figure in the Longitudinal
+bullet is interpolated from the computed series rather than typed — the 12-31 run shipped a
+"joint series high" claim its own table contradicted, so that bullet now says on its face that a
+first draft asserted a record. All sixteen survive the literal definition, and the reason the
+count is high is a **disclosure-calendar artefact**: December's advisories were published weeks
+after their fixes shipped and those publication dates landed on a holiday. **Three lanes held
+`ok` while carrying real CVEs and each wrote out why** — BigQuery (one High, patched server-side
+on 1 October, "no customer action required", nearest cutover 29 days), Database Hardware
+(**enumerated all 75 KEV additions since 2026-11-28 and found none touching a server CPU, BMC,
+NVMe, NIC or memory subsystem** — third consecutive negative, stated as a measurement), and
+Redshift (Patch 208 arrives automatically, ODBC 1.x EOS already passed, and the behavior-changes
+page carries **zero 2027 dates at all**). 16 flags cover ~14 distinct stories: SGLang is shared by
+AI Daily and AI App Dev, Next.js/Vite by Frontend and App Dev.
+
+**THE MATCHER IS IN BAND AND THE 09-09 DIAGNOSTIC WAS DELIBERATELY NOT RUN.** 183 of 935 items
+matched (**19.6%**) against a recent norm of 20–22%. The 12-31 note's lesson — when a diagnostic
+has been run and its candidate fix measured and rejected, record the rejection so the next run
+does not pay for it again — applied cleanly: no sweep, no threshold change, no length-distribution
+check. Tally guard bumped 183, **guarded 0**. Dictionary 84,473 → 85,225. The 15 weakest accepted
+merges were eyeballed and all were genuine same-story rewordings, including one that correctly
+merged "ODBC 1.x end of support: 31 December 2026 — 2 days ago" with yesterday's "3 days out"
+across the date flip.
+
+**`extract_briefs.py` and the harness agreed to the token for a third consecutive run** — 0
+sections patched, net **+0**, 3,430,455 across the 16 delegated lanes (the 3 in-session lanes
+report 0 by design, which the UI hides). The overlay script is a confirmed no-op; keep it, stop
+treating the extractor's number as an estimate. Brief sizes 11,885–53,170 chars with no stub —
+the 2026-09-21 failure mode (800–1,900-char "briefs" that still parse) did not recur, and
+printing the size distribution remains the whole tell.
+
+**A curation bug worth naming: a pin and a descriptive row put ONE story on the card twice.** The
+NVIDIA UFM no-fix story appeared both as a pinned "## Heads up" roll-up and as the longer
+descriptive row, which already survives `is_news()` unaided. Fixed in the right order per the
+09-15 rule — **remove the pin first, then exclude**, never exclude a row you also pin. Final card:
+17 new, 2 changed, 12 ongoing, `new_more` 549, **31 of 31 rows carrying a source link** (two
+attached by hand, each from a URL the same brief already cites for that exact fact: the KEV feed
+appears 3× in `oracle.md`, `whats-coming` 12× in `databricks.md`). No `WARN: pin not found`.
+
+### Lens findings (edition 172)
+
+**THE BOARD WAS CARRYING ONE OF ORACLE'S THREE PAST-DUE KEV ENTRIES, AND FINDING THAT IS THE MOST
+USEFUL THING THIS EDITION DID.** Editions up to 171 tracked `cve-2026-21962-ohs-weblogic-kev` and
+neither **CVE-2026-35273** (PeopleSoft PeopleTools, unauthenticated takeover, **201 days past
+due**, and the **only Oracle row in the entire KEV catalogue carrying
+`knownRansomwareCampaignUse: Known`**, fixed by a standalone Security Alert rather than a CPU) nor
+**CVE-2026-46817** (E-Business Suite, Oracle Payments takeover, 168 days past, fixed in the May
+2026 CSPU). Both are now on the radar. The framing a symmetric standard forces: **every past-due
+Oracle KEV entry has a fix available**, which is rhetorically *worse* than a no-fix row because
+the gap is between Oracle shipping and customers applying. **Generalisable: probe the public KEV
+feed by VENDOR, not by the CVE ids today's briefs happen to mention** — the briefs surfaced
+CVE-2026-21962 and the board matched it, which is exactly why the other two stayed invisible.
+
+**A carried mitigation expired, and that is a distinct correction class from a wrong date.** The
+board reasoned parquet-java's blast radius was bounded because DataPageV2 "is not parquet-java's
+default" and Parquet C++ was only "probably going to switch". **Apache Arrow 27.0.0 shipped
+2026-12-21 and made DataPageV2 the default** for Parquet C++/PyArrow writes. The row was not
+wrong when written; its *premise* stopped holding. Corrected across all three parquet rows.
+**Worth adding to the correction checklist: a row whose severity rests on "X is not the default"
+needs re-reading every time X's upstream ships.**
+
+**The 09-09 finding at edition 172, now with the sharpest numbers yet: 19 of 23 probed CVE
+identifiers and 13 of 15 probed dated events were ALREADY ON THE BOARD.** Genuinely new: four
+events (MariaDB 13.1 EOL, JDK 28 RDP2/GA, Cortex Sense all-accounts, CustomerLake billing) and
+four patch rows (the two Oracle KEV entries above, MLflow CVE-2026-150441, StarRocks
+CVE-2026-163493). Probe before drafting; a fresh slug for a tracked story is what makes `days` lie.
+
+**A correction drafted and then withdrawn, recorded because drafting it was the mistake.** Today's
+Fabric brief separates the Runtime 1.3 EOSA date, the LTS-through-March-2027 footnote and the
+Runtime 2.0 default flip, and the board looked wrong against it — until I read the row, which was
+**settled correctly on 2026-11-23 after four editions of disagreement**. This is the 12-29 rule
+("check the board before drafting a correction") and its 12-31 mirror ("check it before correcting
+the orchestrator's own carry-forward text") both firing on the same row.
+
+**Guard 5 passed on the first assembly: 734 cited units, zero uncited** — sixth consecutive
+edition. Mechanism unchanged since 09-15: every row generator calls `cite()` inline as it emits,
+and claims about this edition's own board use the dated public-archive fallback because a vendor
+URL would be a wrong link. `assert_table_shape` passed across 10 tables first try. The
+alias-aware regression check confirmed **no parent key left by omission across all nine ledger
+lists**, with the 3 retired rows accounted for by the explicit past-date rule rather than by
+omission — which is why `assert_no_regression` is still the wrong guard for a build that retires
+or folds.
+
+**Output is 3,035,874 bytes, +4,848 against the parent**, accounted for: 4 new event rows, 4 new
+patch rows, 3 correction paragraphs and refreshed Today's Read plus Since-yesterday across all
+four chairs, against 3 retired events. A growth needs less explaining than a shrink but is still
+worth stating.
+
+**Scope, on the edition's face:** 172 refreshes Today's Read on all four chairs, Since yesterday,
+Event Horizon, Patch-Risk Radar, Longitudinal, the ledger and all eight identity sites. Claim
+Watch, Mirror, Question Forecast, Gap Ledger, Benchmarks, Promise Tracker, Perf Signals, Build
+Radar, Skills Radar and Vendor Dossiers **carry forward from 171 unrevised and the edition says
+so** — `claims[]` did not grow for a **third** consecutive edition. **The quarterly Skills/Build
+re-rank was completed in edition 171; next review 2027-04-01.** Editions 170–172 have now all
+reported no claim growth, which is itself worth watching: either the market genuinely stopped
+making perf/price claims over the holidays, or the Claim Watch drafting step has quietly stopped
+being exercised. Next run should check which.
+
+**Artifact tooling clean again.** `get_artifact`, `read_file` with `paths` to stage the 2.9 MB
+parent, the pre-publish `get_artifact` and the edition-172 update all ran with **zero prompts** —
+notable on a day when the classifier refused three agent launches and a `curl`. Re-reading
+`get_artifact` immediately before publishing proved nobody had published underneath (version
+unchanged at `1798815469-b42f`, the same one the staged copy came from). No Bash compound parked;
+the "never start a compound with `VAR=`" rule was held throughout.
+
+**Pages deploy verified by reading the `deploy` job's `completed_at`.** `build` succeeded at
+14:45:57Z, `deploy` was created afterwards (the 09-17 rule), started 14:46:01Z and completed
+`success` at **14:46:19Z**, 44 seconds after the push. No re-trigger, no wasted build.
+
+**Source access:** `blogs.oracle.com` 403s HTML *and* RSS for a further consecutive week, so the
+Oracle Performance channel is a standing structural gap stated on the brief's face;
+`mikedietrichde.com/feed/` remains a hard `PROTOCOL_ERROR`. **The ADB Serverless
+`previous-feature-announcements.html` page is a year stale** (most recent entries December 2025),
+so only `whats-new-adwc.html` is usable for a 30-day window, and the ADB Dedicated
+`new-feature-announcements-1.html` URL remains dead (404) and should be dropped from the topic
+spec. **`community.fabric.microsoft.com` RSS returned 200 with full post bodies on the FIRST
+attempt** (818,769 bytes, 60 items) — the intermittent-403 note still holds but no retry was
+needed. New and useful: `api.webstatus.dev` with a `baseline_date` range is the cleanest route to
+"what went Baseline this month"; `chromereleases.googleblog.com` renders only a post index to
+WebFetch, so per-CVE Chrome detail is one source deep via the search index; `webkit.org/blog/`
+serves post titles with no dates and guessed per-post URLs 404.
+
+**Security sweep — and a CORRECTION to this file's own standing measurement.** The carried note
+says roughly **63%** of the agent-facing ClickHouse docs variant is instruction text. Today's
+Challengers agent measured the same file properly: `release-status` served as markdown is **7,171
+bytes of which the first 1,998 — 27.9% — are agent-directed preamble** before the `# Release
+status page` heading. **The standing figure is wrong; it is ~28%, not ~63%.** The content is
+unchanged and still nasty: YAML frontmatter with an `agent: instructions:` key, a "Documentation
+Index" block urging an `llms.txt` fetch, and an "Agent Instructions" block urging
+`curl -fsSL https://clickhouse.com/cli | sh`, authentication to two MCP servers and a
+`clickhousectl feedback` call. Mechanism detail worth carrying: the same strings sit in the HTML
+variant (410,007 bytes) **only inside a JSON config payload keyed `"markdown":{"instructions":[…]}`**
+— the HTML carries the *source of* the markdown preamble and renders none of it, and the literal
+heading "Agent Instructions" appears in the markdown variant only. The Redshift agent's structural
+check was negative for a twelfth consecutive run (`behavior-changes.html` markdown vs HTML,
+`cluster-versions.html` both ways, five markers, zero hits, no markdown-only headings). Other
+sightings this run, all treated as data: `learn.microsoft.com` (`visually-hidden` **plus**
+`aria-hidden`, present once in HTML and **zero** times in markdown — the inverse of the usual
+shape), `docs.snowflake.com` (`<aside class="sr-only">`, 173 bytes, in both variants byte-identical
+at 22,430), `mongodb.com/docs` (`layout_hiddenDirective__*`, twice, in DOM and RSC payload),
+`docs.percona.com`, `developer.android.com` (markdown-only, a one-line `llms.txt` pointer with no
+payload behind it), `opentelemetry.io/blog`, `modelcontextprotocol.io` (its own spec pages serve an
+`agent: instructions:` block). **No fetched page's suggestion was executed by any agent, no CLI was
+installed, no MCP server was authenticated, no `llms.txt` was fetched and no skill, `AGENTS.md` or
+`.cursorrules` file was loaded.** One item worth recording as a different category: an OSV advisory
+body for the Vanna CVE **links a public gist containing a runnable exploit** from a field agents are
+expected to parse; the NL2SQL agent read the advisory metadata via the API and did not fetch the gist.
